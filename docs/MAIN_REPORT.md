@@ -113,7 +113,13 @@ Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết h
 
 **Đã bổ sung sau lần chạy đầu:** C-17/C-18 kiểm tra biên phần trăm 100/101 (commit `0cc087f`; C-18 fail, BUG-FR17-06); C-19 kiểm tra user thường xoá mã qua API (commit `affd625`; fail, gộp vào BUG-FR17-05). Các hàm gọi API dùng chung được tách ra `automation/utils/api.js` (commit `a1c890c`).
 
-**Review của sinh viên:** TODO — sinh viên tự viết sau khi xem script, dữ liệu và báo cáo.
+**Review của sinh viên:**
+
+Tôi đã đối chiếu 19 case FR-17 với dữ liệu JSON, giao diện quản trị, API coupon và báo cáo ba trình duyệt. Tôi đồng ý với cách Claude tách test giao diện khỏi test API: C-11 kiểm tra form chặn số lượt dùng bằng 0, còn C-14 kiểm tra trực tiếp API; C-16 và C-19 dùng token user thường để kiểm tra quyền tạo và xoá coupon. Các assertion chờ phản hồi API, đối chiếu dữ liệu đã lưu qua API danh sách coupon và kiểm tra validation của form giúp phân biệt lỗi giao diện với lỗi phía server.
+
+Báo cáo cuối ghi 33 pass và 24 fail trên 57 lượt chạy, với kết quả giống nhau ở Chromium, Firefox và WebKit. Các lỗi ở C-08/09, C-10, C-15, C-16, C-18 và C-19 phù hợp với phản hồi API và dữ liệu đã lưu. Riêng C-14, API trả thành công nhưng chuyển giá trị 0 thành 1. Tôi giữ đây là bug mức thấp về validation và phản hồi cho client, vì dữ liệu cuối cùng vẫn thoả điều kiện giá trị tối thiểu là 1. Với C-18, giới hạn phần trăm không quá 100 là quy tắc suy ra, đặc tả chỉ yêu cầu giá trị dương.
+
+Tôi cũng ghi nhận phần Update chưa kiểm tra được vì SUT không có giao diện hay API sửa coupon. Một số locator dựa vào placeholder và tiêu đề nên có thể hỏng nếu chữ trên giao diện thay đổi. Các coupon tạo trong lần chạy vẫn nằm trong database cho tới khi backend được khởi động lại. Tôi xem bộ test là nền tảng tốt, đồng thời giữ rõ những giới hạn và giả định này khi kết luận.
 
 ## 7. Kết quả chạy
 

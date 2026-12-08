@@ -208,7 +208,7 @@ tui đã đóng hãy chạy lại
   - Lần chạy 3 trình duyệt đầu tiên báo 33 fail, phần lớn là timeout. AI đọc trace (bước mở trang mất 35 s) và thấy CPU ở mức 100% do một ứng dụng khác, nên báo cho sinh viên thay vì tăng timeout. Báo cáo của lần chạy đó đã bị xoá, không dùng làm kết quả.
   - Sau khi sinh viên tắt ứng dụng: khởi động lại backend và chạy lại, được 30 pass / 18 fail, 0 timeout, giống nhau ở 3 trình duyệt.
   - Viết 5 bug nháp BUG-FR17-01..05, bảng AI tự review R1–R8 và cập nhật ma trận test case.
-- **Review của sinh viên:** TODO — sinh viên xem lại script, dữ liệu, báo cáo và các bug nháp; chưa tạo issue nào.
+- **Review của sinh viên:** Đã đối chiếu script, dữ liệu, giao diện, API và báo cáo; nội dung đầy đủ trong `MAIN_REPORT.md` §6 (FR-17), xem thêm Tương tác 013. Chưa tạo issue nào.
 - **Kết quả cuối / bằng chứng:** `automation/reports/pool-c-2026-12-08T15-07-04.900Z` (tiêu đề `Run by: 23120184 | 2026-12-08T15:07:08.475Z`), `docs/evidence/fr17/`, `docs/BUG_REPORTS.md`, `docs/MAIN_REPORT.md` §6–§7.
 
 ## Tương tác 012
@@ -237,6 +237,31 @@ Những việc sau đều là chỉnh sửa thật, mỗi việc đủ cho một
   - Thêm BUG-FR17-06 và mở rộng BUG-FR17-05 sang thao tác xoá.
 - **Review của sinh viên:** TODO — sinh viên xem lại các case mới và hai bug mới/mở rộng; giới hạn ≤ 100% của BUG-FR17-06 là quy tắc suy ra, đặc tả không ghi.
 - **Kết quả cuối / bằng chứng:** 5 commit nêu trên; báo cáo `automation/reports/pool-a-2026-12-08T15-26-50.654Z`, `pool-b-2026-12-08T15-29-35.337Z`, `pool-c-2026-12-08T15-32-54.655Z`; `docs/evidence/fr17/admin-list-C-18-percent-101.jpg`, `docs/evidence/fr17/C-19_delete-with-user-token.txt`.
+
+## Tương tác 013
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~22:45 +07:00
+- **Nhiệm vụ:** Nhận xét bản review FR-17 do sinh viên viết, rồi ghi vào báo cáo chính
+- **Prompt nguyên văn:**
+
+```text
+**Review của sinh viên:** Tôi đã đối chiếu 16 case FR-17 với dữ liệu JSON, giao diện quản trị, API coupon và báo cáo ba trình duyệt. Tôi đồng ý với cách Claude tách test giao diện khỏi test API: C-11 kiểm tra form chặn số lượt dùng bằng 0, còn C-14 kiểm tra trực tiếp API; C-17? [xóa dòng này nếu không có trong bộ test] C-16 dùng token user thường để kiểm tra quyền tạo coupon. Các assertion chờ phản hồi API, kiểm tra trạng thái lưu trong database và kiểm tra validation của form giúp phân biệt lỗi giao diện với lỗi phía server.
+
+Báo cáo cuối ghi 30 pass và 18 fail trên 48 lượt chạy, với kết quả giống nhau ở Chromium, Firefox và WebKit. Các lỗi ở C-08/09, C-10, C-15 và C-16 phù hợp với phản hồi API và dữ liệu đã lưu. Riêng C-14, API trả thành công nhưng chuyển giá trị 0 thành 1; tôi xem đây là vấn đề validation/feedback cần diễn giải theo đúng yêu cầu, vì dữ liệu cuối cùng vẫn thỏa điều kiện giá trị tối thiểu là 1.
+
+Tôi cũng ghi nhận phần Update chưa kiểm tra được vì SUT không có giao diện hay API sửa coupon; chưa có case cho phần trăm lớn hơn 100 và xóa coupon bằng token user thường. Một số locator dựa vào placeholder và tiêu đề nên có thể hỏng nếu chữ trên giao diện thay đổi. Các coupon tạo trong lần chạy vẫn nằm trong database cho tới khi backend được khởi động lại. Tôi xem bộ test là nền tảng tốt, đồng thời giữ rõ những giới hạn và giả định này khi kết luận.
+
+ Tui có nhận xét sau ở FR17 bạn tháy đúng không
+```
+
+```text
+oke ổn á
+```
+
+- **Kết quả AI:** Xác nhận các ý đúng: tách test giao diện và API, cách hiểu C-14 là bug mức thấp, chưa test được Update, locator dễ vỡ, dữ liệu test còn trong DB. Chỉ ra 4 chỗ cần sửa: còn sót dòng ghi chú mẫu "C-17? [...]"; số case và số liệu thuộc lần chạy cũ (16 case, 30/18/48 thay vì 19 case, 33/24/57); câu "chưa có case cho phần trăm > 100 và xoá bằng token user thường" đã lỗi thời vì đã có C-17–C-19; dữ liệu được kiểm tra qua API danh sách coupon chứ không đọc thẳng database. Đưa ra bản review đã chỉnh, có thêm ghi chú C-18 dựa trên quy tắc suy ra.
+- **Review của sinh viên:** Sinh viên đồng ý với bản đã chỉnh ("oke ổn á").
+- **Kết quả cuối / bằng chứng:** `docs/MAIN_REPORT.md` §6, mục "Review của sinh viên" của FR-17.
 
 ## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
 
