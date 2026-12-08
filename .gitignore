@@ -1,0 +1,16 @@
+# Local SUT clone is a separate upstream repository, not part of the HW04 automation repo.
+/eshop-sut/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Node and Playwright generated files
+**/node_modules/
+automation/test-results/
+automation/playwright-report/
+automation/blob-report/
+automation/.cache/
+.DS_Store
+Thumbs.db

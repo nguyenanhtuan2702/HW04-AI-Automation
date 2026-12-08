@@ -1,0 +1,7 @@
+{
+  "featureId": "FR-17",
+  "featureName": "Coupon management (CRUD, admin)",
+  "source": "HW02",
+  "baseUrl": "ADMIN_BASE_URL",
+  "cases": []
+}

@@ -1,0 +1,7 @@
+{
+  "featureId": "FR-01",
+  "featureName": "Account registration",
+  "source": "HW02",
+  "baseUrl": "WEB_BASE_URL",
+  "cases": []
+}

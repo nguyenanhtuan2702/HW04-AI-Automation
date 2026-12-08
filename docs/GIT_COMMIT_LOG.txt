@@ -1,0 +1,5 @@
+Git commit log will be generated from the actual public repository after implementation:
+
+  git log --oneline --decorate --stat > docs/GIT_COMMIT_LOG.txt
+
+Do not manually invent commit hashes, authors, dates or test-script changes.
