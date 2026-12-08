@@ -127,6 +127,84 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 - Ô "Tổng tiền thanh toán" ở trang Checkout cho khách sửa tay và số đó được gửi thẳng lên `POST /api/checkout`: khách có thể tự đặt giá đơn hàng (thuộc FR-08 Checkout).
 - Giỏ hàng không được xoá sau khi thanh toán thành công (thuộc FR-07/FR-08).
 
+## FR-17 Quản lý mã giảm giá — tái hiện ngày 2026-12-08
+
+Cả 5 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue **chưa được tạo**.
+
+Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit đi kèm Playwright 1.65.2; EShop commit `85af3ba`; lần chạy 2026-12-08T15:07Z. Nguyên nhân chung của BUG-FR17-01 đến 04: route `POST /api/admin/coupons` (`backend/server.js`) chèn thẳng `req.body` vào bảng `coupons` mà không kiểm tra giá trị nào; form admin cũng chỉ đặt `required` và `min="1"` cho một số ô.
+
+### BUG-FR17-01 — Tạo được mã có giá trị giảm bằng 0 hoặc âm
+
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-17 — giá trị giảm phải lớn hơn 0
+- **Điều kiện trước:** Admin đã đăng nhập, mở tab **Mã Giảm Giá**
+- **Các bước tái hiện:**
+  1. Nhập mã `TESTZERO`, loại **Số tiền cố định**, số tiền `0`, đơn tối thiểu `0`, ngày hết hạn 31/12/2099, số lần `1`, bấm **Tạo mã**.
+  2. Lặp lại với mã `TESTNEG`, loại **Phần trăm**, giá trị `-10`.
+- **Kết quả mong đợi:** Báo lỗi, không tạo mã.
+- **Kết quả thực tế:** API trả HTTP 200 `{"message":"Coupon created"}`, hai hàng mới hiện "0 ₫" và "-10%". Mã -10% khi áp vào đơn sẽ làm tăng số tiền phải trả.
+- **Mức độ:** Trung bình
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp / bằng chứng:** `docs/evidence/fr17/admin-list-C-10-minus1_C-14-max0-stored-as-1_C-08-zero.jpg` (hàng FR17ZERO…), `docs/evidence/fr17/admin-list-C-09-minus10pct_C-15-bogus-shown-as-fixed.jpg` (hàng FR17NEG…), `docs/evidence/fr17/C-08_C-16_api-verification.txt`
+- **Test tự động liên quan:** C-08, C-09 trong `automation/tests/pool-c.spec.js`
+
+### BUG-FR17-02 — Tạo được mã có đơn tối thiểu âm
+
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-17 — đơn tối thiểu phải ≥ 0
+- **Điều kiện trước:** Admin đã đăng nhập, mở tab **Mã Giảm Giá**
+- **Các bước tái hiện:** Nhập mã `TESTMINNEG`, loại **Số tiền cố định**, số tiền `5000`, đơn tối thiểu `-1`, ngày hết hạn 31/12/2099, số lần `1`, bấm **Tạo mã**.
+- **Kết quả mong đợi:** Báo lỗi, không tạo mã.
+- **Kết quả thực tế:** HTTP 200, hàng mới hiện đơn tối thiểu "-1 ₫".
+- **Mức độ:** Thấp
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp / bằng chứng:** `docs/evidence/fr17/admin-list-C-10-minus1_C-14-max0-stored-as-1_C-08-zero.jpg` (hàng FR17MINNEG…), `docs/evidence/fr17/C-08_C-16_api-verification.txt`
+- **Test tự động liên quan:** C-10
+
+### BUG-FR17-03 — API nhận số lần dùng tối đa = 0 nhưng âm thầm lưu thành 1
+
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-17 — số lần dùng tối đa mỗi người phải ≥ 1
+- **Điều kiện trước:** Có token admin
+- **Các bước tái hiện:** Gửi `POST /api/admin/coupons` (header `Authorization: Bearer <token admin>`) với body `{"code":"TESTMAX0","type":"fixed","discount_value":5000,"min_order_amount":0,"expired_at":"2099-12-31","max_uses_per_user":0}`.
+- **Kết quả mong đợi:** HTTP 4xx, không lưu mã.
+- **Kết quả thực tế:** HTTP 200 và mã được lưu với `max_uses_per_user: 1` do code dùng `max_uses_per_user || 1`. Client không được báo rằng giá trị đã bị đổi. Form admin chặn được giá trị 0 (C-11 pass) nhưng API phía sau thì không.
+- **Mức độ:** Thấp
+- **Khả năng tái hiện:** 3/3 lần chạy (API, không phụ thuộc trình duyệt)
+- **Ảnh chụp / bằng chứng:** `docs/evidence/fr17/C-08_C-16_api-verification.txt`, hàng FR17APIMAX0… "1 lần" trong `docs/evidence/fr17/admin-list-C-10-minus1_C-14-max0-stored-as-1_C-08-zero.jpg`
+- **Test tự động liên quan:** C-14
+
+### BUG-FR17-04 — API nhận loại mã không hợp lệ, danh sách hiển thị sai thành "Cố định"
+
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-17 — loại mã chỉ là `percent` hoặc `fixed`
+- **Điều kiện trước:** Có token admin
+- **Các bước tái hiện:** Gửi `POST /api/admin/coupons` với token admin và body có `"type":"bogus"` (các trường khác hợp lệ), rồi mở tab **Mã Giảm Giá**.
+- **Kết quả mong đợi:** HTTP 4xx, không lưu mã.
+- **Kết quả thực tế:** HTTP 200, mã được lưu với `type: "bogus"`. Trang admin hiển thị hàng này là "Cố định" (vì mọi loại khác `percent` đều hiện như vậy), nên admin không thấy dữ liệu sai.
+- **Mức độ:** Thấp
+- **Khả năng tái hiện:** 3/3 lần chạy (API, không phụ thuộc trình duyệt)
+- **Ảnh chụp / bằng chứng:** `docs/evidence/fr17/admin-list-C-09-minus10pct_C-15-bogus-shown-as-fixed.jpg` (hàng FR17BADTYPE…), `docs/evidence/fr17/C-08_C-16_api-verification.txt`
+- **Test tự động liên quan:** C-15
+
+### BUG-FR17-05 — User thường tạo được mã giảm giá qua API admin
+
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-17 (chỉ admin được quản lý mã), FR-12 phân quyền
+- **Điều kiện trước:** Một tài khoản role `user` (đăng ký qua `/api/register`) đã đăng nhập và có token
+- **Các bước tái hiện:** Gửi `POST /api/admin/coupons` với header `Authorization: Bearer <token của user thường>` và body một mã hợp lệ.
+- **Kết quả mong đợi:** HTTP 403, không lưu mã.
+- **Kết quả thực tế:** HTTP 200 `{"message":"Coupon created"}`, mã xuất hiện trong danh sách admin. Middleware `authenticateToken` chỉ kiểm tra token có hợp lệ, không kiểm tra `role === 'admin'`. Bất kỳ khách hàng nào cũng có thể tự tạo mã giảm lớn cho mình.
+- **Mức độ:** Nghiêm trọng (bảo mật)
+- **Khả năng tái hiện:** 3/3 lần chạy (API, không phụ thuộc trình duyệt)
+- **Ảnh chụp / bằng chứng:** `docs/evidence/fr17/C-08_C-16_api-verification.txt`
+- **Test tự động liên quan:** C-16
+
+### Quan sát FR-17 (chưa ghi thành bug)
+
+- Tạo mã trùng (C-07) bị từ chối đúng, nhưng backend trả HTTP 500 và admin thấy nguyên thông báo SQLite `Lỗi: SQLITE_CONSTRAINT: UNIQUE constraint failed: coupons.code` thay vì câu dễ hiểu và mã 409.
+- Theo mã nguồn, xoá mã cũng chỉ cần token hợp lệ (cùng nguyên nhân BUG-FR17-05) và không có màn hình sửa mã; hai điểm này chưa có test riêng.
+
 ## Mẫu bug — sao chép cho mỗi lỗi đã xác nhận
 
 - **Mã issue / link GitHub:** TODO

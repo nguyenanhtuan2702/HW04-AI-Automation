@@ -187,6 +187,30 @@ Ghi bản đã chỉnh
 - **Review của sinh viên:** Sinh viên chọn ghi bản đã chỉnh.
 - **Kết quả cuối / bằng chứng:** `docs/MAIN_REPORT.md` §6, mục "Review của sinh viên" của FR-09.
 
+## Tương tác 011
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~21:50–22:15 +07:00
+- **Nhiệm vụ:** Thiết kế, viết script, chạy và báo cáo FR-17 Quản lý mã giảm giá (Pool C)
+- **Prompt nguyên văn:**
+
+```text
+Làm FR-17
+```
+
+```text
+tui đã đóng hãy chạy lại
+```
+
+- **Kết quả AI:**
+  - Đọc `frontend-admin/src/App.jsx` và route `POST /api/admin/coupons` (`backend/server.js`), viết 16 case trong `automation/test-data/pool-c.json`, page object `automation/pages/AdminCouponPage.js` và script `automation/tests/pool-c.spec.js`. Tài khoản admin lấy từ `.env`, đăng nhập bằng `fetch` ngoài trình duyệt để mật khẩu không vào trace.
+  - Chạy thử Chromium: 10 pass, 6 fail. Gọi lại API để xác nhận 6 lỗi là bug thật (`docs/evidence/fr17/C-08_C-16_api-verification.txt`).
+  - Lần chạy 3 trình duyệt đầu tiên báo 33 fail, phần lớn là timeout. AI đọc trace (bước mở trang mất 35 s) và thấy CPU ở mức 100% do một ứng dụng khác, nên báo cho sinh viên thay vì tăng timeout. Báo cáo của lần chạy đó đã bị xoá, không dùng làm kết quả.
+  - Sau khi sinh viên tắt ứng dụng: khởi động lại backend và chạy lại, được 30 pass / 18 fail, 0 timeout, giống nhau ở 3 trình duyệt.
+  - Viết 5 bug nháp BUG-FR17-01..05, bảng AI tự review R1–R8 và cập nhật ma trận test case.
+- **Review của sinh viên:** TODO — sinh viên xem lại script, dữ liệu, báo cáo và các bug nháp; chưa tạo issue nào.
+- **Kết quả cuối / bằng chứng:** `automation/reports/pool-c-2026-12-08T15-07-04.900Z` (tiêu đề `Run by: 23120184 | 2026-12-08T15:07:08.475Z`), `docs/evidence/fr17/`, `docs/BUG_REPORTS.md`, `docs/MAIN_REPORT.md` §6–§7.
+
 ## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
 
 ### Tương tác NNN

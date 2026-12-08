@@ -1,0 +1,33 @@
+FR-17 API verification 2026-12-08T15:05:55.769Z (Run by: 23120184)
+
+C-08 discount_value 0
+  POST /api/admin/coupons (admin token) body={"code":"VER08MXEU0AIH","type":"fixed","discount_value":0,"min_order_amount":0,"expired_at":"2099-12-31","max_uses_per_user":1}
+  -> HTTP 200 {"message":"Coupon created","id":36}
+
+C-09 discount_value -10
+  POST /api/admin/coupons (admin token) body={"code":"VER09MXEU0AIH","type":"percent","discount_value":-10,"min_order_amount":0,"expired_at":"2099-12-31","max_uses_per_user":1}
+  -> HTTP 200 {"message":"Coupon created","id":37}
+
+C-10 min_order_amount -1
+  POST /api/admin/coupons (admin token) body={"code":"VER10MXEU0AIH","type":"fixed","discount_value":5000,"min_order_amount":-1,"expired_at":"2099-12-31","max_uses_per_user":1}
+  -> HTTP 200 {"message":"Coupon created","id":38}
+
+C-14 max_uses_per_user 0
+  POST /api/admin/coupons (admin token) body={"code":"VER14MXEU0AIH","type":"fixed","discount_value":5000,"min_order_amount":0,"expired_at":"2099-12-31","max_uses_per_user":0}
+  -> HTTP 200 {"message":"Coupon created","id":39}
+
+C-15 type "bogus"
+  POST /api/admin/coupons (admin token) body={"code":"VER15MXEU0AIH","type":"bogus","discount_value":5000,"min_order_amount":0,"expired_at":"2099-12-31","max_uses_per_user":1}
+  -> HTTP 200 {"message":"Coupon created","id":40}
+
+C-16 non-admin user token (role=user)
+  POST /api/admin/coupons body={"code":"VER16MXEU0AIH","type":"fixed","discount_value":5000,"min_order_amount":0,"expired_at":"2099-12-31","max_uses_per_user":1}
+  -> HTTP 200 {"message":"Coupon created","id":41}
+
+Stored rows afterwards (GET /api/coupons):
+  {"id":36,"code":"VER08MXEU0AIH","type":"fixed","discount_value":0,"min_order_amount":0,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1}
+  {"id":37,"code":"VER09MXEU0AIH","type":"percent","discount_value":-10,"min_order_amount":0,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1}
+  {"id":38,"code":"VER10MXEU0AIH","type":"fixed","discount_value":5000,"min_order_amount":-1,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1}
+  {"id":39,"code":"VER14MXEU0AIH","type":"fixed","discount_value":5000,"min_order_amount":0,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1}
+  {"id":40,"code":"VER15MXEU0AIH","type":"bogus","discount_value":5000,"min_order_amount":0,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1}
+  {"id":41,"code":"VER16MXEU0AIH","type":"fixed","discount_value":5000,"min_order_amount":0,"expired_at":"2099-12-31","is_active":1,"max_uses_per_user":1}

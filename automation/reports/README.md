@@ -10,3 +10,4 @@ Danh sách các lần chạy:
 |---|---|---|---|
 | `pool-a-2026-12-08T13-11-12.497Z` | FR-01 | Chromium, Firefox, WebKit | 45 lượt: 18 pass, 27 fail |
 | `pool-b-2026-12-08T14-26-23.229Z` | FR-09 | Chromium, Firefox, WebKit | 54 lượt: 42 pass, 12 fail |
+| `pool-c-2026-12-08T15-07-04.900Z` | FR-17 | Chromium, Firefox, WebKit | 48 lượt: 30 pass, 18 fail |

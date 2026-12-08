@@ -3,5 +3,168 @@
   "featureName": "Coupon management (CRUD, admin)",
   "source": "HW02",
   "baseUrl": "ADMIN_BASE_URL",
-  "cases": []
+  "notes": "{uid} in a code is replaced at run time with browser + timestamp + random suffix; the admin form upper-cases codes, so expected codes are compared in upper case. Admin credentials come from .env (ADMIN_EMAIL / ADMIN_PASSWORD), never from this file. 'via' = ui (admin form) or api (POST /api/admin/coupons, used where the form cannot send the value).",
+  "nonAdminUser": { "name": "FR17 Normal User", "email": "fr17.user.{uid}@example.com", "password": "Normal@123" },
+  "cases": [
+    {
+      "id": "C-01",
+      "title": "Create a percent coupon with valid data shows it in the list",
+      "type": "positive",
+      "technique": "Equivalence partitioning (all fields valid, type percent)",
+      "specRef": "FR-17 Add + View",
+      "via": "ui",
+      "input": { "code": "fr17pct{uid}", "type": "percent", "discount_value": "15", "min_order_amount": "200000", "expired_at": "2099-12-31", "max_uses_per_user": "1" },
+      "expected": { "outcome": "created", "row": ["Phần trăm", "15%", "200,000 ₫", "2099-12-31", "1 lần"] }
+    },
+    {
+      "id": "C-02",
+      "title": "Create a fixed coupon with valid data shows it in the list",
+      "type": "positive",
+      "technique": "Equivalence partitioning (all fields valid, type fixed)",
+      "specRef": "FR-17 Add + View",
+      "via": "ui",
+      "input": { "code": "fr17fix{uid}", "type": "fixed", "discount_value": "75000", "min_order_amount": "100000", "expired_at": "2099-06-30", "max_uses_per_user": "3" },
+      "expected": { "outcome": "created", "row": ["Cố định", "75,000 ₫", "100,000 ₫", "2099-06-30", "3 lần"] }
+    },
+    {
+      "id": "C-03",
+      "title": "Created coupon is stored with exactly the entered values",
+      "type": "positive",
+      "technique": "End-to-end state check (UI action, API verification)",
+      "specRef": "FR-17 Add",
+      "via": "ui",
+      "input": { "code": "fr17store{uid}", "type": "fixed", "discount_value": "20000", "min_order_amount": "50000", "expired_at": "2099-01-15", "max_uses_per_user": "2" },
+      "expected": { "outcome": "stored", "stored": { "type": "fixed", "discount_value": 20000, "min_order_amount": 50000, "expired_at": "2099-01-15", "max_uses_per_user": 2 } }
+    },
+    {
+      "id": "C-04",
+      "title": "Coupon list shows the seeded coupons and marks EXPIRED as expired",
+      "type": "positive",
+      "technique": "Requirement-based check (View)",
+      "specRef": "FR-17 View",
+      "via": "ui",
+      "input": {},
+      "expected": { "outcome": "list-shows", "codes": ["SAVE10", "BIGBUY", "VIP100", "EXPIRED"], "expiredCode": "EXPIRED", "expiredLabel": "Hết hạn" }
+    },
+    {
+      "id": "C-05",
+      "title": "Deleting a coupon removes it from the list and from the system",
+      "type": "positive",
+      "technique": "State transition (exists -> deleted)",
+      "specRef": "FR-17 Delete",
+      "via": "ui",
+      "input": { "code": "fr17del{uid}", "type": "fixed", "discount_value": 10000, "min_order_amount": 0, "expired_at": "2099-12-31", "max_uses_per_user": 1 },
+      "expected": { "outcome": "deleted" }
+    },
+    {
+      "id": "C-06",
+      "title": "Minimum order amount 0 is accepted (lower boundary)",
+      "type": "edge",
+      "technique": "Boundary value analysis (min_order_amount = 0)",
+      "specRef": "FR-17 min_order_amount >= 0",
+      "via": "ui",
+      "input": { "code": "fr17min0{uid}", "type": "fixed", "discount_value": "5000", "min_order_amount": "0", "expired_at": "2099-12-31", "max_uses_per_user": "1" },
+      "expected": { "outcome": "created", "row": ["Cố định", "5,000 ₫", "0 ₫", "2099-12-31", "1 lần"] }
+    },
+    {
+      "id": "C-07",
+      "title": "Duplicate code SAVE10 is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (code already exists)",
+      "specRef": "FR-17 code unique",
+      "via": "ui",
+      "input": { "code": "SAVE10", "type": "percent", "discount_value": "5", "min_order_amount": "0", "expired_at": "2099-12-31", "max_uses_per_user": "1" },
+      "expected": { "outcome": "rejected", "rowCountForCode": 1 }
+    },
+    {
+      "id": "C-08",
+      "title": "Discount value 0 is rejected (must be positive)",
+      "type": "negative",
+      "technique": "Boundary value analysis (discount_value = 0)",
+      "specRef": "FR-17 discount_value > 0",
+      "via": "ui",
+      "input": { "code": "fr17zero{uid}", "type": "fixed", "discount_value": "0", "min_order_amount": "0", "expired_at": "2099-12-31", "max_uses_per_user": "1" },
+      "expected": { "outcome": "rejected", "rowCountForCode": 0 }
+    },
+    {
+      "id": "C-09",
+      "title": "Negative discount value is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (discount_value < 0)",
+      "specRef": "FR-17 discount_value > 0",
+      "via": "ui",
+      "input": { "code": "fr17neg{uid}", "type": "percent", "discount_value": "-10", "min_order_amount": "0", "expired_at": "2099-12-31", "max_uses_per_user": "1" },
+      "expected": { "outcome": "rejected", "rowCountForCode": 0 }
+    },
+    {
+      "id": "C-10",
+      "title": "Negative minimum order amount (-1) is rejected",
+      "type": "negative",
+      "technique": "Boundary value analysis (min_order_amount = -1)",
+      "specRef": "FR-17 min_order_amount >= 0",
+      "via": "ui",
+      "input": { "code": "fr17minneg{uid}", "type": "fixed", "discount_value": "5000", "min_order_amount": "-1", "expired_at": "2099-12-31", "max_uses_per_user": "1" },
+      "expected": { "outcome": "rejected", "rowCountForCode": 0 }
+    },
+    {
+      "id": "C-11",
+      "title": "Max uses per user 0 is blocked by the form",
+      "type": "negative",
+      "technique": "Boundary value analysis (max_uses_per_user = 0) at the UI",
+      "specRef": "FR-17 max_uses_per_user >= 1",
+      "via": "ui",
+      "input": { "code": "fr17max0{uid}", "type": "fixed", "discount_value": "5000", "min_order_amount": "0", "expired_at": "2099-12-31", "max_uses_per_user": "0" },
+      "expected": { "outcome": "blocked-by-form", "field": "max_uses_per_user" }
+    },
+    {
+      "id": "C-12",
+      "title": "Missing expiry date is blocked by the form",
+      "type": "negative",
+      "technique": "Equivalence partitioning (required field empty)",
+      "specRef": "FR-17 expired_at required",
+      "via": "ui",
+      "input": { "code": "fr17noexp{uid}", "type": "fixed", "discount_value": "5000", "min_order_amount": "0", "expired_at": "", "max_uses_per_user": "1" },
+      "expected": { "outcome": "blocked-by-form", "field": "expired_at" }
+    },
+    {
+      "id": "C-13",
+      "title": "Empty code is blocked by the form",
+      "type": "negative",
+      "technique": "Equivalence partitioning (required field empty)",
+      "specRef": "FR-17 code required",
+      "via": "ui",
+      "input": { "code": "", "type": "fixed", "discount_value": "5000", "min_order_amount": "0", "expired_at": "2099-12-31", "max_uses_per_user": "1" },
+      "expected": { "outcome": "blocked-by-form", "field": "code" }
+    },
+    {
+      "id": "C-14",
+      "title": "API rejects max uses per user 0 instead of silently storing another value",
+      "type": "negative",
+      "technique": "Boundary value analysis (max_uses_per_user = 0) at the API behind the form",
+      "specRef": "FR-17 max_uses_per_user >= 1",
+      "via": "api",
+      "input": { "code": "fr17apimax0{uid}", "type": "fixed", "discount_value": 5000, "min_order_amount": 0, "expired_at": "2099-12-31", "max_uses_per_user": 0 },
+      "expected": { "outcome": "api-rejected" }
+    },
+    {
+      "id": "C-15",
+      "title": "API rejects a coupon type other than percent/fixed",
+      "type": "negative",
+      "technique": "Equivalence partitioning (invalid enum value) at the API",
+      "specRef": "FR-17 type percent/fixed",
+      "via": "api",
+      "input": { "code": "fr17badtype{uid}", "type": "bogus", "discount_value": 5000, "min_order_amount": 0, "expired_at": "2099-12-31", "max_uses_per_user": 1 },
+      "expected": { "outcome": "api-rejected" }
+    },
+    {
+      "id": "C-16",
+      "title": "Non-admin user cannot create a coupon through the admin API",
+      "type": "negative",
+      "technique": "Equivalence partitioning (role = user)",
+      "specRef": "FR-17 (admin only), FR-12",
+      "via": "api-as-user",
+      "input": { "code": "fr17nonadmin{uid}", "type": "fixed", "discount_value": 5000, "min_order_amount": 0, "expired_at": "2099-12-31", "max_uses_per_user": 1 },
+      "expected": { "outcome": "api-forbidden", "statusOneOf": [401, 403] }
+    }
+  ]
 }

@@ -55,17 +55,23 @@ Lần chạy 2026-12-08T14:26Z trên Chromium, Firefox và WebKit (báo cáo `au
 
 ## Pool C — chức năng: FR-17 Quản lý mã giảm giá (CRUD)
 
+Form admin chỉ gửi được những giá trị mà ô nhập cho phép, nên C-14 đến C-16 gọi thẳng API `POST /api/admin/coupons` mà form dùng.
+
 | Mã test | Kịch bản | Loại (positive / negative / edge) | Điều kiện trước | Khoá dữ liệu (JSON/CSV) | Kết quả mong đợi | Tự động hoá? | Kết quả trên trình duyệt / bằng chứng |
 |---|---|---|---|---|---|---|---|
-| C-01 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-02 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-03 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-04 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-05 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-06 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-07 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-08 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-09 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-10 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-11 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| C-12 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
+| C-01 | Tạo mã phần trăm với dữ liệu hợp lệ thì mã hiện trong danh sách | positive | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-01` | Hàng mới: Phần trăm, 15%, 200,000 ₫, 2099-12-31, 1 lần | Có | Pass ×3 |
+| C-02 | Tạo mã cố định với dữ liệu hợp lệ thì mã hiện trong danh sách | positive | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-02` | Hàng mới: Cố định, 75,000 ₫, 100,000 ₫, 2099-06-30, 3 lần | Có | Pass ×3 |
+| C-03 | Mã vừa tạo được lưu đúng các giá trị đã nhập | positive | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-03` | `GET /api/coupons` trả về đúng type, giá trị, tối thiểu, hạn dùng, số lượt | Có | Pass ×3 |
+| C-04 | Danh sách hiện các mã seed và đánh dấu EXPIRED là hết hạn | positive | Admin đã đăng nhập, dữ liệu seed | `pool-c.json#C-04` | Có SAVE10, BIGBUY, VIP100, EXPIRED; hàng EXPIRED hiện "Hết hạn" | Có | Pass ×3 |
+| C-05 | Xoá mã thì mã biến mất khỏi danh sách và khỏi hệ thống | positive | Admin đã đăng nhập; mã cần xoá được tạo trước qua API | `pool-c.json#C-05` | Hàng biến mất; API không còn mã đó | Có | Pass ×3 |
+| C-06 | Đơn tối thiểu bằng 0 được chấp nhận (biên dưới) | edge | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-06` | Hàng mới: Cố định, 5,000 ₫, 0 ₫ | Có | Pass ×3 |
+| C-07 | Mã trùng SAVE10 bị từ chối | negative | Admin đã đăng nhập; SAVE10 có sẵn | `pool-c.json#C-07` | API trả lỗi, có thông báo lỗi, vẫn chỉ 1 hàng SAVE10 | Có | Pass ×3 |
+| C-08 | Giá trị giảm bằng 0 bị từ chối (phải dương) | negative | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-08` | API trả lỗi, có thông báo lỗi, không thêm hàng | Có | Fail ×3 — BUG-FR17-01 |
+| C-09 | Giá trị giảm âm bị từ chối | negative | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-09` | API trả lỗi, có thông báo lỗi, không thêm hàng | Có | Fail ×3 — BUG-FR17-01 |
+| C-10 | Đơn tối thiểu âm (-1) bị từ chối | negative | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-10` | API trả lỗi, có thông báo lỗi, không thêm hàng | Có | Fail ×3 — BUG-FR17-02 |
+| C-11 | Số lượt dùng tối đa bằng 0 bị form chặn | negative | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-11` | Trình duyệt chặn submit, không gửi request tạo mã | Có | Pass ×3 |
+| C-12 | Bỏ trống ngày hết hạn bị form chặn | negative | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-12` | Trình duyệt chặn submit, không gửi request tạo mã | Có | Pass ×3 |
+| C-13 | Bỏ trống mã bị form chặn | negative | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-13` | Trình duyệt chặn submit, không gửi request tạo mã | Có | Pass ×3 |
+| C-14 | API từ chối số lượt dùng tối đa bằng 0 thay vì tự lưu giá trị khác | negative | Token admin | `pool-c.json#C-14` | HTTP 4xx, không lưu mã | Có | Fail ×3 — BUG-FR17-03 |
+| C-15 | API từ chối loại mã khác percent/fixed | negative | Token admin | `pool-c.json#C-15` | HTTP 4xx, không lưu mã | Có | Fail ×3 — BUG-FR17-04 |
+| C-16 | User thường không tạo được mã qua API admin | negative | Token của user thường (tạo qua API) | `pool-c.json#C-16` | HTTP 401 hoặc 403, không lưu mã | Có | Fail ×3 — BUG-FR17-05 |

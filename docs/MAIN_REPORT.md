@@ -86,14 +86,39 @@ Báo cáo hiện tại ghi 42 pass và 12 fail trên 54 lượt chạy, với k�
 
 Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết hoa và loại khoảng trắng; đặc tả chưa quy định rõ hai hành vi này. Các test biên nhập tổng tiền trực tiếp vào ô có thể sửa, nên chúng kiểm tra xử lý coupon với số tiền được gửi từ giao diện chứ chưa chứng minh tổng giỏ hàng thực được tính đúng. Biên hết hạn đúng ngày chưa được tự động hóa vì cần tạo coupon qua chức năng quản lý coupon (FR-17); coupon bị vô hiệu hóa thì không tạo được bằng giao diện hay API nào, vì FR-17 chỉ hỗ trợ thêm, xem và xóa. Tôi xem bộ test là nền tảng phù hợp, đồng thời sẽ giữ rõ các giả định và giới hạn này khi diễn giải kết quả.
 
+### FR-17 Quản lý mã giảm giá
+
+**AI tự review (AI thực hiện trước và sau lần chạy thử; sinh viên phải bổ sung phần review của chính mình bên dưới):**
+
+| # | Vấn đề trong bản nháp đầu của AI / rủi ro phát hiện được | Cách phát hiện | Cách sửa |
+|---|---|---|---|
+| R1 | Đăng nhập admin bằng giao diện sẽ ghi mật khẩu vào trace và video của báo cáo HTML (trace bật cho mọi test) | Review cấu hình báo cáo | Đăng nhập bằng `fetch` của Node ngoài trình duyệt, chỉ đưa token vào `localStorage` qua `addInitScript` |
+| R2 | Form admin không có nhãn, menu bên trái là thẻ `<li>` không có role nút/link | Đọc `frontend-admin/src/App.jsx` | Tìm ô theo placeholder và mục menu theo `listitem` có đúng chữ "Mã Giảm Giá" (`pages/AdminCouponPage.js`) |
+| R3 | Case "bị từ chối" nếu chỉ kiểm tra "không có hàng mới" sẽ pass ngay, trước khi danh sách kịp tải lại | Suy luận về thời điểm `fetchData()` chạy lại | Chờ response `POST /api/admin/coupons` và kiểm tra mã HTTP trước, rồi tới thông báo lỗi, cuối cùng mới đếm hàng |
+| R4 | Case "form chặn" (C-11–C-13) chỉ kiểm tra không có hàng mới thì không phân biệt được form chặn hay API từ chối | Review assertion | Đếm số request tạo mã (phải bằng 0) và đọc `validity` của đúng ô bị chặn |
+| R5 | Form chỉ gửi được giá trị mà ô cho phép, nên quy tắc phía server (số lượt = 0, loại mã sai, quyền admin) không kiểm tra được qua giao diện | Thấy C-11 pass nhờ `min="1"` trong khi backend không kiểm tra | Thêm C-14–C-16 gọi thẳng API mà form dùng; C-16 dùng token của user thường tạo mới |
+| R6 | Danh sách định dạng tiền bằng `toLocaleString()`, kết quả khác nhau theo locale trình duyệt | Rút kinh nghiệm R1 của FR-09 | Cố định `locale: 'en-US'` cho file test, vì ở đây chính chuỗi hiển thị là thứ cần kiểm tra |
+| R7 | Bản nháp gọi `res.status()` trên `Response` của `fetch` (đây là thuộc tính, không phải hàm) trong thông báo lỗi của C-16 | Review code trước khi chạy | Đổi thành `res.status` |
+| R8 | Lần chạy chính thức đầu tiên báo 33 fail, phần lớn là timeout ở Firefox/WebKit | Đọc trace: riêng bước mở trang mất 35 s; CPU máy ở mức 100% do một ứng dụng khác | Không tăng timeout hay thêm retry để che đi; tắt ứng dụng đó, xoá báo cáo hỏng và chạy lại: 0 timeout, kết quả giống nhau ở 3 trình duyệt |
+
+**Hạn chế đã biết:** form tạo mã được tìm bằng tiêu đề "Tạo mã giảm giá mới" và các ô bằng placeholder; đổi chữ trên giao diện sẽ làm hỏng locator. Mỗi lần chạy để lại mã test trong DB cho tới khi khởi động lại backend.
+
+**Không tự động hoá / chưa có test:**
+- Sửa mã (chữ U trong CRUD): SUT không có giao diện hay API sửa mã.
+- Giá trị phần trăm > 100 (nghi vấn C5 trong `FEATURE_SELECTION.md`) chưa có case.
+- Xoá mã không có hộp thoại xác nhận (C4): đặc tả không yêu cầu.
+- Xoá mã bằng token của user thường chưa có case riêng (theo mã nguồn cùng nguyên nhân với BUG-FR17-05).
+
+**Review của sinh viên:** TODO — sinh viên tự viết sau khi xem script, dữ liệu và báo cáo.
+
 ## 7. Kết quả chạy
 
 | Chức năng | Số test case thiết kế | Đã tự động hoá | Chromium | Firefox | WebKit | Đường dẫn báo cáo HTML |
 |---|---:|---:|---|---|---|---|
 | Pool A — FR-01 | 15 | 15 | 6 pass / 9 fail | 6 pass / 9 fail | 6 pass / 9 fail | `automation/reports/pool-a-2026-12-08T13-11-12.497Z` |
 | Pool B — FR-09 | 18 | 18 | 14 pass / 4 fail | 14 pass / 4 fail | 14 pass / 4 fail | `automation/reports/pool-b-2026-12-08T14-26-23.229Z` |
-| Pool C — FR-17 | TODO | TODO | Chưa chạy | Chưa chạy | Chưa chạy | TODO |
-| **Tổng** | **TODO** | **TODO** |  |  |  |  |
+| Pool C — FR-17 | 16 | 16 | 10 pass / 6 fail | 10 pass / 6 fail | 10 pass / 6 fail | `automation/reports/pool-c-2026-12-08T15-07-04.900Z` |
+| **Tổng** | **49** | **49** | 30 pass / 19 fail | 30 pass / 19 fail | 30 pass / 19 fail |  |
 
 Ghi số lượng pass, fail, skip và flaky thực tế. Thêm ảnh chụp hoặc link tới các báo cáo HTML thật.
 
