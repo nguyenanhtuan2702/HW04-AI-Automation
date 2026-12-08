@@ -52,6 +52,10 @@ Lần chạy 2026-12-08T14:26Z trên Chromium, Firefox và WebKit (báo cáo `au
 | B-16 | Đơn đặt bằng VIP100 được lưu với tổng đã giảm | positive | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-16` | `GET /api/orders/my-orders` trả về đơn 900.000 | Có | Pass ×3 |
 | B-17 | Khách chưa đăng nhập không vào được trang thanh toán để dùng mã | negative | Chưa đăng nhập, giỏ có 1 sản phẩm | `pool-b.json#B-17` | Hộp thoại yêu cầu đăng nhập, chuyển tới /login | Có | Pass ×3 |
 | B-18 | API áp mã từ chối request không có JWT | negative | Không có token | `pool-b.json#B-18` | HTTP 401 hoặc 403 | Có | Fail ×3 — BUG-FR09-03 |
+| B-19 | Mã hết hạn vào ngày mai vẫn dùng được hôm nay | edge | Mã cố định 50.000 ₫ có `expired_at` = ngày mai, tạo qua API admin; user mới đăng nhập, ở /checkout | `pool-b.json#B-19` | Áp dụng thành công, giảm 50.000, còn 550.000 | Có | Pass ×3 |
+| B-20 | Mã có ngày hết hạn là hôm nay bị từ chối | edge | Như B-19 nhưng `expired_at` = hôm nay | `pool-b.json#B-20` | Lỗi "hết hạn" (đặc tả C2: ngày hiện tại phải **trước** `expired_at`) | Có | Pass ×3 (chạy sau 07:00 giờ Việt Nam, xem ghi chú) |
+
+Ghi chú B-19/B-20: ngày được tính theo giờ máy chạy test, còn SUT so `new Date(expired_at)` (nửa đêm **UTC**) với thời điểm hiện tại. Vì vậy từ 00:00 đến 07:00 giờ Việt Nam, mã hết hạn "hôm nay" vẫn được chấp nhận và B-20 sẽ fail; đây là hành vi của SUT theo múi giờ, chưa ghi thành bug.
 
 ## Pool C — chức năng: FR-17 Quản lý mã giảm giá (CRUD)
 

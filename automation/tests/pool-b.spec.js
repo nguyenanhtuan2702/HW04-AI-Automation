@@ -13,7 +13,8 @@ import { readFile } from 'node:fs/promises';
 import { loadTestData } from '../utils/load-test-data.js';
 import { uniqueSuffix, fillPlaceholders } from '../utils/unique.js';
 import { parseVnd } from '../utils/money.js';
-import { API, registerUser } from '../utils/api.js';
+import { API, registerUser, adminLogin, createCoupon } from '../utils/api.js';
+import { fillDates } from '../utils/dates.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { HomePage, CartPage, CheckoutPage } from '../pages/ShopPages.js';
 
@@ -52,12 +53,25 @@ async function goToCheckout(page) {
   return checkout;
 }
 
+/**
+ * Create the coupon a case needs (for example one that expires today) through
+ * the admin API. {uid} and {today}/{tomorrow} are resolved at run time.
+ */
+async function createSetupCoupon(template, projectName) {
+  const coupon = { ...template };
+  coupon.code = fillPlaceholders(coupon.code, uniqueSuffix(projectName)).toUpperCase();
+  coupon.expired_at = fillDates(coupon.expired_at);
+  const res = await createCoupon(await adminLogin(), coupon);
+  expect(res.ok, `setup coupon ${coupon.code} must be created`).toBeTruthy();
+  return coupon.code;
+}
+
 /** Complete `times` orders with the same code so its usage count is set up. */
-async function useCodeInCompletedOrders(page, checkout, tc, times) {
+async function useCodeInCompletedOrders(page, checkout, tc, code, times) {
   for (let i = 0; i < times; i += 1) {
     await checkout.setTotal(tc.total);
-    await checkout.applyCode(tc.code);
-    await expect(checkout.successMessage, `setup order ${i + 1} must accept ${tc.code}`).toBeVisible();
+    await checkout.applyCode(code);
+    await expect(checkout.successMessage, `setup order ${i + 1} must accept ${code}`).toBeVisible();
     await checkout.confirmOrder();
     await checkout.backHomeButton.click();
     const home = new HomePage(page);
@@ -104,16 +118,17 @@ test.describe('FR-09 Discount coupons (Pool B)', () => {
       }
 
       // ---- Signed-in checkout cases ----
+      const code = tc.setupCoupon ? await createSetupCoupon(tc.setupCoupon, testInfo.project.name) : tc.code;
       const user = await createUser(testInfo.project.name);
       await signIn(page, user);
       const checkout = await goToCheckout(page);
-      await useCodeInCompletedOrders(page, checkout, tc, tc.priorUses);
+      await useCodeInCompletedOrders(page, checkout, tc, code, tc.priorUses);
 
       await checkout.setTotal(tc.total);
 
       switch (expected.outcome) {
         case 'applied': {
-          await checkout.applyCode(tc.code);
+          await checkout.applyCode(code);
           // Asserting on the whole section makes a failure show the error the SUT displayed.
           await expect(checkout.couponSection).toContainText(/Áp dụng thành công/);
           expect(parseVnd(await checkout.savingLine.innerText()), 'discount amount').toBe(expected.discount);
@@ -123,7 +138,7 @@ test.describe('FR-09 Discount coupons (Pool B)', () => {
         }
 
         case 'rejected': {
-          await checkout.applyCode(tc.code);
+          await checkout.applyCode(code);
           await expect(checkout.couponSection).toContainText(new RegExp(expected.errorPattern, 'i'));
           await expect(checkout.successMessage).toHaveCount(0);
           expect(parseVnd(await checkout.grandTotal.innerText()), 'total must stay undiscounted').toBe(tc.total);
@@ -131,13 +146,13 @@ test.describe('FR-09 Discount coupons (Pool B)', () => {
         }
 
         case 'apply-disabled': {
-          await checkout.codeInput.fill(tc.code);
+          await checkout.codeInput.fill(code);
           await expect(checkout.applyButton).toBeDisabled();
           break;
         }
 
         case 'order-saved': {
-          await checkout.applyCode(tc.code);
+          await checkout.applyCode(code);
           await expect(checkout.successMessage).toBeVisible();
           await checkout.confirmOrder();
           const token = await page.evaluate(() => localStorage.getItem('token'));
