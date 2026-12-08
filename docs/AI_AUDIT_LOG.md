@@ -211,6 +211,33 @@ tui đã đóng hãy chạy lại
 - **Review của sinh viên:** TODO — sinh viên xem lại script, dữ liệu, báo cáo và các bug nháp; chưa tạo issue nào.
 - **Kết quả cuối / bằng chứng:** `automation/reports/pool-c-2026-12-08T15-07-04.900Z` (tiêu đề `Run by: 23120184 | 2026-12-08T15:07:08.475Z`), `docs/evidence/fr17/`, `docs/BUG_REPORTS.md`, `docs/MAIN_REPORT.md` §6–§7.
 
+## Tương tác 012
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~22:15–22:40 +07:00
+- **Nhiệm vụ:** Hỏi về quy định commit có ý nghĩa, rồi thực hiện 5 chỉnh sửa test thật, mỗi chỉnh sửa một commit
+- **Prompt nguyên văn:**
+
+```text
+cô có bắt buộc các commit phải có ý nghĩa không ?
+```
+
+```text
+Những việc sau đều là chỉnh sửa thật, mỗi việc đủ cho một commit commit cho tôi đi
+```
+
+- **Kết quả AI:**
+  - Trích mục 12 của đề: lịch sử commit phải "meaningful", ít nhất 8 commit có sửa file `.spec.js`. Đề xuất 5 chỉnh sửa dựa trên các chỗ thiếu đã ghi trong review.
+  - `a1c890c` tách các hàm gọi API dùng chung ra `utils/api.js`. Đã kiểm tra kết quả FR-09/FR-17 trên Chromium không đổi.
+  - `e9513a8` thêm B-19/B-20 (biên ngày hết hạn).
+  - `0cc087f` thêm C-17/C-18 (biên phần trăm 100/101). Commit này chỉ sửa JSON, không sửa `.spec.js`.
+  - `affd625` thêm C-19 (user thường xoá mã) cùng outcome mới trong spec.
+  - `5ee9eb6` thêm A-16–A-19 (tách lỗi mật khẩu) và chú thích "chưa kết luận" cho A-04–A-08.
+  - Mỗi thay đổi được chạy trên 3 trình duyệt trước khi commit. Sau đó khởi động lại backend và chạy chính thức cả 3 pool: FR-01 57 lượt (30/27), FR-09 60 lượt (48/12), FR-17 57 lượt (33/24), 0 timeout, 0 flaky.
+  - Thêm BUG-FR17-06 và mở rộng BUG-FR17-05 sang thao tác xoá.
+- **Review của sinh viên:** TODO — sinh viên xem lại các case mới và hai bug mới/mở rộng; giới hạn ≤ 100% của BUG-FR17-06 là quy tắc suy ra, đặc tả không ghi.
+- **Kết quả cuối / bằng chứng:** 5 commit nêu trên; báo cáo `automation/reports/pool-a-2026-12-08T15-26-50.654Z`, `pool-b-2026-12-08T15-29-35.337Z`, `pool-c-2026-12-08T15-32-54.655Z`; `docs/evidence/fr17/admin-list-C-18-percent-101.jpg`, `docs/evidence/fr17/C-19_delete-with-user-token.txt`.
+
 ## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
 
 ### Tương tác NNN

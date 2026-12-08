@@ -1,0 +1,6 @@
+FR-17 C-19 verification 2026-12-08T15:36:20.263Z (Run by: 23120184)
+
+1. Admin creates VER19MXEV3EAV: HTTP 200, id=47
+2. Register + log in as a normal user (role=user)
+3. DELETE /api/admin/coupons/47 with the USER token -> HTTP 200 {"message":"Coupon deleted"}
+4. GET /api/coupons afterwards: coupon 47 is GONE (deleted by a non-admin)

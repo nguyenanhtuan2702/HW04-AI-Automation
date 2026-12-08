@@ -60,6 +60,8 @@ Với A-04 đến A-08, mỗi mật khẩu chỉ vi phạm đúng một quy tắ
 
 Báo cáo chạy hiện tại ghi 18 pass và 27 fail trên ba trình duyệt. A-12/A-13 bị lỗi kiểm tra mật khẩu chặn trước khi tới phần email, nên tôi không xem chúng là bằng chứng độc lập cho lỗi email. A-14/A-15 dùng mật khẩu mà giao diện hiện tại chấp nhận nhưng đặc tả không cho phép; dù vậy tài khoản vẫn được lưu (đã đối chiếu database), nên chúng vẫn cho thấy hệ thống không kiểm tra định dạng và tính duy nhất của email. Khi lỗi mật khẩu được sửa, tôi sẽ chạy lại A-14/A-15 bằng mật khẩu hợp lệ theo đặc tả. Tôi sẽ cập nhật kết quả sau khi chỉnh test; hiện chưa coi phần review và kiểm thử là hoàn tất.
 
+**Cập nhật sau review của sinh viên (commit `5ee9eb6`):** theo nhận xét về A-04–A-08 ở trên, thêm A-16–A-19: mỗi mật khẩu có dấu cách (qua được điều kiện thêm của regex hiện tại) và chỉ vi phạm đúng một quy tắc của đặc tả (độ dài 7, thiếu chữ hoa, thiếu chữ thường, thiếu chữ số). Cả 4 case pass trên 3 trình duyệt, nên 4 quy tắc này thực sự được kiểm tra. A-04–A-08 giữ nguyên và được gắn chú thích "conclusive only if A-01 passes" trong báo cáo HTML. Quy tắc ký tự đặc biệt vẫn chưa tách riêng được vì regex hiện tại coi dấu cách là bắt buộc (A-09).
+
 ### FR-09 Mã giảm giá
 
 **AI tự review (AI thực hiện trước và sau lần chạy thử; sinh viên phải bổ sung phần review của chính mình bên dưới):**
@@ -76,7 +78,7 @@ Báo cáo chạy hiện tại ghi 18 pass và 27 fail trên ba trình duyệt. A
 
 **Hạn chế đã biết:** các case biên nhập thẳng tổng tiền vào ô sửa được của trang Checkout, vì mọi sản phẩm mẫu đều ≥ 4.000.000 ₫; nếu SUT khoá ô này thì phải thêm sản phẩm giá thấp (qua FR-15/FR-16) để tạo giỏ hàng thật.
 
-**Không tự động hoá:** mã bị vô hiệu (`is_active = 0`) — không có giao diện hay API nào để tắt mã, kể cả trang quản lý FR-17; biên ngày hết hạn (hết hạn đúng hôm nay) — cần tạo mã qua FR-17, sẽ cân nhắc sau khi làm FR-17.
+**Không tự động hoá:** mã bị vô hiệu (`is_active = 0`) — không có giao diện hay API nào để tắt mã, kể cả trang quản lý FR-17. (Biên ngày hết hạn đã được thêm sau, xem phần cập nhật bên dưới.)
 
 **Review của sinh viên:**
 
@@ -85,6 +87,8 @@ Tôi đã đối chiếu bộ test FR-09 với dữ liệu JSON, luồng checkou
 Báo cáo hiện tại ghi 42 pass và 12 fail trên 54 lượt chạy, với kết quả giống nhau ở Chromium, Firefox và WebKit. Các lỗi B-01, B-04/B-05 và B-18 khớp với hành vi SUT được ghi nhận: công thức coupon phần trăm sai, coupon bị từ chối tại đúng ngưỡng tối thiểu, và API vẫn áp coupon khi không có JWT. Khác với FR-01, các case đối chứng hợp lệ B-02 và B-03 đều pass, nên các case bị từ chối (B-06 đến B-09, B-13, B-15) cho kết luận rõ ràng.
 
 Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết hoa và loại khoảng trắng; đặc tả chưa quy định rõ hai hành vi này. Các test biên nhập tổng tiền trực tiếp vào ô có thể sửa, nên chúng kiểm tra xử lý coupon với số tiền được gửi từ giao diện chứ chưa chứng minh tổng giỏ hàng thực được tính đúng. Biên hết hạn đúng ngày chưa được tự động hóa vì cần tạo coupon qua chức năng quản lý coupon (FR-17); coupon bị vô hiệu hóa thì không tạo được bằng giao diện hay API nào, vì FR-17 chỉ hỗ trợ thêm, xem và xóa. Tôi xem bộ test là nền tảng phù hợp, đồng thời sẽ giữ rõ các giả định và giới hạn này khi diễn giải kết quả.
+
+**Cập nhật sau review của sinh viên (commit `e9513a8`):** thêm B-19 (mã hết hạn ngày mai vẫn dùng được) và B-20 (mã hết hạn hôm nay bị từ chối, theo C2 "ngày hiện tại phải trước `expired_at`"). Mỗi case tự tạo mã qua API admin của FR-17. Cả hai pass trên 3 trình duyệt. Hạn chế: SUT so với nửa đêm UTC, nên chạy từ 00:00 đến 07:00 giờ Việt Nam thì B-20 sẽ fail.
 
 ### FR-17 Quản lý mã giảm giá
 
@@ -105,9 +109,9 @@ Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết h
 
 **Không tự động hoá / chưa có test:**
 - Sửa mã (chữ U trong CRUD): SUT không có giao diện hay API sửa mã.
-- Giá trị phần trăm > 100 (nghi vấn C5 trong `FEATURE_SELECTION.md`) chưa có case.
 - Xoá mã không có hộp thoại xác nhận (C4): đặc tả không yêu cầu.
-- Xoá mã bằng token của user thường chưa có case riêng (theo mã nguồn cùng nguyên nhân với BUG-FR17-05).
+
+**Đã bổ sung sau lần chạy đầu:** C-17/C-18 kiểm tra biên phần trăm 100/101 (commit `0cc087f`; C-18 fail, BUG-FR17-06); C-19 kiểm tra user thường xoá mã qua API (commit `affd625`; fail, gộp vào BUG-FR17-05). Các hàm gọi API dùng chung được tách ra `automation/utils/api.js` (commit `a1c890c`).
 
 **Review của sinh viên:** TODO — sinh viên tự viết sau khi xem script, dữ liệu và báo cáo.
 
@@ -115,10 +119,12 @@ Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết h
 
 | Chức năng | Số test case thiết kế | Đã tự động hoá | Chromium | Firefox | WebKit | Đường dẫn báo cáo HTML |
 |---|---:|---:|---|---|---|---|
-| Pool A — FR-01 | 15 | 15 | 6 pass / 9 fail | 6 pass / 9 fail | 6 pass / 9 fail | `automation/reports/pool-a-2026-12-08T13-11-12.497Z` |
-| Pool B — FR-09 | 18 | 18 | 14 pass / 4 fail | 14 pass / 4 fail | 14 pass / 4 fail | `automation/reports/pool-b-2026-12-08T14-26-23.229Z` |
-| Pool C — FR-17 | 16 | 16 | 10 pass / 6 fail | 10 pass / 6 fail | 10 pass / 6 fail | `automation/reports/pool-c-2026-12-08T15-07-04.900Z` |
-| **Tổng** | **49** | **49** | 30 pass / 19 fail | 30 pass / 19 fail | 30 pass / 19 fail |  |
+| Pool A — FR-01 | 19 | 19 | 10 pass / 9 fail | 10 pass / 9 fail | 10 pass / 9 fail | `automation/reports/pool-a-2026-12-08T15-26-50.654Z` |
+| Pool B — FR-09 | 20 | 20 | 16 pass / 4 fail | 16 pass / 4 fail | 16 pass / 4 fail | `automation/reports/pool-b-2026-12-08T15-29-35.337Z` |
+| Pool C — FR-17 | 19 | 19 | 11 pass / 8 fail | 11 pass / 8 fail | 11 pass / 8 fail | `automation/reports/pool-c-2026-12-08T15-32-54.655Z` |
+| **Tổng** | **58** | **58** | 37 pass / 21 fail | 37 pass / 21 fail | 37 pass / 21 fail |  |
+
+174 lượt chạy (58 case × 3 trình duyệt): 111 pass, 63 fail, 0 skip, 0 flaky. Các lần chạy trước (ít case hơn) vẫn được giữ trong `automation/reports/` và liệt kê trong `automation/reports/README.md`.
 
 Ghi số lượng pass, fail, skip và flaky thực tế. Thêm ảnh chụp hoặc link tới các báo cáo HTML thật.
 

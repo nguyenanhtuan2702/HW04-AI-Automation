@@ -4,7 +4,7 @@ Mỗi chức năng cần ít nhất 12 test case, gồm positive, negative và e
 
 ## Pool A — chức năng: FR-01 Đăng ký tài khoản
 
-Lần chạy 2026-12-08T13:11Z trên Chromium, Firefox và WebKit (báo cáo `automation/reports/pool-a-2026-12-08T13-11-12.497Z`): 45 lượt chạy, 18 pass, 27 fail. "×3" = cùng kết quả trên cả 3 trình duyệt.
+Lần chạy mới nhất 2026-12-08T15:26Z trên Chromium, Firefox và WebKit (báo cáo `automation/reports/pool-a-2026-12-08T15-26-50.654Z`): 57 lượt chạy, 30 pass, 27 fail. Lần chạy trước (13:11Z, chưa có A-16–A-19): 45 lượt, 18 pass, 27 fail. "×3" = cùng kết quả trên cả 3 trình duyệt.
 
 Tên test trong file JSON và báo cáo HTML giữ tiếng Anh; cột "Kịch bản" dưới đây là bản tiếng Việt tương ứng theo mã test.
 
@@ -34,7 +34,7 @@ Ghi chú A-16–A-19: mật khẩu có dấu cách nên qua được điều ki�
 
 ## Pool B — chức năng: FR-09 Mã giảm giá
 
-Lần chạy 2026-12-08T14:26Z trên Chromium, Firefox và WebKit (báo cáo `automation/reports/pool-b-2026-12-08T14-26-23.229Z`): 54 lượt chạy, 42 pass, 12 fail.
+Lần chạy mới nhất 2026-12-08T15:29Z trên Chromium, Firefox và WebKit (báo cáo `automation/reports/pool-b-2026-12-08T15-29-35.337Z`): 60 lượt chạy, 48 pass, 12 fail. Lần chạy trước (14:26Z, chưa có B-19/B-20): 54 lượt, 42 pass, 12 fail.
 
 Ô tổng tiền ở trang thanh toán cho sửa tay, nên test nhập thẳng giá trị biên; mọi sản phẩm mẫu đều ≥ 4.000.000 nên không thể chạm ngưỡng 300.000/500.000 bằng giỏ hàng thật.
 
@@ -64,6 +64,8 @@ Lần chạy 2026-12-08T14:26Z trên Chromium, Firefox và WebKit (báo cáo `au
 Ghi chú B-19/B-20: ngày được tính theo giờ máy chạy test, còn SUT so `new Date(expired_at)` (nửa đêm **UTC**) với thời điểm hiện tại. Vì vậy từ 00:00 đến 07:00 giờ Việt Nam, mã hết hạn "hôm nay" vẫn được chấp nhận và B-20 sẽ fail; đây là hành vi của SUT theo múi giờ, chưa ghi thành bug.
 
 ## Pool C — chức năng: FR-17 Quản lý mã giảm giá (CRUD)
+
+Lần chạy mới nhất 2026-12-08T15:32Z trên Chromium, Firefox và WebKit (báo cáo `automation/reports/pool-c-2026-12-08T15-32-54.655Z`): 57 lượt chạy, 33 pass, 24 fail. Lần chạy trước (15:07Z, chưa có C-17–C-19): 48 lượt, 30 pass, 18 fail.
 
 Form admin chỉ gửi được những giá trị mà ô nhập cho phép, nên C-14 đến C-16 gọi thẳng API `POST /api/admin/coupons` mà form dùng; C-19 gọi `DELETE /api/admin/coupons/:id` mà nút Xóa dùng.
 

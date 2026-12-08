@@ -129,9 +129,9 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ## FR-17 Quản lý mã giảm giá — tái hiện ngày 2026-12-08
 
-Cả 5 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue **chưa được tạo**.
+Cả 6 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue **chưa được tạo**.
 
-Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit đi kèm Playwright 1.65.2; EShop commit `85af3ba`; lần chạy 2026-12-08T15:07Z. Nguyên nhân chung của BUG-FR17-01 đến 04: route `POST /api/admin/coupons` (`backend/server.js`) chèn thẳng `req.body` vào bảng `coupons` mà không kiểm tra giá trị nào; form admin cũng chỉ đặt `required` và `min="1"` cho một số ô.
+Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit đi kèm Playwright 1.65.2; EShop commit `85af3ba`; lần chạy 2026-12-08T15:07Z, chạy lại 15:32Z sau khi thêm C-17–C-19. Nguyên nhân chung của BUG-FR17-01 đến 04 và 06: route `POST /api/admin/coupons` (`backend/server.js`) chèn thẳng `req.body` vào bảng `coupons` mà không kiểm tra giá trị nào; form admin cũng chỉ đặt `required` và `min="1"` cho một số ô.
 
 ### BUG-FR17-01 — Tạo được mã có giá trị giảm bằng 0 hoặc âm
 
@@ -187,23 +187,38 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 - **Ảnh chụp / bằng chứng:** `docs/evidence/fr17/admin-list-C-09-minus10pct_C-15-bogus-shown-as-fixed.jpg` (hàng FR17BADTYPE…), `docs/evidence/fr17/C-08_C-16_api-verification.txt`
 - **Test tự động liên quan:** C-15
 
-### BUG-FR17-05 — User thường tạo được mã giảm giá qua API admin
+### BUG-FR17-05 — User thường tạo và xoá được mã giảm giá qua API admin
 
 - **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
 - **Chức năng / yêu cầu:** FR-17 (chỉ admin được quản lý mã), FR-12 phân quyền
 - **Điều kiện trước:** Một tài khoản role `user` (đăng ký qua `/api/register`) đã đăng nhập và có token
-- **Các bước tái hiện:** Gửi `POST /api/admin/coupons` với header `Authorization: Bearer <token của user thường>` và body một mã hợp lệ.
-- **Kết quả mong đợi:** HTTP 403, không lưu mã.
-- **Kết quả thực tế:** HTTP 200 `{"message":"Coupon created"}`, mã xuất hiện trong danh sách admin. Middleware `authenticateToken` chỉ kiểm tra token có hợp lệ, không kiểm tra `role === 'admin'`. Bất kỳ khách hàng nào cũng có thể tự tạo mã giảm lớn cho mình.
+- **Các bước tái hiện:**
+  1. Gửi `POST /api/admin/coupons` với header `Authorization: Bearer <token của user thường>` và body một mã hợp lệ.
+  2. Admin tạo một mã khác; gửi `DELETE /api/admin/coupons/<id>` với token của user thường.
+- **Kết quả mong đợi:** Cả hai request trả HTTP 403; mã ở bước 1 không được lưu, mã ở bước 2 vẫn còn.
+- **Kết quả thực tế:** Cả hai trả HTTP 200 (`{"message":"Coupon created"}` và `{"message":"Coupon deleted"}`): user thường tạo được mã và xoá được mã của admin. Middleware `authenticateToken` chỉ kiểm tra token có hợp lệ, không kiểm tra `role === 'admin'`. Bất kỳ khách hàng nào cũng có thể tự tạo mã giảm lớn cho mình.
 - **Mức độ:** Nghiêm trọng (bảo mật)
 - **Khả năng tái hiện:** 3/3 lần chạy (API, không phụ thuộc trình duyệt)
-- **Ảnh chụp / bằng chứng:** `docs/evidence/fr17/C-08_C-16_api-verification.txt`
-- **Test tự động liên quan:** C-16
+- **Ảnh chụp / bằng chứng:** `docs/evidence/fr17/C-08_C-16_api-verification.txt`, `docs/evidence/fr17/C-19_delete-with-user-token.txt`
+- **Test tự động liên quan:** C-16 (tạo), C-19 (xoá)
+
+### BUG-FR17-06 — Tạo được mã phần trăm lớn hơn 100%
+
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-17 — giá trị giảm. Đặc tả chỉ ghi "dương"; giới hạn ≤ 100% là quy tắc suy ra (giảm quá 100% đơn hàng là vô lý). Sinh viên cần quyết định có tạo issue cho điểm này hay không.
+- **Điều kiện trước:** Admin đã đăng nhập, mở tab **Mã Giảm Giá**
+- **Các bước tái hiện:** Nhập mã `TESTP101`, loại **Phần trăm**, giá trị `101`, đơn tối thiểu `0`, ngày hết hạn 31/12/2099, số lần `1`, bấm **Tạo mã**.
+- **Kết quả mong đợi:** Báo lỗi, không tạo mã (giá trị 100 vẫn được chấp nhận, C-17 pass).
+- **Kết quả thực tế:** HTTP 200, hàng mới hiện "101%".
+- **Mức độ:** Thấp
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp / bằng chứng:** `docs/evidence/fr17/admin-list-C-18-percent-101.jpg` (hàng FR17P101…), báo cáo `automation/reports/pool-c-2026-12-08T15-32-54.655Z`, case C-18
+- **Test tự động liên quan:** C-18
 
 ### Quan sát FR-17 (chưa ghi thành bug)
 
 - Tạo mã trùng (C-07) bị từ chối đúng, nhưng backend trả HTTP 500 và admin thấy nguyên thông báo SQLite `Lỗi: SQLITE_CONSTRAINT: UNIQUE constraint failed: coupons.code` thay vì câu dễ hiểu và mã 409.
-- Theo mã nguồn, xoá mã cũng chỉ cần token hợp lệ (cùng nguyên nhân BUG-FR17-05) và không có màn hình sửa mã; hai điểm này chưa có test riêng.
+- SUT không có giao diện hay API sửa mã (chữ U trong CRUD), nên không có test cho thao tác sửa.
 
 ## Mẫu bug — sao chép cho mỗi lỗi đã xác nhận
 
