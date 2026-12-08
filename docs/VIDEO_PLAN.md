@@ -1,19 +1,19 @@
-# Demo Video Plan — Task 2
+# Kế hoạch video demo — Task 2
 
-**Required:** unlisted YouTube video, at least 5 minutes, Vietnamese narration.
+**Yêu cầu:** video YouTube để chế độ unlisted, dài ít nhất 5 phút, thuyết minh bằng tiếng Việt.
 
-Suggested sequence (adapt to the real selected feature and run):
+Trình tự gợi ý (điều chỉnh theo chức năng và lần chạy thật):
 
-| Segment | Suggested duration | What to show |
+| Phần | Thời lượng gợi ý | Nội dung cần quay |
 |---|---:|---|
-| Introduction | 30-45 sec | State student ID, selected feature and test objective |
-| Authorship evidence | 15-30 sec | Show face-cam, or run `whoami` and `hostname` in terminal |
-| Test design/data | 45-60 sec | Explain selected test cases and the separate CSV/JSON data file |
-| Human review fix | 60-90 sec | Show one specific AI-generated issue and the correction you made |
-| Multi-browser execution | 90-120 sec | Run the feature on Chromium, Firefox and WebKit; show actual console output |
-| HTML report | 60-90 sec | Open the generated report; show student ID, ISO timestamp and test outcomes |
-| Wrap-up | 20-30 sec | State actual pass/fail/skip counts and limitations |
+| Giới thiệu | 30–45 giây | Nói MSSV, chức năng chọn demo và mục tiêu kiểm thử |
+| Bằng chứng tác giả | 15–30 giây | Bật face-cam, hoặc chạy `whoami` và `hostname` trong terminal |
+| Thiết kế test và dữ liệu | 45–60 giây | Giải thích các test case và file dữ liệu CSV/JSON tách riêng |
+| Chỗ đã sửa khi review | 60–90 giây | Chỉ ra một lỗi cụ thể trong script AI sinh và cách bạn sửa |
+| Chạy đa trình duyệt | 90–120 giây | Chạy chức năng trên Chromium, Firefox, WebKit; quay output thật trong console |
+| Báo cáo HTML | 60–90 giây | Mở báo cáo; chỉ ra MSSV, thời gian ISO và kết quả từng test |
+| Kết thúc | 20–30 giây | Nêu số pass/fail/skip thực tế và các hạn chế |
 
-The video must use your own Vietnamese narration and real execution. Do not use generated narration or fabricate the run.
+Video phải dùng giọng thuyết minh tiếng Việt của chính bạn và lần chạy thật. Không dùng giọng đọc tự động, không dựng lại lần chạy.
 
-**Unlisted YouTube URL:** TODO
+**Link YouTube (unlisted):** TODO

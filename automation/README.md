@@ -1,6 +1,6 @@
-# Playwright Automation Project
+# Project Playwright Automation
 
-## Install
+## Cài đặt
 
 ```powershell
 Copy-Item .env.example .env
@@ -8,11 +8,11 @@ npm install
 npx playwright install chromium firefox webkit
 ```
 
-Edit `.env` with the local URLs and verified test credentials. Never commit `.env`.
+Mở `.env` và điền URL cục bộ cùng thông tin tài khoản test đã kiểm tra. **Không** commit `.env`.
 
-## Run
+## Chạy test
 
-Start EShop first (see `../docs/SUT_SETUP.md`), then:
+Khởi động EShop trước (xem `../docs/SUT_SETUP.md`), sau đó:
 
 ```powershell
 npm run test:pool-a
@@ -20,8 +20,20 @@ npm run test:pool-b
 npm run test:pool-c
 ```
 
-Each feature command selects the matching spec and runs it on all three Playwright projects. `pool-c` defaults to the admin web URL; `pool-a` and `pool-b` default to the user web URL. Every invocation creates a timestamped HTML report folder.
+Mỗi lệnh chọn đúng file spec của chức năng và chạy trên cả 3 project trình duyệt. `pool-c` mặc định trỏ tới web admin (cổng 5174); `pool-a` và `pool-b` trỏ tới web người dùng (cổng 5173). Mỗi lần chạy tạo một thư mục báo cáo HTML có gắn thời gian.
 
-## Current state
+## Cấu trúc
 
-The three spec files contain skipped placeholders only. No feature-specific test cases have been authored or executed. Fill feature selection from HW02 first, then implement and review at least 12 cases per feature using the external JSON files.
+| Thư mục / file | Vai trò |
+|---|---|
+| `tests/pool-*.spec.js` | Script test của từng chức năng (FR-01, FR-09, FR-17) |
+| `test-data/pool-*.json` | Dữ liệu test tách riêng, không viết cứng trong script |
+| `pages/` | Page object (ví dụ `RegisterPage`, `LoginPage`) |
+| `utils/` | Hàm đọc dữ liệu test, tạo email/mã duy nhất cho mỗi trình duyệt |
+| `scripts/run-pool.mjs` | Chạy một chức năng trên 3 trình duyệt và đặt thư mục báo cáo |
+| `reports/` | Báo cáo HTML thực tế của các lần chạy |
+
+## Trạng thái hiện tại
+
+- FR-01 (`pool-a`): 15 test case, đã chạy trên Chromium, Firefox, WebKit.
+- FR-09 (`pool-b`) và FR-17 (`pool-c`): vẫn là test giữ chỗ (`test.skip`), chưa thiết kế và chưa chạy.

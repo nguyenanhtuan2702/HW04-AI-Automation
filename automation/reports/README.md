@@ -1,5 +1,11 @@
-# HTML Reports
+# Báo cáo HTML
 
-Run `npm run test:pool-a`, `npm run test:pool-b` or `npm run test:pool-c` from `automation/`. Each invocation creates a timestamped report directory. Commit the actual HTML report output to the public assignment repository as required by the homework.
+Chạy `npm run test:pool-a`, `npm run test:pool-b` hoặc `npm run test:pool-c` trong thư mục `automation/`. Mỗi lần chạy tạo một thư mục báo cáo riêng có gắn thời gian. Báo cáo HTML thực tế phải được commit lên repo public theo yêu cầu đề bài.
 
-The HTML report title is configured as `Run by: YOUR_STUDENT_ID | <ISO timestamp>` and the same values are included in Playwright config metadata. Verify the generated report visibly displays both before submission.
+Tiêu đề báo cáo có dạng `Run by: <MSSV> | <thời gian ISO>`, và cùng thông tin đó nằm trong phần metadata của Playwright. Trước khi nộp, mở báo cáo để kiểm tra cả hai thông tin đều hiển thị.
+
+Danh sách các lần chạy:
+
+| Thư mục | Chức năng | Trình duyệt | Kết quả |
+|---|---|---|---|
+| `pool-a-2026-12-08T13-11-12.497Z` | FR-01 | Chromium, Firefox, WebKit | 45 lượt: 18 pass, 27 fail |

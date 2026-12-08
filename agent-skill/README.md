@@ -1,3 +1,3 @@
 # Agent Skill
 
-`SKILL.md` is a reusable workflow skill scaffold for the HW04 Playwright automation process. Review it against the actual course lectures and revise it after using it on one complete selected feature. The assignment asks for a skill submission and a video demonstrating its end-to-end use for the Agent Skills rubric.
+`SKILL.md` là bộ khung skill dùng lại cho quy trình tự động hoá Playwright của HW04. Hãy đối chiếu với bài giảng của môn học và chỉnh lại sau khi dùng nó trên một chức năng trọn vẹn. Đề bài yêu cầu nộp skill kèm một video minh hoạ việc dùng skill từ đầu đến cuối (tiêu chí Agent Skills, 10 điểm).

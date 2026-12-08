@@ -1,37 +1,37 @@
-# HW04-AI Work Plan
+# Kế hoạch thực hiện HW04-AI
 
-## Scope from the assignment
+## Phạm vi theo đề bài
 
-- Individual assignment, stated duration: 10 hours. Deadline is the Moodle submission link (the PDF does not state a calendar date).
-- Select three web features: one from Pool A, one from Pool B, and one from Pool C. Reuse the exact choices made in HW02. If HW02 was not completed, self-declare three features from Pools A-C and explain why.
-- Convert at least 12 test cases per feature into automation scripts (at least 36 total).
-- Use external CSV/JSON data files, at least three distinct assertion patterns, and run each feature on Chromium, Firefox and WebKit.
-- Produce HTML reports, review/correct the AI-generated scripts, log genuine defects in the report and GitHub Issues (with screenshots), and document unautomated cases.
-- Record a Vietnamese narrated unlisted YouTube demo of at least 5 minutes, showing an end-to-end run, multi-browser execution, HTML report, and at least one script correction. Show face-cam or run `whoami` and `hostname` in the terminal.
-- Attach the mandatory AI Audit Report and a 200-300-word AI Critique.
-- Maintain a public GitHub repository with at least 8 commits that change `.spec.js`, `.spec.ts`, or equivalent test-script files.
+- Bài cá nhân, thời lượng dự kiến 10 giờ. Hạn nộp theo link nộp bài trên Moodle (PDF không ghi ngày cụ thể).
+- Chọn 3 chức năng web: mỗi Pool A, B, C một chức năng, giống lựa chọn ở HW02. Nếu chưa làm HW02 thì tự chọn 3 chức năng từ Pool A–C và giải thích lý do.
+- Chuyển ít nhất 12 test case mỗi chức năng thành script tự động (tối thiểu 36 test case).
+- Dữ liệu test để trong file CSV/JSON riêng, dùng ít nhất 3 kiểu assertion khác nhau, mỗi chức năng chạy trên Chromium, Firefox và WebKit.
+- Tạo báo cáo HTML, review và sửa script do AI sinh ra, ghi bug thật vào báo cáo và GitHub Issues (kèm ảnh chụp), ghi lại các test case không tự động hoá được.
+- Quay video YouTube ở chế độ unlisted, thuyết minh tiếng Việt, dài ít nhất 5 phút: chạy một script từ đầu đến cuối, chạy đa trình duyệt, mở báo cáo HTML, kể ít nhất một chỗ đã sửa trong script AI. Có face-cam hoặc chạy `whoami` và `hostname` trong terminal.
+- Bắt buộc có AI Audit Report và AI Critique dài 200–300 từ.
+- Repo GitHub public có ít nhất 8 commit có sửa file `.spec.js`, `.spec.ts` hoặc file test tương đương.
 
-## Suggested sequence
+## Trình tự đề xuất
 
-| Step | Work | Exit condition |
+| Bước | Công việc | Điều kiện hoàn thành |
 |---|---|---|
-| 1 | Confirm exact HW02 feature selections | One Pool A, one Pool B, one Pool C feature recorded in `FEATURE_SELECTION.md` |
-| 2 | Clone and run EShop | Backend, user web and admin web start locally; test accounts confirmed from seed data |
-| 3 | Inspect each selected feature | UI flow, requirements, selectors and dependencies documented |
-| 4 | Prepare test design | At least 12 positive/negative/edge test cases per feature in `TEST_CASE_MATRIX.md` |
-| 5 | Generate scripts incrementally with AI | Each AI step and output captured in `AI_AUDIT_LOG.md` |
-| 6 | Separate test data | Every data-driven case reads CSV/JSON; no inline arrays/objects as the test-data source |
-| 7 | Human review and refinement | Fragile selectors, assertions, waits and missing boundaries checked and documented |
-| 8 | Cross-browser execution | Every feature runs in Chromium, Firefox and WebKit; separate HTML report per feature/run |
-| 9 | Defect documentation | Genuine failures triaged; issue screenshots and reproduction steps attached where applicable |
-| 10 | Git history | At least 8 distinct commits each changing test script files |
-| 11 | Reporting and demo | Main report, 200-300-word critique, AI audit, commit log, README summary and 5+ minute video link complete |
-| 12 | Final packaging | ZIP contains all required items and matches the required filename pattern |
+| 1 | Xác nhận 3 chức năng đã chọn ở HW02 | Ghi đủ một chức năng mỗi Pool A, B, C vào `FEATURE_SELECTION.md` |
+| 2 | Clone và chạy EShop | Backend, web người dùng, web admin chạy được; đã xác nhận tài khoản test từ dữ liệu seed |
+| 3 | Khảo sát từng chức năng | Đã ghi lại luồng giao diện, yêu cầu, locator và phụ thuộc |
+| 4 | Thiết kế test | Ít nhất 12 test case positive/negative/edge mỗi chức năng trong `TEST_CASE_MATRIX.md` |
+| 5 | Sinh script từng bước với AI | Mỗi bước và kết quả AI được ghi vào `AI_AUDIT_LOG.md` |
+| 6 | Tách dữ liệu test | Mọi test đọc dữ liệu từ CSV/JSON; không dùng mảng/đối tượng viết cứng làm nguồn dữ liệu |
+| 7 | Review và chỉnh sửa | Đã kiểm tra và ghi lại các vấn đề về locator, assertion, cách chờ và các trường hợp biên |
+| 8 | Chạy đa trình duyệt | Mỗi chức năng chạy trên Chromium, Firefox, WebKit; mỗi lần chạy có báo cáo HTML riêng |
+| 9 | Ghi nhận bug | Đã phân loại các lỗi thật; issue có ảnh chụp và các bước tái hiện |
+| 10 | Lịch sử Git | Ít nhất 8 commit riêng biệt có sửa file test |
+| 11 | Báo cáo và demo | Đủ báo cáo chính, AI Critique 200–300 từ, AI audit, commit log, bảng tổng kết trong README và link video ≥ 5 phút |
+| 12 | Đóng gói nộp bài | File ZIP chứa đủ mục yêu cầu và đặt tên đúng quy định |
 
-## Final ZIP name
+## Tên file ZIP nộp bài
 
-`YOUR_STUDENT_ID_HW04_AI_Automation_<SelfAssessedGrade>.zip` where `<SelfAssessedGrade>` is a three-digit score from `000` to `100`.
+`23120184_HW04_AI_Automation_<SelfAssessedGrade>.zip`, trong đó `<SelfAssessedGrade>` là điểm tự chấm gồm 3 chữ số, từ `000` đến `100`.
 
-## Do not fabricate
+## Không được ngụy tạo
 
-Actual browser results, timestamps inside execution reports, Git commits, discovered bugs, screenshots, video links, and AI interactions must come from real work and execution. Templates in this workspace are not evidence of completed work.
+Kết quả chạy trên trình duyệt, thời gian trong báo cáo, commit Git, bug, ảnh chụp, link video và các tương tác với AI đều phải đến từ công việc và lần chạy thật. Các mẫu trong workspace này không phải là bằng chứng đã làm xong.

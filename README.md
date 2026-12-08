@@ -1,40 +1,40 @@
-# HW04-AI — Automation Testing
+# HW04-AI — Kiểm thử tự động (Automation Testing)
 
-**Student ID:** 23120184  
-**Course:** Software Testing  
-**Assignment:** HW04-AI — Automation Testing  
-**Features:** FR-01 Account registration (Pool A), FR-09 Discount coupons (Pool B), FR-17 Coupon management CRUD (Pool C)  
-**Bug reports:** GitHub Issues on the group repo https://github.com/nguyenanhtuan2702/eshop-sut/issues  
-**Status:** SUT cloned and analysed; feature-specific tests and execution evidence are not completed yet.
+**MSSV:** 23120184  
+**Môn học:** Kiểm thử phần mềm  
+**Bài tập:** HW04-AI — Automation Testing  
+**Chức năng chọn:** FR-01 Đăng ký tài khoản (Pool A), FR-09 Mã giảm giá (Pool B), FR-17 Quản lý mã giảm giá CRUD (Pool C)  
+**Báo cáo bug:** GitHub Issues trên repo nhóm https://github.com/nguyenanhtuan2702/eshop-sut/issues  
+**Trạng thái:** FR-01 đã tự động hoá và chạy trên 3 trình duyệt; FR-09 và FR-17 chưa làm; chưa có video demo.
 
-## What's in this workspace
+## Cấu trúc thư mục
 
-- `assignment/` — original assignment PDF.
-- `docs/` — work plan, feature selection, test-case matrix, report and audit templates.
-- `automation/` — Playwright JavaScript project scaffold with Chromium, Firefox and WebKit projects.
-- `agent-skill/` — reusable workflow skill scaffold for AI-assisted automation.
-- `eshop-sut/` — cloned SUT repository will be placed here by the clone script. It is intentionally not bundled or fabricated.
+- `assignment/` — file PDF đề bài gốc.
+- `docs/` — kế hoạch, lựa chọn chức năng, ma trận test case, báo cáo chính, bug report, AI audit log và các mẫu tài liệu.
+- `automation/` — project Playwright (JavaScript) chạy trên Chromium, Firefox và WebKit.
+- `agent-skill/` — Agent Skill dùng lại cho quy trình tự động hoá có AI hỗ trợ.
+- `eshop-sut/` — mã nguồn SUT do script clone tải về. Thư mục này **không** được đưa lên repo (đã có trong `.gitignore`).
 
-## Start here (Windows PowerShell)
+## Bắt đầu (Windows PowerShell)
 
-1. Read `docs/WORK_PLAN.md` and `docs/FEATURE_SELECTION.md` (selected features and source-code analysis).
-2. Open PowerShell in this folder and run:
+1. Đọc `docs/WORK_PLAN.md` và `docs/FEATURE_SELECTION.md` (chức năng đã chọn và phân tích mã nguồn).
+2. Mở PowerShell tại thư mục này và chạy:
 
    ```powershell
    .\scripts\clone-sut.ps1
    ```
 
-3. Follow `docs/SUT_SETUP.md` to install and run the EShop backend, web frontend and admin frontend.
-4. Open a second terminal at `automation/`, copy `.env.example` to `.env`, then fill in test account details locally. Do not commit `.env`.
-5. Install Playwright and browser binaries:
+3. Làm theo `docs/SUT_SETUP.md` để cài và chạy backend, web người dùng và web admin của EShop.
+4. Mở terminal thứ hai tại `automation/`, sao chép `.env.example` thành `.env`, rồi điền thông tin tài khoản test. **Không** commit `.env`.
+5. Cài Playwright và trình duyệt:
 
    ```powershell
    npm install
    npx playwright install chromium firefox webkit
    ```
 
-6. Replace the skipped placeholders in `automation/tests/pool-a.spec.js`, `pool-b.spec.js`, and `pool-c.spec.js` with the test cases you designed. Store test data in the corresponding JSON files under `automation/test-data/`.
-7. Run one feature at a time:
+6. Viết test case đã thiết kế vào `automation/tests/pool-a.spec.js`, `pool-b.spec.js`, `pool-c.spec.js`. Dữ liệu test đặt trong file JSON tương ứng ở `automation/test-data/`.
+7. Chạy từng chức năng:
 
    ```powershell
    npm run test:pool-a
@@ -42,17 +42,17 @@
    npm run test:pool-c
    ```
 
-   Each command runs its feature against all three configured browser projects and creates a separate HTML report under `automation/reports/`. The report title is configured to include `Run by: YOUR_STUDENT_ID` and an ISO timestamp.
+   Mỗi lệnh chạy chức năng đó trên cả 3 trình duyệt và tạo một báo cáo HTML riêng trong `automation/reports/`. Tiêu đề báo cáo có dạng `Run by: <MSSV> | <thời gian ISO>`.
 
-8. Review and use `agent-skill/SKILL.md` on one complete feature; update it based on the real workflow.
-9. Follow `docs/COMMIT_PLAN.md` for at least 8 meaningful commits that each modify one or more `.spec.js` test-script files.
+8. Xem lại và dùng `agent-skill/SKILL.md` cho một chức năng trọn vẹn; cập nhật skill theo quy trình thực tế.
+9. Làm theo `docs/COMMIT_PLAN.md` để có ít nhất 8 commit có sửa file test `.spec.js`.
 
-## Important boundaries
+## Lưu ý quan trọng
 
-- This starter does **not** claim any test has passed, any bug has been found, or any report/video has been produced.
-- Seed credentials and the data-reset behaviour are documented in `docs/SUT_SETUP.md`.
+- Mọi số liệu (pass/fail, bug, báo cáo, video) chỉ được ghi khi đã thực sự chạy hoặc thực hiện.
+- Tài khoản mẫu và cách reset dữ liệu được ghi trong `docs/SUT_SETUP.md`.
 
-## Official source
+## Nguồn chính thức
 
-- SUT repository: https://github.com/ttbhanh/eshop-sut
-- The assignment PDF is included in `assignment/`.
+- Repo SUT: https://github.com/ttbhanh/eshop-sut
+- File PDF đề bài nằm trong `assignment/`.

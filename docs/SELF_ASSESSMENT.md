@@ -1,12 +1,12 @@
-# Self-Assessment — HW04-AI
+# Tự đánh giá — HW04-AI
 
-| No. | Criterion | Maximum | Self-assessed grade | Evidence |
+| STT | Tiêu chí | Điểm tối đa | Điểm tự chấm | Bằng chứng |
 |---:|---|---:|---:|---|
-| 1 | Task 1 — Feature A | 25 | TODO | TODO |
-| 2 | Task 1 — Feature B | 25 | TODO | TODO |
-| 3 | Task 1 — Feature C | 25 | TODO | TODO |
-| 4 | Task 2 — Demo video | 15 | TODO | TODO |
+| 1 | Task 1 — Chức năng A (FR-01) | 25 | TODO | TODO |
+| 2 | Task 1 — Chức năng B (FR-09) | 25 | TODO | TODO |
+| 3 | Task 1 — Chức năng C (FR-17) | 25 | TODO | TODO |
+| 4 | Task 2 — Video demo | 15 | TODO | TODO |
 | 5 | Agent Skills | 10 | TODO | TODO |
-|  | **Total** | **100** | **TODO** |  |
+|  | **Tổng** | **100** | **TODO** |  |
 
-The assessment table above follows the PDF's page 7 rubric. Assign self-scores only after reviewing the real evidence.
+Bảng trên theo thang điểm ở trang 7 của PDF đề bài. Chỉ tự chấm sau khi đã xem lại bằng chứng thật.

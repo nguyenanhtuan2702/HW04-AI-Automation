@@ -1,17 +1,27 @@
-# External Test Data
+# Dữ liệu test tách riêng
 
-Each selected feature has its own JSON file. Populate each `cases` array with at least 12 real test-data records and load them through `utils/load-test-data.js`.
+Mỗi chức năng có một file JSON riêng. Mảng `cases` chứa ít nhất 12 bản ghi test thật, được đọc qua `utils/load-test-data.js`.
 
-Suggested record shape (adapt it to the feature):
+| File | Chức năng |
+|---|---|
+| `pool-a.json` | FR-01 Đăng ký tài khoản |
+| `pool-b.json` | FR-09 Mã giảm giá |
+| `pool-c.json` | FR-17 Quản lý mã giảm giá (admin) |
+
+Cấu trúc một bản ghi (điều chỉnh theo từng chức năng):
 
 ```json
 {
   "id": "A-01",
-  "title": "Descriptive scenario name",
+  "title": "Mô tả ngắn kịch bản",
   "type": "positive",
+  "technique": "Kỹ thuật thiết kế test",
+  "specRef": "Mục đặc tả liên quan",
   "input": { "field": "value" },
-  "expected": { "message": "Expected user-visible result" }
+  "expected": { "outcome": "kết quả mong đợi" }
 }
 ```
 
-This is a shape example only, not a real EShop test case. Avoid passwords, tokens or personal information in committed test data.
+Chuỗi `{uid}` trong dữ liệu được thay lúc chạy bằng tên trình duyệt + thời gian + chuỗi ngẫu nhiên, để các trình duyệt chạy song song không trùng email hay mã coupon.
+
+Không đưa mật khẩu thật, token hay thông tin cá nhân vào file dữ liệu được commit; tài khoản dùng chung lấy từ `.env`.

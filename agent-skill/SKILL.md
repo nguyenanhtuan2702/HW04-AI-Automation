@@ -1,109 +1,112 @@
 ---
 name: hw04-playwright-automation
 version: 1.0.0
-description: A reusable, evidence-driven workflow for building data-driven Playwright tests for the EShop HW04-AI assignment across Chromium, Firefox and WebKit.
+description: Quy trình dùng lại được, dựa trên bằng chứng thật, để xây dựng test Playwright data-driven cho bài HW04-AI (SUT EShop) trên Chromium, Firefox và WebKit.
 ---
 
-# HW04 Playwright Automation Skill
+# Skill tự động hoá Playwright cho HW04
 
-## Purpose
+## Mục đích
 
-Guide an AI coding agent through the automation workflow without replacing student review or inventing execution evidence. Apply this skill to one explicitly selected EShop web feature at a time.
+Hướng dẫn một AI coding agent đi qua quy trình tự động hoá mà không thay thế phần review của sinh viên và không bịa ra bằng chứng chạy test. Mỗi lần chỉ áp dụng cho một chức năng web EShop đã được chọn rõ ràng.
 
-## Required inputs
+## Thông tin cần có
 
-Before editing code, confirm:
+Trước khi sửa code, xác nhận:
 
-1. Student ID and local repository path.
-2. Exact feature ID/name and pool (A, B or C), copied from the student's HW02 selection.
-3. Relevant SUT requirement/specification and current UI route.
-4. Existing manual test cases or approved test design.
-5. SUT base URL, test-account setup and data-reset constraints.
+1. MSSV và đường dẫn repo trên máy.
+2. Mã/tên chức năng và Pool (A, B hoặc C), lấy đúng theo lựa chọn HW02 của sinh viên.
+3. Yêu cầu/đặc tả liên quan của SUT và route giao diện hiện tại.
+4. Test case thủ công đã có hoặc bản thiết kế test đã được duyệt.
+5. URL gốc của SUT, cách chuẩn bị tài khoản test và giới hạn khi reset dữ liệu.
 
-If any feature selection is unknown, stop feature-specific implementation and ask for the missing selection. Do not silently pick another feature.
+Nếu chưa biết chức năng nào được chọn, dừng phần việc riêng cho chức năng và hỏi lại. Không tự ý chọn chức năng khác.
 
-## Workflow
+## Quy trình
 
-### 1. Inspect before coding
+### 1. Khảo sát trước khi viết code
 
-- Read the selected feature's requirements and the relevant frontend/backend implementation.
-- Inspect current DOM and accessible roles/names before proposing locators.
-- Trace setup, authentication, state changes and cleanup dependencies.
-- Identify which tests can run independently and which require isolated data.
-- Record assumptions and open questions.
+- Đọc yêu cầu của chức năng và phần code frontend/backend liên quan.
+- Xem DOM thật và role/tên accessibility trước khi đề xuất locator.
+- Lần theo các bước chuẩn bị, đăng nhập, thay đổi trạng thái và dọn dẹp.
+- Xác định test nào chạy độc lập được, test nào cần dữ liệu tách riêng.
+- Ghi lại các giả định và câu hỏi còn mở.
 
-### 2. Build the test design
+### 2. Thiết kế test
 
-- Create at least 12 test cases for the selected feature.
-- Include positive, negative and edge/boundary cases where the requirement supports them.
-- Each case must have a unique ID, objective, preconditions, external data key, steps and observable expected result.
-- Avoid duplicate cases that exercise the same behavior without adding meaningful coverage.
-- Do not invent requirements; mark ambiguous expected behavior for human confirmation.
+- Tạo ít nhất 12 test case cho chức năng.
+- Có đủ case positive, negative và edge/biên khi yêu cầu cho phép.
+- Mỗi case có mã riêng, mục tiêu, điều kiện trước, khoá dữ liệu, các bước và kết quả mong đợi quan sát được.
+- Tránh case trùng lặp kiểm tra cùng một hành vi mà không tăng độ phủ.
+- Không tự bịa yêu cầu; hành vi mong đợi còn mơ hồ thì đánh dấu để người duyệt xác nhận.
 
-### 3. Prepare external data
+### 3. Chuẩn bị dữ liệu tách riêng
 
-- Store test inputs and expected values in the matching `automation/test-data/pool-*.json` or CSV file.
-- Validate the file shape and required fields before running tests.
-- Do not place the feature's data matrix in inline arrays/objects in the `.spec.js` file.
-- Keep secrets out of committed data files; use environment variables for credentials.
+- Đặt dữ liệu đầu vào và giá trị mong đợi trong file `automation/test-data/pool-*.json` hoặc CSV tương ứng.
+- Kiểm tra cấu trúc file và các trường bắt buộc trước khi chạy test.
+- Không đặt ma trận dữ liệu của chức năng thành mảng/đối tượng viết cứng trong file `.spec.js`.
+- Không đưa bí mật vào file dữ liệu được commit; thông tin đăng nhập lấy từ biến môi trường.
+- Giá trị phải duy nhất (email, mã coupon) dùng placeholder `{uid}` để mỗi trình duyệt và mỗi lần chạy không trùng nhau.
 
-### 4. Generate Playwright scripts incrementally
+### 4. Sinh script Playwright từng bước
 
-- Add one coherent group of scenarios at a time to the matching `.spec.js` file.
-- Use `getByRole`, `getByLabel`, `getByPlaceholder` or stable `data-testid` selectors when supported by the UI.
-- Prefer auto-waiting locators and web-first assertions over fixed sleeps.
-- Use at least three distinct assertion patterns across the feature suite (for example visibility, text/value, URL, count, enabled/disabled, or attribute assertions).
-- Keep tests independent and make setup/cleanup explicit.
-- Add useful failure context, screenshots or traces through Playwright configuration.
+- Mỗi lần chỉ thêm một nhóm kịch bản liên quan vào file `.spec.js` tương ứng.
+- Ưu tiên `getByRole`, `getByLabel`, `getByPlaceholder` hoặc `data-testid` ổn định nếu giao diện hỗ trợ; nếu nhãn không gắn với input thì tìm theo dòng form chứa nhãn.
+- Dùng locator tự chờ và web-first assertion thay vì `waitForTimeout`.
+- Dùng ít nhất 3 kiểu assertion khác nhau trong bộ test của chức năng (ví dụ: hiển thị, nội dung/giá trị, URL, số lượng, bật/tắt, thuộc tính).
+- Giữ các test độc lập; viết rõ phần chuẩn bị và dọn dẹp.
+- Bật ảnh chụp, trace để có ngữ cảnh khi test fail (qua cấu hình Playwright).
 
-### 5. Human review checklist
+### 5. Danh sách review của con người
 
-For each generated scenario, present:
+Với mỗi kịch bản đã sinh, trình bày:
 
-- Requirement/test-case ID mapped to the test title.
-- Locator rationale and whether it is stable.
-- Assertions and the user-visible behavior each one proves.
-- Data source and cleanup strategy.
-- Potential flakiness, environment dependence and missing boundary cases.
+- Mã yêu cầu/test case ánh xạ với tên test.
+- Lý do chọn locator và mức độ ổn định của nó.
+- Các assertion và hành vi người dùng mà mỗi assertion chứng minh.
+- Nguồn dữ liệu và cách dọn dẹp.
+- Nguy cơ chạy chập chờn, phụ thuộc môi trường và các trường hợp biên còn thiếu.
+- Thứ tự assertion: điểm đồng bộ phải là thứ thay đổi sau hành động (ví dụ hộp lỗi xuất hiện), không phải thứ đúng sẵn từ trước (ví dụ URL chưa đổi).
 
-Do not claim a test is correct merely because it compiles. Ask the student to review meaningful logic and selectors before interpreting results.
+Không khẳng định test đúng chỉ vì nó chạy được. Yêu cầu sinh viên review logic và locator trước khi diễn giải kết quả.
 
-### 6. Execute across browsers
+### 6. Chạy trên nhiều trình duyệt
 
-- Run the selected feature on Chromium, Firefox and WebKit.
-- Use the configured HTML reporter and verify the report title visibly includes `Run by: <StudentID>` and an ISO timestamp.
-- Keep a separate report output for each feature run.
-- Distinguish product failures from test-script defects, browser setup problems and SUT startup issues.
-- Never fabricate counts, screenshots, timestamps or successful results.
+- Chạy chức năng trên Chromium, Firefox và WebKit.
+- Dùng HTML reporter đã cấu hình và kiểm tra tiêu đề báo cáo hiển thị `Run by: <MSSV>` cùng thời gian ISO.
+- Mỗi lần chạy một chức năng có một thư mục báo cáo riêng.
+- Phân biệt lỗi sản phẩm với lỗi script test, lỗi cài trình duyệt và lỗi khởi động SUT.
+- Tuyệt đối không bịa số liệu, ảnh chụp, thời gian hay kết quả pass.
 
-### 7. Analyse failures and defects
+### 7. Phân tích lỗi và bug
 
-- Reproduce a suspected defect independently before calling it a product bug.
-- Capture exact steps, expected and actual outcomes, environment and screenshot.
-- Only recommend a GitHub Issue after the student confirms it is a genuine SUT defect.
-- Record any test cases not automated and the concrete reason.
+- Tái hiện độc lập nghi vấn lỗi trước khi gọi đó là bug sản phẩm (ví dụ đối chiếu database qua API).
+- Kiểm tra case có bị lỗi khác "che mất" không (bị từ chối nhưng sai lý do); nếu có, thêm case cô lập lỗi.
+- Ghi đúng các bước, kết quả mong đợi, kết quả thực tế, môi trường và ảnh chụp.
+- Chỉ đề xuất tạo GitHub Issue sau khi sinh viên xác nhận đó là lỗi thật của SUT.
+- Ghi lại các test case không tự động hoá được và lý do cụ thể.
 
-### 8. Update assignment evidence
+### 8. Cập nhật bằng chứng bài tập
 
-- Update `docs/TEST_CASE_MATRIX.md`, `docs/MAIN_REPORT.md`, `docs/BUG_REPORTS.md` and `docs/AI_AUDIT_LOG.md` with factual details.
-- The AI audit entry must include tool, date/time, exact prompt, output and the student's review.
-- Leave the AI Critique for the student to write after real errors and corrections are observed; it must be 200-300 words.
-- Commit incremental test-script changes. Only commits that modify `.spec.js`, `.spec.ts` or equivalent test scripts count toward the assignment's minimum of eight.
+- Cập nhật `docs/TEST_CASE_MATRIX.md`, `docs/MAIN_REPORT.md`, `docs/BUG_REPORTS.md` và `docs/AI_AUDIT_LOG.md` bằng thông tin thật.
+- Mỗi mục AI audit phải có công cụ, ngày giờ, prompt nguyên văn, kết quả và phần review của sinh viên.
+- Để sinh viên tự viết AI Critique sau khi đã thấy lỗi thật và các chỗ sửa; độ dài 200–300 từ.
+- Commit thay đổi script test theo từng bước. Chỉ commit có sửa `.spec.js`, `.spec.ts` hoặc script test tương đương mới được tính vào tối thiểu 8 commit.
 
-## Output expectations
+## Kết quả cần báo cáo
 
-At the end of a feature iteration, report:
+Cuối mỗi vòng làm một chức năng, báo cáo:
 
-1. Test cases designed, automated and not automated.
-2. Files changed.
-3. Assertion patterns used.
-4. Browser runs and verified report paths.
-5. Failures classified as product defects, test defects or environment issues.
-6. Human review items still requiring the student's decision.
+1. Số test case đã thiết kế, đã tự động hoá và không tự động hoá được.
+2. Các file đã thay đổi.
+3. Các kiểu assertion đã dùng.
+4. Các lần chạy trên trình duyệt và đường dẫn báo cáo đã kiểm tra.
+5. Các lỗi được phân loại: lỗi sản phẩm, lỗi test hay vấn đề môi trường.
+6. Các điểm review còn chờ sinh viên quyết định.
 
-## Safety and integrity constraints
+## Ràng buộc an toàn và trung thực
 
-- Never fabricate tests, test outputs, Git history, bugs, issue links, video recordings or AI audit interactions.
-- Never invent a feature selection or an expected result unsupported by the SUT specification.
-- Do not commit credentials, tokens, cookies or private user data.
-- The student remains responsible for reviewing and understanding all submitted code and evidence.
+- Không bao giờ bịa test, kết quả test, lịch sử Git, bug, link issue, video hay tương tác AI.
+- Không tự đặt ra lựa chọn chức năng hoặc kết quả mong đợi không có trong đặc tả SUT.
+- Không commit thông tin đăng nhập, token, cookie hay dữ liệu cá nhân.
+- Sinh viên vẫn chịu trách nhiệm review và hiểu toàn bộ code và bằng chứng nộp lên.

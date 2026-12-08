@@ -1,22 +1,20 @@
-# EShop SUT — Setup Notes
+# Ghi chú cài đặt SUT EShop
 
-Official repository: https://github.com/ttbhanh/eshop-sut  
-The assignment scopes the **web** frontend, not the mobile app.
+Repo chính thức: https://github.com/ttbhanh/eshop-sut  
+Đề bài chỉ kiểm thử phần **web**, không kiểm thử ứng dụng mobile.
 
-## Repository components and default ports
+## Thành phần và cổng mặc định
 
-The public repository documentation describes these local services:
-
-| Component | Default URL | Folder |
+| Thành phần | URL mặc định | Thư mục |
 |---|---|---|
 | Backend API | `http://localhost:3000` | `backend/` |
-| User web frontend | `http://localhost:5173` | `frontend-web/` |
-| Admin web frontend | `http://localhost:5174` | `frontend-admin/` |
-| Mobile app | Not required for HW04 | `frontend-mobile/` |
+| Web người dùng | `http://localhost:5173` | `frontend-web/` |
+| Web admin | `http://localhost:5174` | `frontend-admin/` |
+| Ứng dụng mobile | Không dùng cho HW04 | `frontend-mobile/` |
 
-## Start the SUT on Windows PowerShell
+## Chạy SUT trên Windows PowerShell
 
-First clone the source from the workspace root using `scripts/clone-sut.ps1`.
+Trước tiên clone mã nguồn từ thư mục gốc workspace bằng `scripts/clone-sut.ps1`.
 
 **Terminal 1 — backend**
 
@@ -27,7 +25,7 @@ node .\database.js
 node .\server.js
 ```
 
-**Terminal 2 — user web frontend**
+**Terminal 2 — web người dùng**
 
 ```powershell
 cd .\eshop-sut\frontend-web
@@ -35,7 +33,7 @@ npm install
 npm run dev
 ```
 
-**Terminal 3 — admin web frontend**
+**Terminal 3 — web admin**
 
 ```powershell
 cd .\eshop-sut\frontend-admin
@@ -43,20 +41,20 @@ npm install
 npm run dev
 ```
 
-Keep all three terminals running while tests execute. Confirm the actual URLs printed by Vite.
+Giữ cả 3 terminal chạy trong lúc chạy test. Kiểm tra URL thực tế mà Vite in ra.
 
-## Credentials and data reset (verified in source on 2026-12-08)
+## Tài khoản và reset dữ liệu (đã kiểm tra trong mã nguồn ngày 2026-12-08)
 
-`backend/database.js` seeds `admin@eshop.com` / `Admin123!` (admin) and `test@eshop.com` / `Test1234!` (user). The setup guide's `admin123` is outdated. Put them only in the local, ignored `.env`.
+`backend/database.js` tạo sẵn `admin@eshop.com` / `Admin123!` (admin) và `test@eshop.com` / `Test1234!` (user). Mật khẩu `admin123` trong setup guide của SUT đã cũ. Chỉ ghi các mật khẩu này vào file `.env` cục bộ (đã bị Git bỏ qua).
 
-`database.js` **drops and re-seeds all tables every time `node server.js` starts** (the server `require`s it). Restart the backend before each full test run to get clean data; running `node database.js` separately is not needed.
+`database.js` **xoá và tạo lại toàn bộ bảng mỗi lần `node server.js` khởi động** (vì server `require` file này). Muốn có dữ liệu sạch trước mỗi lần chạy test, chỉ cần khởi động lại backend; không cần chạy riêng `node database.js`.
 
-## Testing target
+## Đích kiểm thử
 
-- Pool A and Pool B usually target the user frontend unless the selected feature is served elsewhere.
-- Pool C targets the admin frontend by default in the provided runner.
-- Override URLs in `.env` if your local Vite ports differ.
+- Pool A và Pool B chạy trên web người dùng.
+- Pool C chạy trên web admin (runner đã cấu hình sẵn).
+- Nếu cổng Vite trên máy khác mặc định, sửa URL trong `.env`.
 
-## Source pages
+## Tài liệu gốc
 
-See the upstream `setup_guide.md`, `README.md` and `api_specification.md` in the linked SUT repository. Re-check these files after cloning because the repository may change.
+Xem `setup_guide.md`, `README.md` và `api_specification.md` trong repo SUT. Kiểm tra lại sau khi clone vì repo có thể thay đổi.

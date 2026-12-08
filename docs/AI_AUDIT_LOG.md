@@ -1,97 +1,133 @@
 # AI Audit Report — HW04-AI
 
-The assignment requires an explicit AI declaration and an interaction log including the AI tool name, date/time, prompt and AI output. Append one record for every AI interaction used for this assignment. Preserve enough detail for the instructor to audit the process.
+Đề bài yêu cầu khai báo rõ việc dùng AI và ghi nhật ký từng lần tương tác gồm: tên công cụ AI, ngày giờ, prompt và kết quả AI trả về. Mỗi lần dùng AI cho bài này thêm một mục mới, đủ chi tiết để giảng viên kiểm tra lại quy trình.
 
-## Declaration
+Prompt được giữ **nguyên văn** như đã gõ (kể cả lỗi chính tả); phần mô tả kết quả viết bằng tiếng Việt.
 
-I use AI tools for the following tasks: assignment analysis and workspace scaffolding (ChatGPT); project review, SUT analysis, test design, Playwright script generation, test execution and bug-report drafting (Claude Code). I will add each subsequent interaction below. Update this declaration if the actual tools or scope change.
+## Khai báo
 
-## Interaction 001
+"I use AI tools for the following tasks" (câu khai báo theo đề bài): tôi dùng AI cho các việc sau — phân tích đề bài và dựng khung workspace (ChatGPT); review project, phân tích SUT, thiết kế test, sinh script Playwright, chạy test, soạn nháp báo cáo bug và chuyển tài liệu sang tiếng Việt (Claude Code). Các lần tương tác tiếp theo sẽ được thêm bên dưới; cập nhật khai báo này nếu công cụ hoặc phạm vi thay đổi.
 
-- **AI tool:** ChatGPT (OpenAI)
-- **Date/time:** 2026-12-08 19:20 +07:00 (Asia/Ho_Chi_Minh)
+## Tương tác 001
+
+- **Công cụ AI:** ChatGPT (OpenAI)
+- **Ngày giờ:** 2026-12-08 19:20 +07:00 (Asia/Ho_Chi_Minh)
 - **Prompt:** “Đọc bài tập này và gửi cho tui thư mục hw này và chuẩn bị cho tui thư mục repo đó để tui bắt đầu làm”
-- **AI output:** Read the 8-page HW04 PDF; summarized the required feature selection, 36-case minimum, external test data, three assertion patterns, three browsers, HTML reports with student ID and ISO timestamp, human review, demo video, AI critique/audit and 8 test-script commits; created this starter workspace and Playwright scaffolding. The EShop source was not cloned in this environment because direct GitHub access failed. See the generated files and this chat for the full interaction.
+- **Kết quả AI:** Đọc file PDF 8 trang của HW04; tóm tắt các yêu cầu: chọn chức năng, tối thiểu 36 case, dữ liệu test tách riêng, 3 kiểu assertion, 3 trình duyệt, báo cáo HTML có MSSV và thời gian ISO, review của sinh viên, video demo, AI critique/audit và 8 commit script test; dựng workspace khởi đầu và khung Playwright. Mã nguồn EShop chưa được clone vì môi trường đó không truy cập được GitHub. Toàn bộ tương tác nằm trong các file đã tạo và đoạn chat đó.
 
-## Interaction 002
+## Tương tác 002
 
-- **AI tool:** Claude Code (desktop app), model Claude Opus 5.5
-- **Date/time:** 2026-12-08 ~19:40 +07:00
-- **Task:** Review the starter workspace against the assignment
-- **Exact prompt:**
+- **Công cụ AI:** Claude Code (ứng dụng desktop), mô hình Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~19:40 +07:00
+- **Nhiệm vụ:** Đối chiếu workspace khởi đầu với yêu cầu đề bài
+- **Prompt nguyên văn:**
 
 ```text
 Tui chọn 3 FR là 1,9,17 hiện tại bạn xem thư mục PJ hiện tại đã ổn chưa
 ```
 
-- **AI output:** Read the PDF and every workspace file. Verdict: structure fits the required deliverables; all feature content still TODO; SUT not cloned; no dependencies, commits or remote; StudentID placeholders. Flagged data collisions for parallel browsers (unique emails/coupon codes) and the need to reset data.
-- **Human review:** TODO (student)
-- **Final result / evidence:** Chat answer only.
+- **Kết quả AI:** Đọc PDF và mọi file trong workspace. Kết luận: cấu trúc khớp với các sản phẩm phải nộp; nội dung của cả 3 chức năng vẫn là TODO; chưa clone SUT; chưa cài thư viện, chưa có commit và remote; MSSV vẫn là placeholder. Cảnh báo dữ liệu bị đụng nhau khi chạy song song (cần email/mã coupon duy nhất) và cần reset dữ liệu.
+- **Review của sinh viên:** TODO
+- **Kết quả cuối / bằng chứng:** Chỉ có câu trả lời trong chat.
 
-## Interaction 003
+## Tương tác 003
 
-- **AI tool:** Claude Code, Claude Opus 5.5
-- **Date/time:** 2026-12-08 ~19:50 +07:00
-- **Task:** Repository decision
-- **Exact prompt:**
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~19:50 +07:00
+- **Nhiệm vụ:** Quyết định về repo
+- **Prompt nguyên văn:**
 
 ```text
 à khaon đối với bài tập này có cần tạo 1 repo rineg ko
 ```
 
-- **AI output:** Yes, a separate public repo; do not fork the SUT (mixes upstream history, Issues disabled on forks by default).
-- **Human review:** Student created HW04-AI-Automation and decided that bug Issues go to the group repo nguyenanhtuan2702/eshop-sut.
-- **Final result / evidence:** Remote `origin` → https://github.com/nguyenanhtuan2702/HW04-AI-Automation
+- **Kết quả AI:** Cần một repo public riêng; không fork SUT (lẫn lịch sử commit của người khác, Issues trên fork mặc định bị tắt).
+- **Review của sinh viên:** Sinh viên tạo repo HW04-AI-Automation và quyết định bug Issues sẽ tạo trên repo nhóm nguyenanhtuan2702/eshop-sut.
+- **Kết quả cuối / bằng chứng:** Remote `origin` → https://github.com/nguyenanhtuan2702/HW04-AI-Automation
 
-## Interaction 004
+## Tương tác 004
 
-- **AI tool:** Claude Code, Claude Opus 5.5
-- **Date/time:** 2026-12-08 ~20:00 +07:00
-- **Task:** Clone and analyse the SUT for FR-01, FR-09, FR-17; install Playwright
-- **Exact prompt:**
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~20:00 +07:00
+- **Nhiệm vụ:** Clone và phân tích SUT cho FR-01, FR-09, FR-17; cài Playwright
+- **Prompt nguyên văn:**
 
 ```text
 https://github.com/nguyenanhtuan2702/HW04-AI-Automation đây là repo mới tạo nhưng bạn phải nhớ là phần git issues không biết bài này có yêu cầu tạo git issue ko nếu có thì bạn phải push phần git issue lên repo của nhóm là https://github.com/nguyenanhtuan2702/eshop-sut nhớ rõ chưa nếu rõ thì làm tiếp đi
 ```
 
-- **AI output:** Cloned upstream SUT (`85af3ba`), compared with the group fork (only node_modules + 1 mobile line differ), read backend/frontend code, wrote the candidate-defect analysis in `FEATURE_SELECTION.md`, installed Playwright 1.65.2 + 3 browsers, then (next prompt "Commit và push") made and pushed commit `e432d7e`.
-- **Human review:** TODO (student)
-- **Final result / evidence:** `docs/FEATURE_SELECTION.md`, commit `e432d7e`
+- **Kết quả AI:** Clone SUT gốc (`85af3ba`), so sánh với fork của nhóm (chỉ khác `node_modules` và 1 dòng mobile), đọc code backend/frontend, ghi phân tích nghi vấn lỗi vào `FEATURE_SELECTION.md`, cài Playwright 1.65.2 cùng 3 trình duyệt. Sau prompt tiếp theo "Commit và push", tạo và push commit `e432d7e`.
+- **Review của sinh viên:** TODO
+- **Kết quả cuối / bằng chứng:** `docs/FEATURE_SELECTION.md`, commit `e432d7e`
 
-## Interaction 005
+## Tương tác 005
 
-- **AI tool:** Claude Code, Claude Opus 5.5
-- **Date/time:** 2026-12-08 20:00–20:20 +07:00
-- **Task:** FR-01 test design, script generation, 3-browser run, review, bug drafts
-- **Exact prompt:**
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~20:05 +07:00
+- **Nhiệm vụ:** Kiểm tra file `.env` (không in mật khẩu)
+- **Prompt nguyên văn:**
+
+```text
+sao tui thấy file .env vây
+```
+
+```text
+Tui ddienejf xong env kiemer tra
+```
+
+- **Kết quả AI:** Giải thích file trên GitHub là `.env.example` (mẫu, mật khẩu để trống) và `.env` thật bị Git bỏ qua. Khi kiểm tra: `.env` nằm đúng `automation/`, MSSV và mật khẩu admin đúng, `TEST_USER_PASSWORD` không khớp dữ liệu seed; lệnh `Copy-Item` trong terminal lỗi vì chạy sai thư mục.
+- **Review của sinh viên:** Sinh viên tự sửa lại `TEST_USER_PASSWORD`.
+- **Kết quả cuối / bằng chứng:** Không có file thay đổi trên repo.
+
+## Tương tác 006
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 20:00–20:20 +07:00
+- **Nhiệm vụ:** FR-01 — thiết kế test, sinh script, chạy trên 3 trình duyệt, review, soạn nháp bug
+- **Prompt nguyên văn:**
 
 ```text
 Tui suawr lun roiof lamf phanaf tiepes theo ddi
 ```
 
-- **AI output (step by step):**
-  1. Started backend, user web and admin web; opened /register in a browser to confirm the real DOM (labels not linked to inputs, no role on the error box) and manually confirmed that `Valid@123` is rejected.
-  2. Designed 15 cases (EP, BVA, error guessing, state transition, fault isolation) in `test-data/pool-a.json` and `TEST_CASE_MATRIX.md`.
-  3. Generated `pages/RegisterPage.js`, `pages/LoginPage.js`, `utils/unique.js`, `tests/pool-a.spec.js` (data-driven, 5 assertion patterns).
-  4. Ran `npm run test:pool-a` on Chromium/Firefox/WebKit: 45 runs, 18 passed, 27 failed (9 cases × 3 browsers).
-  5. Re-ran Chromium with the line reporter to read each failure, checked the database through `GET /api/admin/users`, drafted BUG-FR01-01…05.
-- **AI self-review / corrections made by the AI:** see `MAIN_REPORT.md` §6 (FR-01).
-- **Human review:** TODO (student) — re-run, read every assertion, decide which bugs to file.
-- **Final result / evidence:** `automation/reports/pool-a-2026-12-08T13-11-12.497Z` (title "Run by: 23120184 | 2026-12-08T13:11:16.327Z"), `docs/BUG_REPORTS.md`, `docs/evidence/fr01/`
+- **Kết quả AI (theo từng bước):**
+  1. Khởi động backend, web người dùng và web admin; mở /register trên trình duyệt để xác nhận DOM thật (nhãn không gắn với input, hộp lỗi không có role) và thử tay xác nhận `Valid@123` bị từ chối.
+  2. Thiết kế 15 case (phân vùng tương đương, giá trị biên, đoán lỗi, chuyển trạng thái, cô lập lỗi) trong `test-data/pool-a.json` và `TEST_CASE_MATRIX.md`.
+  3. Sinh `pages/RegisterPage.js`, `pages/LoginPage.js`, `utils/unique.js`, `tests/pool-a.spec.js` (data-driven, 5 kiểu assertion).
+  4. Chạy `npm run test:pool-a` trên Chromium/Firefox/WebKit: 45 lượt, 18 pass, 27 fail (9 case × 3 trình duyệt).
+  5. Chạy lại riêng Chromium với line reporter để đọc lý do từng lỗi, kiểm tra database qua `GET /api/admin/users`, soạn nháp BUG-FR01-01…05.
+- **AI tự review / AI tự sửa:** xem `MAIN_REPORT.md` §6 (FR-01).
+- **Review của sinh viên:** TODO — chạy lại, đọc từng assertion, quyết định bug nào sẽ tạo issue.
+- **Kết quả cuối / bằng chứng:** `automation/reports/pool-a-2026-12-08T13-11-12.497Z` (tiêu đề "Run by: 23120184 | 2026-12-08T13:11:16.327Z"), `docs/BUG_REPORTS.md`, `docs/evidence/fr01/`; commit `2d6e7bb` (sau prompt "Commit và push").
 
-## Interaction template — duplicate for every later use
+## Tương tác 007
 
-### Interaction NNN
-
-- **AI tool:** TODO
-- **Date/time (include timezone):** TODO
-- **Task:** TODO
-- **Exact prompt:**
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~20:40 +07:00
+- **Nhiệm vụ:** Chuyển toàn bộ tài liệu Markdown của HW04 sang tiếng Việt (không đụng tới SUT)
+- **Prompt nguyên văn:**
 
 ```text
-TODO — paste the complete prompt
+Bạn chuẩn hoán các tài liệu các file md của phần hw04 thành tiếng việt cho đonhof bộ đi không cần chuyển hoá SUT để tui đọc cho dễ
 ```
 
-- **AI output:** TODO — paste or summarize the generated output sufficiently for audit; retain exact code/output separately where relevant.
-- **Human review:** TODO — describe what you checked, changed, rejected or accepted.
-- **Final result / evidence:** TODO — identify the committed script, test run, report or other artifact.
+- **Kết quả AI:** Dịch README, các README trong `automation/` và `agent-skill/`, `SKILL.md` và mọi file trong `docs/`. Giữ nguyên mã lệnh, đường dẫn, mã test, regex và prompt gốc. Tên test trong JSON và báo cáo HTML vẫn giữ tiếng Anh.
+- **Review của sinh viên:** TODO
+- **Kết quả cuối / bằng chứng:** Các file `.md` trong repo.
+
+## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
+
+### Tương tác NNN
+
+- **Công cụ AI:** TODO
+- **Ngày giờ (ghi múi giờ):** TODO
+- **Nhiệm vụ:** TODO
+- **Prompt nguyên văn:**
+
+```text
+TODO — dán đầy đủ prompt
+```
+
+- **Kết quả AI:** TODO — dán hoặc tóm tắt kết quả đủ để kiểm tra lại; giữ riêng code/output nguyên văn khi cần.
+- **Review của sinh viên:** TODO — đã kiểm tra, sửa, bác bỏ hoặc chấp nhận điều gì.
+- **Kết quả cuối / bằng chứng:** TODO — chỉ rõ script đã commit, lần chạy, báo cáo hoặc sản phẩm liên quan.

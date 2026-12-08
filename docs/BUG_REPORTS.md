@@ -1,98 +1,95 @@
-# Bug Reports
+# Báo cáo bug
 
-Record only genuine SUT defects reproduced during testing. A test-script failure, environment setup problem or flaky test is not automatically a product bug.
+Chỉ ghi các lỗi thật của SUT đã tái hiện được khi kiểm thử. Test script lỗi, môi trường cài sai hay test chạy chập chờn (flaky) không tự động được coi là bug của sản phẩm.
 
-**Where to file issues:** the group repository https://github.com/nguyenanhtuan2702/eshop-sut/issues (not the HW04-AI-Automation repo). Attach a screenshot to every issue and link it here.
+**Nơi tạo issue:** repo nhóm https://github.com/nguyenanhtuan2702/eshop-sut/issues (không phải repo HW04-AI-Automation). Mỗi issue phải kèm ảnh chụp và được liên kết lại vào file này.
 
-Candidate defects found while reading the source are listed in `FEATURE_SELECTION.md`; only add an entry here after a test run reproduces it.
+Các nghi vấn lỗi tìm được khi đọc mã nguồn nằm trong `FEATURE_SELECTION.md`; chỉ ghi vào đây sau khi lần chạy test đã tái hiện được.
 
-## FR-01 Account registration — reproduced 2026-12-08
+## FR-01 Đăng ký tài khoản — tái hiện ngày 2026-12-08
 
-All five failed identically on Chromium, Firefox and WebKit. Issues are **not filed yet**: each will be posted on the group repository after the student reviews it.
+Cả 5 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue **chưa được tạo**: mỗi bug chỉ được đăng lên repo nhóm sau khi sinh viên xem lại.
 
-### BUG-FR01-01 — Registration rejects valid strong passwords that contain an allowed special character
+Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit đi kèm Playwright 1.65.2; EShop commit `85af3ba`; lần chạy 2026-12-08T13:11Z.
 
-- **Issue ID / GitHub URL:** Not filed yet (target: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
-- **Feature / requirement:** FR-01 Account registration
-- **Environment:** Windows 11 Home 10.0.26300; Chromium, Firefox and WebKit bundled with Playwright 1.65.2; EShop commit `85af3ba`; run 2026-12-08T13:11Z
-- **Preconditions:** SUT freshly started (seed data), user not signed in
-- **Steps to reproduce:** On /register enter name `Nguyen Van A`, a new email, password `Valid@123` and click **Đăng Ký**.
-- **Expected result:** Account is created and the user is redirected to /login (password meets every FR-01 rule).
-- **Actual result:** Error "Mật khẩu quá yếu!…" and no account. The client regex `/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\s)[A-Za-z\d\s]{8,}$/` requires a whitespace and forbids `@$!%*?&`, so no spec-compliant password can register.
-- **Severity / priority:** High
-- **Reproducibility:** 3/3 browsers, every run
-- **Screenshot attachment:** `docs/evidence/fr01/A-01-valid-password-rejected-chromium.png`
-- **Related automated test:** A-01, A-02, A-03 in `automation/tests/pool-a.spec.js`
+### BUG-FR01-01 — Đăng ký từ chối mật khẩu mạnh hợp lệ có ký tự đặc biệt được phép
 
-### BUG-FR01-02 — Password with a space and no special character is accepted
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-01 Đăng ký tài khoản — quy tắc mật khẩu mạnh
+- **Điều kiện trước:** SUT vừa khởi động (dữ liệu seed), chưa đăng nhập
+- **Các bước tái hiện:** Vào /register, nhập họ tên `Nguyen Van A`, một email chưa dùng, mật khẩu `Valid@123`, bấm **Đăng Ký**.
+- **Kết quả mong đợi:** Tạo tài khoản và chuyển tới /login (mật khẩu thoả mọi quy tắc của FR-01).
+- **Kết quả thực tế:** Hiện lỗi "Mật khẩu quá yếu!…", không tạo tài khoản. Regex phía client `/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*\s)[A-Za-z\d\s]{8,}$/` bắt buộc có dấu cách và không cho phép `@$!%*?&`, nên không mật khẩu nào đúng đặc tả có thể đăng ký.
+- **Mức độ:** Cao
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp:** `docs/evidence/fr01/A-01-valid-password-rejected-chromium.png`
+- **Test tự động liên quan:** A-01, A-02, A-03 trong `automation/tests/pool-a.spec.js`
 
-- **Issue ID / GitHub URL:** Not filed yet (target: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
-- **Feature / requirement:** FR-01 Account registration
-- **Environment:** Windows 11 Home 10.0.26300; Chromium, Firefox and WebKit bundled with Playwright 1.65.2; EShop commit `85af3ba`; run 2026-12-08T13:11Z
-- **Preconditions:** SUT freshly started (seed data), user not signed in
-- **Steps to reproduce:** On /register enter a new email and password `Valid 123`, click **Đăng Ký**.
-- **Expected result:** Rejected: a space is not one of the allowed special characters `@$!%*?&`.
-- **Actual result:** Account is created and the user is redirected to /login.
-- **Severity / priority:** Medium
-- **Reproducibility:** 3/3 browsers, every run
-- **Screenshot attachment:** `docs/evidence/fr01/A-09-space-password-accepted-chromium.png`
-- **Related automated test:** A-09 in `automation/tests/pool-a.spec.js`
+### BUG-FR01-02 — Mật khẩu có dấu cách, không có ký tự đặc biệt lại được chấp nhận
 
-### BUG-FR01-03 — Registration form has no confirm-password field
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-01 — quy tắc mật khẩu mạnh
+- **Điều kiện trước:** SUT vừa khởi động, chưa đăng nhập
+- **Các bước tái hiện:** Vào /register, nhập email chưa dùng và mật khẩu `Valid 123`, bấm **Đăng Ký**.
+- **Kết quả mong đợi:** Bị từ chối, vì dấu cách không thuộc nhóm ký tự đặc biệt được phép `@$!%*?&`.
+- **Kết quả thực tế:** Tạo tài khoản và chuyển tới /login.
+- **Mức độ:** Trung bình
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp:** `docs/evidence/fr01/A-09-space-password-accepted-chromium.png`
+- **Test tự động liên quan:** A-09
 
-- **Issue ID / GitHub URL:** Not filed yet (target: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
-- **Feature / requirement:** FR-01 Account registration
-- **Environment:** Windows 11 Home 10.0.26300; Chromium, Firefox and WebKit bundled with Playwright 1.65.2; EShop commit `85af3ba`; run 2026-12-08T13:11Z
-- **Preconditions:** SUT freshly started (seed data), user not signed in
-- **Steps to reproduce:** Open /register.
-- **Expected result:** A "Xác nhận mật khẩu" field is shown and mismatched passwords are rejected.
-- **Actual result:** Only one password input exists; the mismatch rule cannot be applied.
-- **Severity / priority:** Medium
-- **Reproducibility:** 3/3 browsers, every run
-- **Screenshot attachment:** `docs/evidence/fr01/A-11-no-confirm-field-chromium.png`
-- **Related automated test:** A-11 in `automation/tests/pool-a.spec.js`
+### BUG-FR01-03 — Form đăng ký không có ô xác nhận mật khẩu
 
-### BUG-FR01-04 — Email without '@' is accepted at registration
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-01 — bắt buộc có trường Xác nhận mật khẩu
+- **Điều kiện trước:** SUT đang chạy
+- **Các bước tái hiện:** Mở /register.
+- **Kết quả mong đợi:** Có ô "Xác nhận mật khẩu" và hệ thống từ chối khi hai mật khẩu không khớp.
+- **Kết quả thực tế:** Chỉ có một ô mật khẩu; không thể áp dụng quy tắc khớp mật khẩu.
+- **Mức độ:** Trung bình
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp:** `docs/evidence/fr01/A-11-no-confirm-field-chromium.png`
+- **Test tự động liên quan:** A-11
 
-- **Issue ID / GitHub URL:** Not filed yet (target: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
-- **Feature / requirement:** FR-01 Account registration
-- **Environment:** Windows 11 Home 10.0.26300; Chromium, Firefox and WebKit bundled with Playwright 1.65.2; EShop commit `85af3ba`; run 2026-12-08T13:11Z
-- **Preconditions:** SUT freshly started (seed data), user not signed in
-- **Steps to reproduce:** On /register enter email `fr01.invalid.example.com`, password `Valid 123` (passes the current UI check), click **Đăng Ký**.
-- **Expected result:** Rejected with an email-format error; no account stored.
-- **Actual result:** Redirected to /login; the account is stored with the invalid email (confirmed with `GET /api/admin/users`). Input is `type="text"` and the backend does no validation.
-- **Severity / priority:** High
-- **Reproducibility:** 3/3 browsers, every run
-- **Screenshot attachment:** `docs/evidence/fr01/A-14-invalid-email-accepted-chromium.png`
-- **Related automated test:** A-14 (A-12 is masked by BUG-FR01-01) in `automation/tests/pool-a.spec.js`
+### BUG-FR01-04 — Email không có '@' vẫn đăng ký được
 
-### BUG-FR01-05 — Duplicate email can be registered again
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-01 — email phải đúng định dạng
+- **Điều kiện trước:** SUT vừa khởi động, chưa đăng nhập
+- **Các bước tái hiện:** Vào /register, nhập email `fr01.invalid.example.com`, mật khẩu `Valid 123` (qua được kiểm tra hiện tại của giao diện), bấm **Đăng Ký**.
+- **Kết quả mong đợi:** Bị từ chối với lỗi định dạng email; không lưu tài khoản.
+- **Kết quả thực tế:** Chuyển tới /login; tài khoản được lưu với email sai định dạng (đã xác nhận qua `GET /api/admin/users`). Ô email là `type="text"` và backend không kiểm tra gì.
+- **Mức độ:** Cao
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp:** `docs/evidence/fr01/A-14-invalid-email-accepted-chromium.png`
+- **Test tự động liên quan:** A-14 (A-12 bị BUG-FR01-01 che mất)
 
-- **Issue ID / GitHub URL:** Not filed yet (target: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
-- **Feature / requirement:** FR-01 Account registration
-- **Environment:** Windows 11 Home 10.0.26300; Chromium, Firefox and WebKit bundled with Playwright 1.65.2; EShop commit `85af3ba`; run 2026-12-08T13:11Z
-- **Preconditions:** SUT freshly started (seed data), user not signed in
-- **Steps to reproduce:** On /register enter the existing email `test@eshop.com`, password `Valid 123`, click **Đăng Ký**.
-- **Expected result:** Rejected with "email already exists"; no new row.
-- **Actual result:** Redirected to /login; after the run `GET /api/admin/users` returned 5 rows for `test@eshop.com`. `users.email` has no UNIQUE constraint and the API does not check.
-- **Severity / priority:** High
-- **Reproducibility:** 3/3 browsers, every run
-- **Screenshot attachment:** `docs/evidence/fr01/A-15-duplicate-email-accepted-chromium.png`
-- **Related automated test:** A-15 (A-13 is masked by BUG-FR01-01) in `automation/tests/pool-a.spec.js`
+### BUG-FR01-05 — Đăng ký lại được email đã tồn tại
 
-## Bug template — duplicate per confirmed defect
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-01 — email phải duy nhất
+- **Điều kiện trước:** Có sẵn user seed `test@eshop.com`
+- **Các bước tái hiện:** Vào /register, nhập email đã có `test@eshop.com`, mật khẩu `Valid 123`, bấm **Đăng Ký**.
+- **Kết quả mong đợi:** Bị từ chối với thông báo "email đã tồn tại"; không thêm dòng mới.
+- **Kết quả thực tế:** Chuyển tới /login; sau lần chạy, `GET /api/admin/users` trả về 5 dòng có email `test@eshop.com`. Cột `users.email` không có ràng buộc UNIQUE và API không kiểm tra trùng.
+- **Mức độ:** Cao
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp:** `docs/evidence/fr01/A-15-duplicate-email-accepted-chromium.png`
+- **Test tự động liên quan:** A-15 (A-13 bị BUG-FR01-01 che mất)
 
-- **Issue ID / GitHub URL:** TODO
-- **Title:** TODO
-- **Feature / requirement:** TODO
-- **Environment:** OS, browser + version, app version/commit, date/time
-- **Preconditions:** TODO
-- **Steps to reproduce:**
+## Mẫu bug — sao chép cho mỗi lỗi đã xác nhận
+
+- **Mã issue / link GitHub:** TODO
+- **Tiêu đề:** TODO
+- **Chức năng / yêu cầu:** TODO
+- **Môi trường:** Hệ điều hành, trình duyệt + phiên bản, commit SUT, ngày giờ
+- **Điều kiện trước:** TODO
+- **Các bước tái hiện:**
   1. TODO
   2. TODO
-- **Expected result:** TODO
-- **Actual result:** TODO
-- **Severity / priority:** TODO
-- **Reproducibility:** TODO
-- **Screenshot attachment:** TODO
-- **Related automated test:** TODO
+- **Kết quả mong đợi:** TODO
+- **Kết quả thực tế:** TODO
+- **Mức độ / ưu tiên:** TODO
+- **Khả năng tái hiện:** TODO
+- **Ảnh chụp:** TODO
+- **Test tự động liên quan:** TODO
