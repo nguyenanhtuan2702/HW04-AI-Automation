@@ -36,4 +36,5 @@ Mỗi lệnh chọn đúng file spec của chức năng và chạy trên cả 3 
 ## Trạng thái hiện tại
 
 - FR-01 (`pool-a`): 15 test case, đã chạy trên Chromium, Firefox, WebKit.
-- FR-09 (`pool-b`) và FR-17 (`pool-c`): vẫn là test giữ chỗ (`test.skip`), chưa thiết kế và chưa chạy.
+- FR-09 (`pool-b`): 18 test case, đã chạy trên Chromium, Firefox, WebKit.
+- FR-17 (`pool-c`): vẫn là test giữ chỗ (`test.skip`), chưa thiết kế và chưa chạy.

@@ -1,0 +1,6 @@
+Ngày 2026-12-08, SUT commit 85af3ba, backend vừa khởi động lại.
+
+$ curl -s -X POST localhost:3000/api/apply-coupon -H "Content-Type: application/json" -d '{"code":"VIP100","total_amount":1000000}'
+{"success":true,"coupon_id":3,"discount_amount":100000,"final_amount":900000,"message":"Áp dụng thành công! Giảm 100,000 ₫"}  [HTTP 200]
+
+Request không có header Authorization vẫn được giảm giá (đặc tả FR-09 C4 yêu cầu JWT hợp lệ).

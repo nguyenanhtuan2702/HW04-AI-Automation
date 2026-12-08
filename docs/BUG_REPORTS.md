@@ -77,6 +77,56 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 - **Ảnh chụp:** `docs/evidence/fr01/A-15-duplicate-email-accepted-chromium.png`
 - **Test tự động liên quan:** A-15 (A-13 bị BUG-FR01-01 che mất)
 
+## FR-09 Mã giảm giá — tái hiện ngày 2026-12-08
+
+Cả 3 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue **chưa được tạo**.
+
+Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit đi kèm Playwright 1.65.2; EShop commit `85af3ba`; lần chạy 2026-12-08T14:26Z. Mỗi test dùng một user mới tạo qua API, nên số lượt dùng mã luôn bắt đầu từ 0.
+
+### BUG-FR09-01 — Mã phần trăm tính sai: SAVE10 làm tổng tiền tăng thay vì giảm
+
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-09 — công thức `discount_amount = total × discount_value / 100`
+- **Điều kiện trước:** User đã đăng nhập, giỏ có 1 sản phẩm, đang ở /checkout
+- **Các bước tái hiện:** Sửa ô "Tổng tiền thanh toán" thành `500000`, nhập mã `SAVE10`, bấm **Áp dụng**.
+- **Kết quả mong đợi:** Tiết kiệm 50.000 ₫, thành tiền 450.000 ₫.
+- **Kết quả thực tế:** "Tiết kiệm: -4,500,000 ₫", "Thành tiền: 5,000,000 ₫" — khách phải trả gấp 10 lần. Backend tính `Math.floor(total_amount * (1 - coupon.discount_value))`.
+- **Mức độ:** Nghiêm trọng (sai tiền thanh toán)
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp:** `docs/evidence/fr09/B-01-percent-discount-wrong-chromium.png`
+- **Test tự động liên quan:** B-01 trong `automation/tests/pool-b.spec.js`
+
+### BUG-FR09-02 — Đơn có tổng đúng bằng mức tối thiểu bị từ chối
+
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-09 C3 — tổng đơn **>=** `min_order_amount`
+- **Điều kiện trước:** User đã đăng nhập, giỏ có 1 sản phẩm, đang ở /checkout
+- **Các bước tái hiện:** Sửa tổng thành `500000`, nhập `BIGBUY` (tối thiểu 500.000), bấm **Áp dụng**. Lặp lại với tổng `300000` và mã `VIP100` (tối thiểu 300.000).
+- **Kết quả mong đợi:** Mã được áp dụng (BIGBUY giảm 50.000; VIP100 giảm 100.000).
+- **Kết quả thực tế:** "Đơn hàng chưa đủ giá trị tối thiểu 500,000 ₫ để áp dụng mã này" (tương tự với 300,000 ₫). Backend so sánh `total_amount > coupon.min_order_amount` thay vì `>=`. Dùng mã cố định để cô lập, không bị lẫn với BUG-FR09-01.
+- **Mức độ:** Trung bình
+- **Khả năng tái hiện:** 3/3 trình duyệt, mọi lần chạy
+- **Ảnh chụp:** `docs/evidence/fr09/B-04-min-boundary-rejected-chromium.png`, `docs/evidence/fr09/B-05-min-boundary-rejected-chromium.png`
+- **Test tự động liên quan:** B-04, B-05
+
+### BUG-FR09-03 — API áp mã giảm giá không yêu cầu đăng nhập
+
+- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Chức năng / yêu cầu:** FR-09 C4 — người dùng phải có JWT hợp lệ
+- **Điều kiện trước:** Backend đang chạy, không đăng nhập
+- **Các bước tái hiện:** Gửi `POST /api/apply-coupon` với body `{"code":"VIP100","total_amount":1000000}` và không có header `Authorization`.
+- **Kết quả mong đợi:** HTTP 401/403, không trả về số tiền giảm.
+- **Kết quả thực tế:** HTTP 200, `{"success":true,"discount_amount":100000,"final_amount":900000,...}`. Giao diện chặn khách ở nút "Tiến hành thanh toán" (B-17 pass) nhưng API phía sau không kiểm tra; API còn nhận `user_id` do client gửi lên.
+- **Mức độ:** Cao (bảo mật)
+- **Khả năng tái hiện:** 3/3 lần chạy (API, không phụ thuộc trình duyệt)
+- **Bằng chứng:** `docs/evidence/fr09/B-18-no-token-api-response.txt`
+- **Test tự động liên quan:** B-18
+
+### Quan sát ngoài phạm vi FR-09 (chưa ghi thành bug)
+
+- Ô "Tổng tiền thanh toán" ở trang Checkout cho khách sửa tay và số đó được gửi thẳng lên `POST /api/checkout`: khách có thể tự đặt giá đơn hàng (thuộc FR-08 Checkout).
+- Giỏ hàng không được xoá sau khi thanh toán thành công (thuộc FR-07/FR-08).
+
 ## Mẫu bug — sao chép cho mỗi lỗi đã xác nhận
 
 - **Mã issue / link GitHub:** TODO

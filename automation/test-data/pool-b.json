@@ -3,5 +3,170 @@
   "featureName": "Discount coupons",
   "source": "HW02",
   "baseUrl": "WEB_BASE_URL",
-  "cases": []
+  "notes": "Each test registers its own throwaway user through the API (unique email with {uid}) so coupon usage counts (C5) never leak between tests or browsers. 'total' is typed into the editable checkout total so threshold boundaries can be reached; seeded products all cost >= 4,000,000. 'priorUses' = number of completed checkouts with the same code before the checked attempt.",
+  "user": { "name": "FR09 Tester", "email": "fr09.{uid}@example.com", "password": "Coupon@123" },
+  "cases": [
+    {
+      "id": "B-01",
+      "title": "Percent coupon SAVE10 on 500,000 gives 50,000 off (10%)",
+      "type": "positive",
+      "technique": "Equivalence partitioning (percent type) + formula check",
+      "specRef": "FR-09 C1-C5, percent formula",
+      "session": "user", "total": 500000, "code": "SAVE10", "priorUses": 0,
+      "expected": { "outcome": "applied", "discount": 50000, "final": 450000 }
+    },
+    {
+      "id": "B-02",
+      "title": "Fixed coupon BIGBUY on 600,000 gives 50,000 off",
+      "type": "positive",
+      "technique": "Equivalence partitioning (fixed type)",
+      "specRef": "FR-09 C1-C5, fixed formula",
+      "session": "user", "total": 600000, "code": "BIGBUY", "priorUses": 0,
+      "expected": { "outcome": "applied", "discount": 50000, "final": 550000 }
+    },
+    {
+      "id": "B-03",
+      "title": "Fixed coupon VIP100 on 1,000,000 gives 100,000 off",
+      "type": "positive",
+      "technique": "Equivalence partitioning (fixed type, larger value)",
+      "specRef": "FR-09 C1-C5, fixed formula",
+      "session": "user", "total": 1000000, "code": "VIP100", "priorUses": 0,
+      "expected": { "outcome": "applied", "discount": 100000, "final": 900000 }
+    },
+    {
+      "id": "B-04",
+      "title": "BIGBUY applies when the total equals the minimum (500,000)",
+      "type": "edge",
+      "technique": "Boundary value analysis (total = min_order_amount, fixed type isolates C3)",
+      "specRef": "FR-09 C3 (>=)",
+      "session": "user", "total": 500000, "code": "BIGBUY", "priorUses": 0,
+      "expected": { "outcome": "applied", "discount": 50000, "final": 450000 }
+    },
+    {
+      "id": "B-05",
+      "title": "VIP100 applies when the total equals the minimum (300,000)",
+      "type": "edge",
+      "technique": "Boundary value analysis (total = min_order_amount)",
+      "specRef": "FR-09 C3 (>=)",
+      "session": "user", "total": 300000, "code": "VIP100", "priorUses": 0,
+      "expected": { "outcome": "applied", "discount": 100000, "final": 200000 }
+    },
+    {
+      "id": "B-06",
+      "title": "BIGBUY is rejected 1 below the minimum (499,999)",
+      "type": "negative",
+      "technique": "Boundary value analysis (total = min - 1)",
+      "specRef": "FR-09 C3",
+      "session": "user", "total": 499999, "code": "BIGBUY", "priorUses": 0,
+      "expected": { "outcome": "rejected", "errorPattern": "chưa đủ giá trị tối thiểu" }
+    },
+    {
+      "id": "B-07",
+      "title": "SAVE10 is rejected 1 below the minimum (299,999)",
+      "type": "negative",
+      "technique": "Boundary value analysis (total = min - 1, percent type)",
+      "specRef": "FR-09 C3",
+      "session": "user", "total": 299999, "code": "SAVE10", "priorUses": 0,
+      "expected": { "outcome": "rejected", "errorPattern": "chưa đủ giá trị tối thiểu" }
+    },
+    {
+      "id": "B-08",
+      "title": "Expired coupon EXPIRED is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (expired_at in the past)",
+      "specRef": "FR-09 C2",
+      "session": "user", "total": 500000, "code": "EXPIRED", "priorUses": 0,
+      "expected": { "outcome": "rejected", "errorPattern": "hết hạn" }
+    },
+    {
+      "id": "B-09",
+      "title": "Unknown code is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (code not in DB)",
+      "specRef": "FR-09 C1",
+      "session": "user", "total": 500000, "code": "NOTEXIST99", "priorUses": 0,
+      "expected": { "outcome": "rejected", "errorPattern": "không tồn tại" }
+    },
+    {
+      "id": "B-10",
+      "title": "Apply button is disabled while the code field is empty",
+      "type": "negative",
+      "technique": "Equivalence partitioning (empty input)",
+      "specRef": "FR-09 (input required)",
+      "session": "user", "total": 500000, "code": "", "priorUses": 0,
+      "expected": { "outcome": "apply-disabled" }
+    },
+    {
+      "id": "B-11",
+      "title": "Lower-case code 'vip100' is accepted as VIP100",
+      "type": "edge",
+      "technique": "Error guessing (case handling)",
+      "specRef": "FR-09 C1",
+      "session": "user", "total": 1000000, "code": "vip100", "priorUses": 0,
+      "expected": { "outcome": "applied", "discount": 100000, "final": 900000 }
+    },
+    {
+      "id": "B-12",
+      "title": "Code with surrounding spaces '  BIGBUY  ' is accepted",
+      "type": "edge",
+      "technique": "Error guessing (whitespace handling)",
+      "specRef": "FR-09 C1",
+      "session": "user", "total": 600000, "code": "  BIGBUY  ", "priorUses": 0,
+      "expected": { "outcome": "applied", "discount": 50000, "final": 550000 }
+    },
+    {
+      "id": "B-13",
+      "title": "BIGBUY (1 use per user) is rejected after one completed order",
+      "type": "negative",
+      "technique": "State transition (uses = max_uses_per_user)",
+      "specRef": "FR-09 C5",
+      "session": "user", "total": 600000, "code": "BIGBUY", "priorUses": 1,
+      "expected": { "outcome": "rejected", "errorPattern": "đã sử dụng mã này" }
+    },
+    {
+      "id": "B-14",
+      "title": "VIP100 (2 uses per user) still applies on the second order",
+      "type": "edge",
+      "technique": "Boundary value analysis on usage count (uses = max - 1)",
+      "specRef": "FR-09 C5",
+      "session": "user", "total": 1000000, "code": "VIP100", "priorUses": 1,
+      "expected": { "outcome": "applied", "discount": 100000, "final": 900000 }
+    },
+    {
+      "id": "B-15",
+      "title": "VIP100 is rejected on the third order (limit 2 reached)",
+      "type": "negative",
+      "technique": "Boundary value analysis on usage count (uses = max)",
+      "specRef": "FR-09 C5",
+      "session": "user", "total": 1000000, "code": "VIP100", "priorUses": 2,
+      "expected": { "outcome": "rejected", "errorPattern": "đã sử dụng mã này" }
+    },
+    {
+      "id": "B-16",
+      "title": "Order placed with VIP100 is saved with the discounted total",
+      "type": "positive",
+      "technique": "End-to-end state check (UI action, API verification)",
+      "specRef": "FR-09 final_amount, FR-08",
+      "session": "user", "total": 1000000, "code": "VIP100", "priorUses": 0,
+      "expected": { "outcome": "order-saved", "final": 900000 }
+    },
+    {
+      "id": "B-17",
+      "title": "Guest cannot reach checkout to use a coupon (UI gate)",
+      "type": "negative",
+      "technique": "Equivalence partitioning (not signed in)",
+      "specRef": "FR-09 C4",
+      "session": "guest", "total": 1000000, "code": "VIP100", "priorUses": 0,
+      "expected": { "outcome": "guest-blocked", "dialogPattern": "đăng nhập" }
+    },
+    {
+      "id": "B-18",
+      "title": "Apply-coupon API refuses a request without a JWT",
+      "type": "negative",
+      "technique": "Equivalence partitioning (no token) at the API the checkout page calls",
+      "specRef": "FR-09 C4",
+      "session": "guest", "total": 1000000, "code": "VIP100", "priorUses": 0,
+      "expected": { "outcome": "api-requires-auth", "statusOneOf": [401, 403] }
+    }
+  ]
 }

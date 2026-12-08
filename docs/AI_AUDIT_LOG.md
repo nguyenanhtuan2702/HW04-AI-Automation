@@ -140,6 +140,28 @@ Ghi bản đã chỉnh
 - **Review của sinh viên:** Sinh viên chọn ghi bản đã chỉnh.
 - **Kết quả cuối / bằng chứng:** `docs/MAIN_REPORT.md` §6, mục "Review của sinh viên" của FR-01.
 
+## Tương tác 009
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~21:10–21:35 +07:00
+- **Nhiệm vụ:** FR-09 — khảo sát, thiết kế test, sinh script, chạy trên 3 trình duyệt, kiểm chứng lỗi, soạn nháp bug
+- **Prompt nguyên văn:**
+
+```text
+Làm FR-09
+```
+
+- **Kết quả AI (theo từng bước):**
+  1. Đọc `AuthContext`, `Cart.jsx`, `Checkout.jsx`, API `apply-coupon`/`coupon-usage`/`my-orders`. Phát hiện giỏ hàng chặn khách ở nút thanh toán nhưng API áp mã không kiểm tra đăng nhập.
+  2. Thử tay trên trình duyệt với một user tạm: SAVE10 trên 500.000 cho "Tiết kiệm: -4,500,000 ₫", "Thành tiền: 5,000,000 ₫"; ghi nhận định dạng số theo locale.
+  3. Thiết kế 18 case (phân vùng tương đương, giá trị biên trên tổng tiền và số lượt dùng, chuyển trạng thái, đoán lỗi, kiểm tra end-to-end qua API) trong `test-data/pool-b.json` và `TEST_CASE_MATRIX.md`.
+  4. Sinh `pages/ShopPages.js`, `utils/money.js`, `tests/pool-b.spec.js` (6 kiểu assertion; mỗi test tạo user riêng qua API).
+  5. Chạy thử riêng Chromium, sửa locator và cách báo lỗi (xem `MAIN_REPORT.md` §6 FR-09, R2–R4); khởi động lại backend rồi chạy chính thức `npm run test:pool-b`: 54 lượt, 42 pass, 12 fail (4 case × 3 trình duyệt).
+  6. Đọc lý do từng lỗi, gọi lại API không token bằng curl, soạn nháp BUG-FR09-01…03.
+- **AI tự review / AI tự sửa:** xem `MAIN_REPORT.md` §6 (FR-09).
+- **Review của sinh viên:** TODO
+- **Kết quả cuối / bằng chứng:** `automation/reports/pool-b-2026-12-08T14-26-23.229Z` (tiêu đề "Run by: 23120184 | 2026-12-08T14:26:26.364Z"), `docs/BUG_REPORTS.md`, `docs/evidence/fr09/`
+
 ## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
 
 ### Tương tác NNN

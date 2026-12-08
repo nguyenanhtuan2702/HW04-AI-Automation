@@ -1,11 +1,159 @@
-import { test } from '@playwright/test';
+// FR-09 Discount coupons (Pool B) — data-driven Playwright tests.
+// Test data: ../test-data/pool-b.json (no inline test data in this file).
+// Assertion patterns used:
+//   1. Visibility / text           expect(locator).toBeVisible() / toContainText(regex)
+//   2. Numeric value from the UI   expect(parseVnd(text)).toBe(n)
+//   3. Element state               expect(button).toBeDisabled()
+//   4. Navigation                  expect(page).toHaveURL(...)
+//   5. API / persisted state       expect(order.total_amount).toBe(n), expect([401, 403]).toContain(status)
+//   6. Captured browser dialog     expect(dialogMessage).toMatch(regex)
 
-// TODO: Replace this skipped placeholder with at least 12 reviewed data-driven
-// test cases for the FR-09 Discount coupons.
-// Load case data from ../test-data/pool-b.json with loadTestData().
+import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { loadTestData } from '../utils/load-test-data.js';
+import { uniqueSuffix, fillPlaceholders } from '../utils/unique.js';
+import { parseVnd } from '../utils/money.js';
+import { LoginPage } from '../pages/LoginPage.js';
+import { HomePage, CartPage, CheckoutPage } from '../pages/ShopPages.js';
+
+const cases = await loadTestData('pool-b.json');
+const { user: userTemplate } = JSON.parse(
+  await readFile(new URL('../test-data/pool-b.json', import.meta.url), 'utf8')
+);
+const API = process.env.API_BASE_URL || 'http://localhost:3000';
+
+/** Register a throwaway user through the API so coupon usage starts at zero. */
+async function createUser(request, projectName) {
+  const uid = uniqueSuffix(projectName);
+  const user = {
+    name: userTemplate.name,
+    email: fillPlaceholders(userTemplate.email, uid),
+    password: userTemplate.password
+  };
+  const res = await request.post(`${API}/api/register`, { data: user });
+  expect(res.ok(), 'test-user setup through the API must succeed').toBeTruthy();
+  return user;
+}
+
+async function signIn(page, user) {
+  const login = new LoginPage(page);
+  await login.open();
+  await login.signIn(user.email, user.password);
+  await expect(page.getByRole('banner')).toContainText(`Chào, ${user.name}`);
+}
+
+/** Home -> add product -> cart -> checkout, using in-app links only. */
+async function goToCheckout(page) {
+  const home = new HomePage(page);
+  await home.addFirstProductToCart();
+  await home.openCart();
+  await new CartPage(page).proceedToCheckout();
+  const checkout = new CheckoutPage(page);
+  await checkout.waitForLoaded();
+  return checkout;
+}
+
+/** Complete `times` orders with the same code so its usage count is set up. */
+async function useCodeInCompletedOrders(page, checkout, tc, times) {
+  for (let i = 0; i < times; i += 1) {
+    await checkout.setTotal(tc.total);
+    await checkout.applyCode(tc.code);
+    await expect(checkout.successMessage, `setup order ${i + 1} must accept ${tc.code}`).toBeVisible();
+    await checkout.confirmOrder();
+    await checkout.backHomeButton.click();
+    const home = new HomePage(page);
+    await home.openCart(); // the cart is not cleared after checkout
+    await new CartPage(page).proceedToCheckout();
+    await checkout.waitForLoaded();
+  }
+}
 
 test.describe('FR-09 Discount coupons (Pool B)', () => {
-  test.skip('TODO: implement the first real test case for Pool B', async () => {
-    // Intentionally empty until the HW02 feature selection and test data are known.
-  });
+  for (const tc of cases) {
+    test(`${tc.id} [${tc.type}] ${tc.title}`, async ({ page, request }, testInfo) => {
+      testInfo.annotations.push(
+        { type: 'spec', description: tc.specRef },
+        { type: 'technique', description: tc.technique }
+      );
+      const { expected } = tc;
+
+      // ---- Cases that do not need a signed-in checkout page ----
+      if (expected.outcome === 'api-requires-auth') {
+        const res = await request.post(`${API}/api/apply-coupon`, {
+          data: { code: tc.code, total_amount: tc.total }
+        });
+        expect(expected.statusOneOf, `no-token request returned ${res.status()}`).toContain(res.status());
+        return;
+      }
+
+      if (expected.outcome === 'guest-blocked') {
+        await page.goto('/');
+        const home = new HomePage(page);
+        await home.addFirstProductToCart();
+        await home.openCart();
+        const dialogMessage = new Promise((resolve) => {
+          page.once('dialog', async (dialog) => {
+            resolve(dialog.message());
+            await dialog.accept();
+          });
+        });
+        await new CartPage(page).proceedToCheckout();
+        expect(await dialogMessage).toMatch(new RegExp(expected.dialogPattern, 'i'));
+        await expect(page).toHaveURL(/\/login$/);
+        await expect(page.getByRole('heading', { name: 'Xác Nhận Đơn Hàng' })).toHaveCount(0);
+        return;
+      }
+
+      // ---- Signed-in checkout cases ----
+      const user = await createUser(request, testInfo.project.name);
+      await signIn(page, user);
+      const checkout = await goToCheckout(page);
+      await useCodeInCompletedOrders(page, checkout, tc, tc.priorUses);
+
+      await checkout.setTotal(tc.total);
+
+      switch (expected.outcome) {
+        case 'applied': {
+          await checkout.applyCode(tc.code);
+          // Asserting on the whole section makes a failure show the error the SUT displayed.
+          await expect(checkout.couponSection).toContainText(/Áp dụng thành công/);
+          expect(parseVnd(await checkout.savingLine.innerText()), 'discount amount').toBe(expected.discount);
+          expect(parseVnd(await checkout.finalLine.innerText()), 'final amount').toBe(expected.final);
+          expect(parseVnd(await checkout.grandTotal.innerText()), 'order total shown').toBe(expected.final);
+          break;
+        }
+
+        case 'rejected': {
+          await checkout.applyCode(tc.code);
+          await expect(checkout.couponSection).toContainText(new RegExp(expected.errorPattern, 'i'));
+          await expect(checkout.successMessage).toHaveCount(0);
+          expect(parseVnd(await checkout.grandTotal.innerText()), 'total must stay undiscounted').toBe(tc.total);
+          break;
+        }
+
+        case 'apply-disabled': {
+          await checkout.codeInput.fill(tc.code);
+          await expect(checkout.applyButton).toBeDisabled();
+          break;
+        }
+
+        case 'order-saved': {
+          await checkout.applyCode(tc.code);
+          await expect(checkout.successMessage).toBeVisible();
+          await checkout.confirmOrder();
+          const token = await page.evaluate(() => localStorage.getItem('token'));
+          const res = await request.get(`${API}/api/orders/my-orders`, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          expect(res.ok()).toBeTruthy();
+          const [latest] = await res.json();
+          expect(latest.total_amount, 'saved order total').toBe(expected.final);
+          break;
+        }
+
+        default:
+          throw new Error(`Unknown expected outcome "${expected.outcome}" in ${tc.id}`);
+      }
+    });
+  }
 });

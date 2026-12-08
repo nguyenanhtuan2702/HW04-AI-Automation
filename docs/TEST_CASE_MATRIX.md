@@ -28,20 +28,30 @@ Tên test trong file JSON và báo cáo HTML giữ tiếng Anh; cột "Kịch b�
 
 ## Pool B — chức năng: FR-09 Mã giảm giá
 
+Lần chạy 2026-12-08T14:26Z trên Chromium, Firefox và WebKit (báo cáo `automation/reports/pool-b-2026-12-08T14-26-23.229Z`): 54 lượt chạy, 42 pass, 12 fail.
+
+Ô tổng tiền ở trang thanh toán cho sửa tay, nên test nhập thẳng giá trị biên; mọi sản phẩm mẫu đều ≥ 4.000.000 nên không thể chạm ngưỡng 300.000/500.000 bằng giỏ hàng thật.
+
 | Mã test | Kịch bản | Loại (positive / negative / edge) | Điều kiện trước | Khoá dữ liệu (JSON/CSV) | Kết quả mong đợi | Tự động hoá? | Kết quả trên trình duyệt / bằng chứng |
 |---|---|---|---|---|---|---|---|
-| B-01 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-02 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-03 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-04 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-05 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-06 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-07 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-08 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-09 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-10 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-11 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
-| B-12 | TODO | TODO | TODO | TODO | TODO | Chưa | Chưa chạy |
+| B-01 | Mã phần trăm SAVE10 trên đơn 500.000 giảm 50.000 (10%) | positive | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-01` | Giảm 50.000, thành tiền 450.000 | Có | Fail ×3 — BUG-FR09-01 |
+| B-02 | Mã cố định BIGBUY trên đơn 600.000 giảm 50.000 | positive | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-02` | Giảm 50.000, thành tiền 550.000 | Có | Pass ×3 |
+| B-03 | Mã cố định VIP100 trên đơn 1.000.000 giảm 100.000 | positive | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-03` | Giảm 100.000, thành tiền 900.000 | Có | Pass ×3 |
+| B-04 | BIGBUY áp dụng được khi tổng đúng bằng mức tối thiểu (500.000) | edge | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-04` | Giảm 50.000, thành tiền 450.000 | Có | Fail ×3 — BUG-FR09-02 |
+| B-05 | VIP100 áp dụng được khi tổng đúng bằng mức tối thiểu (300.000) | edge | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-05` | Giảm 100.000, thành tiền 200.000 | Có | Fail ×3 — BUG-FR09-02 |
+| B-06 | BIGBUY bị từ chối khi tổng thấp hơn mức tối thiểu 1 đồng (499.999) | negative | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-06` | Lỗi "chưa đủ giá trị tối thiểu" | Có | Pass ×3 |
+| B-07 | SAVE10 bị từ chối khi tổng thấp hơn mức tối thiểu 1 đồng (299.999) | negative | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-07` | Lỗi "chưa đủ giá trị tối thiểu" | Có | Pass ×3 |
+| B-08 | Mã đã hết hạn EXPIRED bị từ chối | negative | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-08` | Lỗi "hết hạn" | Có | Pass ×3 |
+| B-09 | Mã không tồn tại bị từ chối | negative | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-09` | Lỗi "không tồn tại" | Có | Pass ×3 |
+| B-10 | Nút Áp dụng bị vô hiệu khi ô mã để trống | negative | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-10` | Nút "Áp dụng" bị disable | Có | Pass ×3 |
+| B-11 | Mã chữ thường 'vip100' được nhận như VIP100 | edge | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-11` | Giảm 100.000, thành tiền 900.000 | Có | Pass ×3 |
+| B-12 | Mã có khoảng trắng hai đầu '  BIGBUY  ' vẫn được nhận | edge | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-12` | Giảm 50.000, thành tiền 550.000 | Có | Pass ×3 |
+| B-13 | BIGBUY (1 lượt/người) bị từ chối sau một đơn đã hoàn tất | negative | User mới, đã hoàn tất 1 đơn dùng BIGBUY | `pool-b.json#B-13` | Lỗi "đã sử dụng mã này" | Có | Pass ×3 |
+| B-14 | VIP100 (2 lượt/người) vẫn áp dụng ở đơn thứ hai | edge | User mới, đã hoàn tất 1 đơn dùng VIP100 | `pool-b.json#B-14` | Giảm 100.000, thành tiền 900.000 | Có | Pass ×3 |
+| B-15 | VIP100 bị từ chối ở đơn thứ ba (đã đủ 2 lượt) | negative | User mới, đã hoàn tất 2 đơn dùng VIP100 | `pool-b.json#B-15` | Lỗi "đã sử dụng mã này" | Có | Pass ×3 |
+| B-16 | Đơn đặt bằng VIP100 được lưu với tổng đã giảm | positive | User mới đăng nhập, giỏ có 1 sản phẩm, ở trang /checkout | `pool-b.json#B-16` | `GET /api/orders/my-orders` trả về đơn 900.000 | Có | Pass ×3 |
+| B-17 | Khách chưa đăng nhập không vào được trang thanh toán để dùng mã | negative | Chưa đăng nhập, giỏ có 1 sản phẩm | `pool-b.json#B-17` | Hộp thoại yêu cầu đăng nhập, chuyển tới /login | Có | Pass ×3 |
+| B-18 | API áp mã từ chối request không có JWT | negative | Không có token | `pool-b.json#B-18` | HTTP 401 hoặc 403 | Có | Fail ×3 — BUG-FR09-03 |
 
 ## Pool C — chức năng: FR-17 Quản lý mã giảm giá (CRUD)
 

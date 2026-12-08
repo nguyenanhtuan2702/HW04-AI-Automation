@@ -5,7 +5,7 @@
 **Bài tập:** HW04-AI — Automation Testing  
 **Chức năng chọn:** FR-01 Đăng ký tài khoản (Pool A), FR-09 Mã giảm giá (Pool B), FR-17 Quản lý mã giảm giá CRUD (Pool C)  
 **Báo cáo bug:** GitHub Issues trên repo nhóm https://github.com/nguyenanhtuan2702/eshop-sut/issues  
-**Trạng thái:** FR-01 đã tự động hoá và chạy trên 3 trình duyệt; FR-09 và FR-17 chưa làm; chưa có video demo.
+**Trạng thái:** FR-01 và FR-09 đã tự động hoá và chạy trên 3 trình duyệt; FR-17 chưa làm; chưa có video demo.
 
 ## Cấu trúc thư mục
 

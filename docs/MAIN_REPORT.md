@@ -60,12 +60,32 @@ Với A-04 đến A-08, mỗi mật khẩu chỉ vi phạm đúng một quy tắ
 
 Báo cáo chạy hiện tại ghi 18 pass và 27 fail trên ba trình duyệt. A-12/A-13 bị lỗi kiểm tra mật khẩu chặn trước khi tới phần email, nên tôi không xem chúng là bằng chứng độc lập cho lỗi email. A-14/A-15 dùng mật khẩu mà giao diện hiện tại chấp nhận nhưng đặc tả không cho phép; dù vậy tài khoản vẫn được lưu (đã đối chiếu database), nên chúng vẫn cho thấy hệ thống không kiểm tra định dạng và tính duy nhất của email. Khi lỗi mật khẩu được sửa, tôi sẽ chạy lại A-14/A-15 bằng mật khẩu hợp lệ theo đặc tả. Tôi sẽ cập nhật kết quả sau khi chỉnh test; hiện chưa coi phần review và kiểm thử là hoàn tất.
 
+### FR-09 Mã giảm giá
+
+**AI tự review (AI thực hiện trước và sau lần chạy thử; sinh viên phải bổ sung phần review của chính mình bên dưới):**
+
+| # | Vấn đề trong bản nháp đầu của AI / rủi ro phát hiện được | Cách phát hiện | Cách sửa |
+|---|---|---|---|
+| R1 | So sánh số tiền theo chuỗi ("50,000 ₫") phụ thuộc locale của trình duyệt vì SUT dùng `toLocaleString()` | Xem định dạng thực tế trên trình duyệt | Đọc số bằng `utils/money.js` (`parseVnd`) rồi so sánh số |
+| R2 | Chờ tiêu đề "Giỏ Hàng" theo kiểu khớp chuỗi con sẽ khớp cả "Giỏ hàng của bạn đang trống" → che mất lỗi giỏ rỗng | Review locator (khớp mặc định không phân biệt hoa thường) | Thêm `exact: true` |
+| R3 | Locator ô tổng tiền lọc theo khung chứa nhãn khớp nhiều thẻ `div` lồng nhau | Review locator | Dùng `getByRole('spinbutton')` — ô số duy nhất trên trang |
+| R4 | Case "áp dụng thành công" khi fail chỉ báo "element not found", không cho biết SUT hiện lỗi gì | Đọc kết quả chạy thử | Assert trên cả khối mã giảm giá để báo cáo hiện nguyên văn thông báo lỗi |
+| R5 | Dùng chung `test@eshop.com` cho mọi test và 3 trình duyệt sẽ làm số lượt dùng mã (C5) bị cộng dồn | Phân tích bảng `coupon_usage` | Mỗi test tạo một user mới qua API (`{uid}`) |
+| R6 | Test biên ngưỡng bằng mã phần trăm sẽ lẫn lỗi công thức với lỗi ngưỡng | Rút kinh nghiệm case bị che ở FR-01 | Test biên dùng mã cố định BIGBUY/VIP100 |
+| R7 | Điều kiện C4 (phải đăng nhập) không thể kiểm tra hết qua giao diện vì giỏ hàng chặn khách trước | Đọc `Cart.jsx` | Tách thành B-17 (cổng giao diện) và B-18 (gọi trực tiếp API mà trang Checkout dùng) |
+
+**Hạn chế đã biết:** các case biên nhập thẳng tổng tiền vào ô sửa được của trang Checkout, vì mọi sản phẩm mẫu đều ≥ 4.000.000 ₫; nếu SUT khoá ô này thì phải thêm sản phẩm giá thấp (qua FR-15/FR-16) để tạo giỏ hàng thật.
+
+**Không tự động hoá:** mã bị vô hiệu (`is_active = 0`) — không có giao diện hay API nào để tắt mã; biên ngày hết hạn (hết hạn đúng hôm nay) — cần tạo mã qua FR-17, sẽ cân nhắc sau khi làm FR-17.
+
+**Review của sinh viên:** TODO — những gì bạn tự kiểm tra, sửa hoặc bác bỏ.
+
 ## 7. Kết quả chạy
 
 | Chức năng | Số test case thiết kế | Đã tự động hoá | Chromium | Firefox | WebKit | Đường dẫn báo cáo HTML |
 |---|---:|---:|---|---|---|---|
 | Pool A — FR-01 | 15 | 15 | 6 pass / 9 fail | 6 pass / 9 fail | 6 pass / 9 fail | `automation/reports/pool-a-2026-12-08T13-11-12.497Z` |
-| Pool B — FR-09 | TODO | TODO | Chưa chạy | Chưa chạy | Chưa chạy | TODO |
+| Pool B — FR-09 | 18 | 18 | 14 pass / 4 fail | 14 pass / 4 fail | 14 pass / 4 fail | `automation/reports/pool-b-2026-12-08T14-26-23.229Z` |
 | Pool C — FR-17 | TODO | TODO | Chưa chạy | Chưa chạy | Chưa chạy | TODO |
 | **Tổng** | **TODO** | **TODO** |  |  |  |  |
 
