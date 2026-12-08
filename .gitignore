@@ -14,3 +14,7 @@ automation/blob-report/
 automation/.cache/
 .DS_Store
 Thumbs.db
+
+# Local tooling and scratch files
+/.claude/
+/tmp/

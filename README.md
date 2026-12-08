@@ -1,6 +1,6 @@
 # HW04-AI — Automation Testing
 
-**Student ID:** YOUR_STUDENT_ID  
+**Student ID:** 23120184  
 **Course:** Software Testing  
 **Assignment:** HW04-AI — Automation Testing  
 **Features:** FR-01 Account registration (Pool A), FR-09 Discount coupons (Pool B), FR-17 Coupon management CRUD (Pool C)  

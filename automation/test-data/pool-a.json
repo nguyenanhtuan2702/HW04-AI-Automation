@@ -3,5 +3,142 @@
   "featureName": "Account registration",
   "source": "HW02",
   "baseUrl": "WEB_BASE_URL",
-  "cases": []
+  "notes": "{uid} in an email is replaced at run time with browser + timestamp + random suffix so parallel browser runs never collide. Passwords here are throwaway values for the local demo SUT.",
+  "cases": [
+    {
+      "id": "A-01",
+      "title": "Valid name, unique email and strong password registers and redirects to Login",
+      "type": "positive",
+      "technique": "Equivalence partitioning (all fields valid)",
+      "specRef": "FR-01 rules 1-3, 5",
+      "input": { "name": "Nguyen Van A", "email": "fr01.valid.{uid}@example.com", "password": "Valid@123" },
+      "expected": { "outcome": "redirect-login" }
+    },
+    {
+      "id": "A-02",
+      "title": "Password of exactly 8 characters using '$' is accepted (lower length boundary)",
+      "type": "edge",
+      "technique": "Boundary value analysis (length = 8)",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Tran Thi B", "email": "fr01.len8.{uid}@example.com", "password": "Abcdef1$" },
+      "expected": { "outcome": "redirect-login" }
+    },
+    {
+      "id": "A-03",
+      "title": "Newly registered account can sign in with the same credentials",
+      "type": "positive",
+      "technique": "State transition (registered -> signed in)",
+      "specRef": "FR-01 rule 5, FR-02",
+      "input": { "name": "Le Van C", "email": "fr01.login.{uid}@example.com", "password": "Login@2026" },
+      "expected": { "outcome": "register-then-login", "greeting": "Chào, Le Van C" }
+    },
+    {
+      "id": "A-04",
+      "title": "Password of 7 characters is rejected (below length boundary)",
+      "type": "negative",
+      "technique": "Boundary value analysis (length = 7)",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Pham Van D", "email": "fr01.len7.{uid}@example.com", "password": "Abc@12x" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|tối thiểu)" }
+    },
+    {
+      "id": "A-05",
+      "title": "Password without an uppercase letter is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (missing class: uppercase)",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Hoang Van E", "email": "fr01.noupper.{uid}@example.com", "password": "valid@123" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|chữ hoa)" }
+    },
+    {
+      "id": "A-06",
+      "title": "Password without a lowercase letter is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (missing class: lowercase)",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Vo Thi F", "email": "fr01.nolower.{uid}@example.com", "password": "VALID@123" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|chữ thường)" }
+    },
+    {
+      "id": "A-07",
+      "title": "Password without a digit is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (missing class: digit)",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Dang Van G", "email": "fr01.nodigit.{uid}@example.com", "password": "Valid@Pass" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|số)" }
+    },
+    {
+      "id": "A-08",
+      "title": "Password without a special character is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (missing class: special character)",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Bui Thi H", "email": "fr01.nospecial.{uid}@example.com", "password": "Valid1234" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|đặc biệt)" }
+    },
+    {
+      "id": "A-09",
+      "title": "Password containing a space but no allowed special character is rejected",
+      "type": "edge",
+      "technique": "Error guessing (whitespace is not in the allowed special set @$!%*?&)",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Do Van I", "email": "fr01.space.{uid}@example.com", "password": "Valid 123" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|đặc biệt)" }
+    },
+    {
+      "id": "A-10",
+      "title": "Empty full name is blocked by the required-field check",
+      "type": "negative",
+      "technique": "Equivalence partitioning (missing required field)",
+      "specRef": "FR-01 rule 1",
+      "input": { "name": "", "email": "fr01.noname.{uid}@example.com", "password": "Valid@123" },
+      "expected": { "outcome": "blocked-required", "field": "Họ Tên" }
+    },
+    {
+      "id": "A-11",
+      "title": "Confirm-password field is present on the registration form",
+      "type": "positive",
+      "technique": "Requirement-based UI check",
+      "specRef": "FR-01 rule 4",
+      "input": {},
+      "expected": { "outcome": "confirm-field-present", "label": "Xác nhận mật khẩu" }
+    },
+    {
+      "id": "A-12",
+      "title": "Email without '@' is rejected with an email error",
+      "type": "negative",
+      "technique": "Equivalence partitioning (invalid email format)",
+      "specRef": "FR-01 rule 2",
+      "input": { "name": "Ngo Van K", "email": "fr01.invalid.{uid}.example.com", "password": "Valid@123" },
+      "expected": { "outcome": "rejected", "errorPattern": "email" }
+    },
+    {
+      "id": "A-13",
+      "title": "Already-registered email is rejected with an email error",
+      "type": "negative",
+      "technique": "Equivalence partitioning (duplicate email)",
+      "specRef": "FR-01 rule 2",
+      "input": { "name": "Duplicate User", "email": "test@eshop.com", "password": "Valid@123" },
+      "expected": { "outcome": "rejected", "errorPattern": "email" }
+    },
+    {
+      "id": "A-14",
+      "title": "Invalid email is rejected even when the password passes the current UI check",
+      "type": "edge",
+      "technique": "Fault isolation (password chosen to get past the UI password check, so only the email rule is exercised)",
+      "specRef": "FR-01 rule 2",
+      "input": { "name": "Isolate Email", "email": "fr01.iso-invalid.{uid}.example.com", "password": "Valid 123" },
+      "expected": { "outcome": "rejected", "errorPattern": "email" }
+    },
+    {
+      "id": "A-15",
+      "title": "Duplicate email is rejected even when the password passes the current UI check",
+      "type": "edge",
+      "technique": "Fault isolation (password chosen to get past the UI password check, so only the uniqueness rule is exercised)",
+      "specRef": "FR-01 rule 2",
+      "input": { "name": "Isolate Duplicate", "email": "test@eshop.com", "password": "Valid 123" },
+      "expected": { "outcome": "rejected", "errorPattern": "email" }
+    }
+  ]
 }
