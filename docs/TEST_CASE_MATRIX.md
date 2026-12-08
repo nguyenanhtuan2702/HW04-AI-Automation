@@ -79,3 +79,5 @@ Form admin chỉ gửi được những giá trị mà ô nhập cho phép, nên
 | C-14 | API từ chối số lượt dùng tối đa bằng 0 thay vì tự lưu giá trị khác | negative | Token admin | `pool-c.json#C-14` | HTTP 4xx, không lưu mã | Có | Fail ×3 — BUG-FR17-03 |
 | C-15 | API từ chối loại mã khác percent/fixed | negative | Token admin | `pool-c.json#C-15` | HTTP 4xx, không lưu mã | Có | Fail ×3 — BUG-FR17-04 |
 | C-16 | User thường không tạo được mã qua API admin | negative | Token của user thường (tạo qua API) | `pool-c.json#C-16` | HTTP 401 hoặc 403, không lưu mã | Có | Fail ×3 — BUG-FR17-05 |
+| C-17 | Giá trị phần trăm 100 được chấp nhận (biên trên) | edge | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-17` | Hàng mới: Phần trăm, 100%, 0 ₫ | Có | Pass ×3 |
+| C-18 | Giá trị phần trăm 101 bị từ chối (ngay trên biên) | negative | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-18` | API trả lỗi, có thông báo lỗi, không thêm hàng (giảm quá 100% đơn hàng là vô lý; đặc tả không ghi rõ giới hạn này) | Có | Fail ×3 — BUG-FR17-06 |
