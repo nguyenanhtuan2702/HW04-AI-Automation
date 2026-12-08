@@ -76,9 +76,15 @@ Báo cáo chạy hiện tại ghi 18 pass và 27 fail trên ba trình duyệt. A
 
 **Hạn chế đã biết:** các case biên nhập thẳng tổng tiền vào ô sửa được của trang Checkout, vì mọi sản phẩm mẫu đều ≥ 4.000.000 ₫; nếu SUT khoá ô này thì phải thêm sản phẩm giá thấp (qua FR-15/FR-16) để tạo giỏ hàng thật.
 
-**Không tự động hoá:** mã bị vô hiệu (`is_active = 0`) — không có giao diện hay API nào để tắt mã; biên ngày hết hạn (hết hạn đúng hôm nay) — cần tạo mã qua FR-17, sẽ cân nhắc sau khi làm FR-17.
+**Không tự động hoá:** mã bị vô hiệu (`is_active = 0`) — không có giao diện hay API nào để tắt mã, kể cả trang quản lý FR-17; biên ngày hết hạn (hết hạn đúng hôm nay) — cần tạo mã qua FR-17, sẽ cân nhắc sau khi làm FR-17.
 
-**Review của sinh viên:** TODO — những gì bạn tự kiểm tra, sửa hoặc bác bỏ.
+**Review của sinh viên:**
+
+Tôi đã đối chiếu bộ test FR-09 với dữ liệu JSON, luồng checkout, API áp coupon và báo cáo ba trình duyệt. Tôi đồng ý với các chỉnh sửa của Claude: so sánh số tiền dưới dạng số để tránh lệ thuộc định dạng theo locale; dùng locator chính xác hơn cho tiêu đề giỏ hàng và ô tổng tiền; tạo user riêng cho từng test để lượt dùng coupon không chồng lấn; dùng coupon cố định để kiểm tra biên mức tối thiểu; và kiểm tra riêng cổng đăng nhập trên giao diện lẫn API.
+
+Báo cáo hiện tại ghi 42 pass và 12 fail trên 54 lượt chạy, với kết quả giống nhau ở Chromium, Firefox và WebKit. Các lỗi B-01, B-04/B-05 và B-18 khớp với hành vi SUT được ghi nhận: công thức coupon phần trăm sai, coupon bị từ chối tại đúng ngưỡng tối thiểu, và API vẫn áp coupon khi không có JWT. Khác với FR-01, các case đối chứng hợp lệ B-02 và B-03 đều pass, nên các case bị từ chối (B-06 đến B-09, B-13, B-15) cho kết luận rõ ràng.
+
+Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết hoa và loại khoảng trắng; đặc tả chưa quy định rõ hai hành vi này. Các test biên nhập tổng tiền trực tiếp vào ô có thể sửa, nên chúng kiểm tra xử lý coupon với số tiền được gửi từ giao diện chứ chưa chứng minh tổng giỏ hàng thực được tính đúng. Biên hết hạn đúng ngày chưa được tự động hóa vì cần tạo coupon qua chức năng quản lý coupon (FR-17); coupon bị vô hiệu hóa thì không tạo được bằng giao diện hay API nào, vì FR-17 chỉ hỗ trợ thêm, xem và xóa. Tôi xem bộ test là nền tảng phù hợp, đồng thời sẽ giữ rõ các giả định và giới hạn này khi diễn giải kết quả.
 
 ## 7. Kết quả chạy
 

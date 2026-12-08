@@ -159,8 +159,33 @@ Làm FR-09
   5. Chạy thử riêng Chromium, sửa locator và cách báo lỗi (xem `MAIN_REPORT.md` §6 FR-09, R2–R4); khởi động lại backend rồi chạy chính thức `npm run test:pool-b`: 54 lượt, 42 pass, 12 fail (4 case × 3 trình duyệt).
   6. Đọc lý do từng lỗi, gọi lại API không token bằng curl, soạn nháp BUG-FR09-01…03.
 - **AI tự review / AI tự sửa:** xem `MAIN_REPORT.md` §6 (FR-09).
-- **Review của sinh viên:** TODO
+- **Review của sinh viên:** Đã đối chiếu test với dữ liệu, luồng checkout, API và báo cáo; nội dung đầy đủ trong `MAIN_REPORT.md` §6 (FR-09), xem thêm Tương tác 010. Chưa quyết định bug nào sẽ tạo issue.
 - **Kết quả cuối / bằng chứng:** `automation/reports/pool-b-2026-12-08T14-26-23.229Z` (tiêu đề "Run by: 23120184 | 2026-12-08T14:26:26.364Z"), `docs/BUG_REPORTS.md`, `docs/evidence/fr09/`
+
+## Tương tác 010
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~21:45 +07:00
+- **Nhiệm vụ:** Nhận xét bản review FR-09 do sinh viên viết, rồi ghi vào báo cáo chính
+- **Prompt nguyên văn:**
+
+```text
+Review của sinh viên: Tôi đã đối chiếu bộ test FR-09 với dữ liệu JSON, luồng checkout, API áp coupon và báo cáo ba trình duyệt. Tôi đồng ý với các chỉnh sửa của Claude: so sánh số tiền dưới dạng số để tránh lệ thuộc định dạng theo locale; dùng locator chính xác hơn cho tiêu đề giỏ hàng và ô tổng tiền; tạo user riêng cho từng test để lượt dùng coupon không chồng lấn; dùng coupon cố định để kiểm tra biên mức tối thiểu; và kiểm tra riêng cổng đăng nhập trên giao diện lẫn API.
+
+Báo cáo hiện tại ghi 42 pass và 12 fail trên 54 lượt chạy, với kết quả giống nhau ở Chromium, Firefox và WebKit. Các lỗi B-01, B-04/B-05 và B-18 khớp với hành vi SUT được ghi nhận: công thức coupon phần trăm sai, coupon bị từ chối tại đúng ngưỡng tối thiểu, và API vẫn áp coupon khi không có JWT.
+
+Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết hoa và loại khoảng trắng; đặc tả chưa quy định rõ hai hành vi này. Các test biên nhập tổng tiền trực tiếp vào ô có thể sửa, nên chúng kiểm tra xử lý coupon với số tiền được gửi từ giao diện chứ chưa chứng minh tổng giỏ hàng thực được tính đúng. Coupon bị vô hiệu hóa và biên hết hạn đúng ngày chưa được tự động hóa vì cần tạo dữ liệu qua chức năng quản lý coupon. Tôi xem bộ test là nền tảng phù hợp, đồng thời sẽ giữ rõ các giả định và giới hạn này khi diễn giải kết quả.
+
+ bạn thấy tui nhận xét ổn ko
+```
+
+```text
+Ghi bản đã chỉnh
+```
+
+- **Kết quả AI:** Xác nhận các điểm đúng (đồng ý 5 chỗ sửa, số liệu 42/12/54, B-01/B-04/B-05/B-18 khớp bug, B-11/B-12 là thăm dò, giới hạn của ô tổng tiền sửa tay). Đề xuất 1 chỗ sửa: coupon bị vô hiệu không tạo được qua FR-17 vì form và API không có `is_active` (chỉ biên hết hạn đúng ngày là làm được qua FR-17). Đề xuất thêm 1 câu: case đối chứng B-02/B-03 pass nên các case bị từ chối có kết luận rõ ràng, khác FR-01. Đưa ra bản review đã chỉnh.
+- **Review của sinh viên:** Sinh viên chọn ghi bản đã chỉnh.
+- **Kết quả cuối / bằng chứng:** `docs/MAIN_REPORT.md` §6, mục "Review của sinh viên" của FR-09.
 
 ## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
 
