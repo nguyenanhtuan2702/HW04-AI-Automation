@@ -30,6 +30,12 @@ test.describe('FR-01 Account registration (Pool A)', () => {
         { type: 'spec', description: tc.specRef },
         { type: 'technique', description: tc.technique }
       );
+      // A rejection only proves the rule under test if the valid control case
+      // is accepted; flag such cases in the report instead of hiding the caveat.
+      if (tc.expected.inconclusiveUnless) {
+        const { control, reason } = tc.expected.inconclusiveUnless;
+        testInfo.annotations.push({ type: `conclusive only if ${control} passes`, description: reason });
+      }
 
       const input = resolveInput(tc.input, testInfo.project.name);
       const register = new RegisterPage(page);

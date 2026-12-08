@@ -39,7 +39,7 @@
       "technique": "Boundary value analysis (length = 7)",
       "specRef": "FR-01 rule 3",
       "input": { "name": "Pham Van D", "email": "fr01.len7.{uid}@example.com", "password": "Abc@12x" },
-      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|tối thiểu)" }
+      "expected": { "outcome": "rejected", "inconclusiveUnless": { "control": "A-01", "reason": "This rejection can come from the current UI regex (it also requires a space and forbids @$!%*?&) rather than from the rule under test; it only counts as evidence for that rule while A-01 passes. A-16 to A-19 isolate the same rules." }, "errorPattern": "mật khẩu.*(yếu|không hợp lệ|tối thiểu)" }
     },
     {
       "id": "A-05",
@@ -48,7 +48,7 @@
       "technique": "Equivalence partitioning (missing class: uppercase)",
       "specRef": "FR-01 rule 3",
       "input": { "name": "Hoang Van E", "email": "fr01.noupper.{uid}@example.com", "password": "valid@123" },
-      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|chữ hoa)" }
+      "expected": { "outcome": "rejected", "inconclusiveUnless": { "control": "A-01", "reason": "This rejection can come from the current UI regex (it also requires a space and forbids @$!%*?&) rather than from the rule under test; it only counts as evidence for that rule while A-01 passes. A-16 to A-19 isolate the same rules." }, "errorPattern": "mật khẩu.*(yếu|không hợp lệ|chữ hoa)" }
     },
     {
       "id": "A-06",
@@ -57,7 +57,7 @@
       "technique": "Equivalence partitioning (missing class: lowercase)",
       "specRef": "FR-01 rule 3",
       "input": { "name": "Vo Thi F", "email": "fr01.nolower.{uid}@example.com", "password": "VALID@123" },
-      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|chữ thường)" }
+      "expected": { "outcome": "rejected", "inconclusiveUnless": { "control": "A-01", "reason": "This rejection can come from the current UI regex (it also requires a space and forbids @$!%*?&) rather than from the rule under test; it only counts as evidence for that rule while A-01 passes. A-16 to A-19 isolate the same rules." }, "errorPattern": "mật khẩu.*(yếu|không hợp lệ|chữ thường)" }
     },
     {
       "id": "A-07",
@@ -66,7 +66,7 @@
       "technique": "Equivalence partitioning (missing class: digit)",
       "specRef": "FR-01 rule 3",
       "input": { "name": "Dang Van G", "email": "fr01.nodigit.{uid}@example.com", "password": "Valid@Pass" },
-      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|số)" }
+      "expected": { "outcome": "rejected", "inconclusiveUnless": { "control": "A-01", "reason": "This rejection can come from the current UI regex (it also requires a space and forbids @$!%*?&) rather than from the rule under test; it only counts as evidence for that rule while A-01 passes. A-16 to A-19 isolate the same rules." }, "errorPattern": "mật khẩu.*(yếu|không hợp lệ|số)" }
     },
     {
       "id": "A-08",
@@ -75,7 +75,7 @@
       "technique": "Equivalence partitioning (missing class: special character)",
       "specRef": "FR-01 rule 3",
       "input": { "name": "Bui Thi H", "email": "fr01.nospecial.{uid}@example.com", "password": "Valid1234" },
-      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|đặc biệt)" }
+      "expected": { "outcome": "rejected", "inconclusiveUnless": { "control": "A-01", "reason": "This rejection can come from the current UI regex (it also requires a space and forbids @$!%*?&) rather than from the rule under test; it only counts as evidence for that rule while A-01 passes. A-16 to A-19 isolate the same rules." }, "errorPattern": "mật khẩu.*(yếu|không hợp lệ|đặc biệt)" }
     },
     {
       "id": "A-09",
@@ -139,6 +139,42 @@
       "specRef": "FR-01 rule 2",
       "input": { "name": "Isolate Duplicate", "email": "test@eshop.com", "password": "Valid 123" },
       "expected": { "outcome": "rejected", "errorPattern": "email" }
+    },
+    {
+      "id": "A-16",
+      "title": "Password of 7 characters that otherwise passes the current UI check is rejected",
+      "type": "negative",
+      "technique": "Boundary value analysis (length = 7) with fault isolation: the space satisfies the UI's extra rule, so only the length rule can reject it",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Iso Len Seven", "email": "fr01.iso-len7.{uid}@example.com", "password": "Ab 1234" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|tối thiểu)" }
+    },
+    {
+      "id": "A-17",
+      "title": "Password without an uppercase letter that otherwise passes the current UI check is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (missing uppercase) with fault isolation",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Iso No Upper", "email": "fr01.iso-noupper.{uid}@example.com", "password": "valid 123" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|chữ hoa)" }
+    },
+    {
+      "id": "A-18",
+      "title": "Password without a lowercase letter that otherwise passes the current UI check is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (missing lowercase) with fault isolation",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Iso No Lower", "email": "fr01.iso-nolower.{uid}@example.com", "password": "VALID 123" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|chữ thường)" }
+    },
+    {
+      "id": "A-19",
+      "title": "Password without a digit that otherwise passes the current UI check is rejected",
+      "type": "negative",
+      "technique": "Equivalence partitioning (missing digit) with fault isolation",
+      "specRef": "FR-01 rule 3",
+      "input": { "name": "Iso No Digit", "email": "fr01.iso-nodigit.{uid}@example.com", "password": "Valid abc" },
+      "expected": { "outcome": "rejected", "errorPattern": "mật khẩu.*(yếu|không hợp lệ|số)" }
     }
   ]
 }
