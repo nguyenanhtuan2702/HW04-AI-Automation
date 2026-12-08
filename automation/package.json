@@ -10,6 +10,7 @@
     "test:pool-b": "node scripts/run-pool.mjs pool-b",
     "test:pool-c": "node scripts/run-pool.mjs pool-c",
     "test:all": "node scripts/run-pool.mjs all",
+    "test:feature": "node scripts/run-pool.mjs",
     "report": "playwright show-report"
   },
   "devDependencies": {
