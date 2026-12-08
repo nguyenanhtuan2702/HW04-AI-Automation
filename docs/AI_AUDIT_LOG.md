@@ -97,7 +97,7 @@ Tui suawr lun roiof lamf phanaf tiepes theo ddi
   4. Chạy `npm run test:pool-a` trên Chromium/Firefox/WebKit: 45 lượt, 18 pass, 27 fail (9 case × 3 trình duyệt).
   5. Chạy lại riêng Chromium với line reporter để đọc lý do từng lỗi, kiểm tra database qua `GET /api/admin/users`, soạn nháp BUG-FR01-01…05.
 - **AI tự review / AI tự sửa:** xem `MAIN_REPORT.md` §6 (FR-01).
-- **Review của sinh viên:** TODO — chạy lại, đọc từng assertion, quyết định bug nào sẽ tạo issue.
+- **Review của sinh viên:** Đã đối chiếu test với dữ liệu, giao diện và báo cáo; nội dung đầy đủ trong `MAIN_REPORT.md` §6 (FR-01), xem thêm Tương tác 008. Chưa quyết định bug nào sẽ tạo issue.
 - **Kết quả cuối / bằng chứng:** `automation/reports/pool-a-2026-12-08T13-11-12.497Z` (tiêu đề "Run by: 23120184 | 2026-12-08T13:11:16.327Z"), `docs/BUG_REPORTS.md`, `docs/evidence/fr01/`; commit `2d6e7bb` (sau prompt "Commit và push").
 
 ## Tương tác 007
@@ -114,6 +114,31 @@ Bạn chuẩn hoán các tài liệu các file md của phần hw04 thành tiế
 - **Kết quả AI:** Dịch README, các README trong `automation/` và `agent-skill/`, `SKILL.md` và mọi file trong `docs/`. Giữ nguyên mã lệnh, đường dẫn, mã test, regex và prompt gốc. Tên test trong JSON và báo cáo HTML vẫn giữ tiếng Anh.
 - **Review của sinh viên:** TODO
 - **Kết quả cuối / bằng chứng:** Các file `.md` trong repo.
+
+## Tương tác 008
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~21:00 +07:00
+- **Nhiệm vụ:** Nhận xét bản review FR-01 do sinh viên viết, rồi ghi vào báo cáo chính
+- **Prompt nguyên văn:**
+
+```text
+Tôi đã đối chiếu các test FR-01 với dữ liệu JSON, giao diện đăng ký và báo cáo chạy. Cách tách dữ liệu khỏi script và tạo email riêng theo lần chạy giúp các trình duyệt không đụng dữ liệu nhau. Tôi cũng xác nhận locator theo hàng form là cần thiết vì nhãn hiện không liên kết trực tiếp với input; locator hộp lỗi dựa trên class CSS vẫn có thể dễ vỡ.
+
+Tôi nhận thấy A-04 đến A-08 chưa cô lập tốt từng điều kiện: nhiều mật khẩu cùng thiếu dấu cách hoặc chứa ký tự mà regex hiện tại không nhận. Vì giao diện chỉ trả một thông báo lỗi chung, các case này có thể pass do vi phạm điều kiện khác với điều kiện mà test định kiểm tra. A-08 và A-09 cũng gần như kiểm tra cùng tình huống. Tôi cần chỉnh dữ liệu và assertion để kết quả chỉ ra rõ hơn điều kiện đang được kiểm tra.
+
+Báo cáo chạy hiện tại ghi 18 pass và 27 fail trên ba trình duyệt. A-12/A-13 bị lỗi kiểm tra mật khẩu trước khi tới phần email; A-14/A-15 dùng mật khẩu mà giao diện hiện tại chấp nhận nhưng đặc tả không cho phép. Vì vậy, tôi không xem A-12/A-13 là bằng chứng độc lập cho lỗi email, và sẽ thay dữ liệu A-14/A-15 khi có thể kiểm tra lại bằng mật khẩu hợp lệ theo đặc tả. Tôi cũng sẽ cập nhật kết quả sau khi chỉnh test; hiện chưa coi phần review và kiểm thử là hoàn tất.
+
+ bạn xem thử những phần tui kiểm có ổn không dc thì ghi vô phần human revwi trong main report
+```
+
+```text
+Ghi bản đã chỉnh
+```
+
+- **Kết quả AI:** Xác nhận các điểm đúng (tách dữ liệu, email riêng, locator theo hàng form, hộp lỗi dễ vỡ, số liệu 18/27, A-12/A-13 bị che). Đề xuất chỉnh 3 điểm: (1) dữ liệu A-04–A-08 đã vi phạm đúng một quy tắc mỗi case theo đặc tả, nguyên nhân không phân biệt được là case đối chứng A-01 đang fail; (2) A-08 và A-09 không trùng — chỉ khác dấu cách và A-09 làm lộ BUG-FR01-02; (3) A-14/A-15 vẫn là bằng chứng hợp lệ vì tài khoản đã được lưu trong database. Đưa ra bản review đã chỉnh.
+- **Review của sinh viên:** Sinh viên chọn ghi bản đã chỉnh.
+- **Kết quả cuối / bằng chứng:** `docs/MAIN_REPORT.md` §6, mục "Review của sinh viên" của FR-01.
 
 ## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
 

@@ -52,7 +52,13 @@ Với mỗi chức năng, giải thích:
 
 **Không tự động hoá:** "mật khẩu xác nhận không khớp thì bị từ chối" — ô này không tồn tại (BUG-FR01-03), nên A-11 chỉ kiểm tra sự có mặt của ô.
 
-**Review của sinh viên:** TODO — những gì bạn tự kiểm tra, sửa hoặc bác bỏ.
+**Review của sinh viên:**
+
+Tôi đã đối chiếu các test FR-01 với dữ liệu JSON, giao diện đăng ký và báo cáo chạy. Cách tách dữ liệu khỏi script và tạo email riêng theo lần chạy giúp các trình duyệt không đụng dữ liệu nhau. Tôi cũng xác nhận locator theo hàng form là cần thiết vì nhãn hiện không liên kết trực tiếp với input; locator hộp lỗi dựa trên class CSS vẫn có thể dễ vỡ.
+
+Với A-04 đến A-08, mỗi mật khẩu chỉ vi phạm đúng một quy tắc của đặc tả, nhưng đồng thời cũng thiếu dấu cách hoặc chứa ký tự mà regex hiện tại không nhận. Vì case đối chứng A-01 (mật khẩu hợp lệ) đang bị từ chối và giao diện chỉ trả một thông báo lỗi chung, việc A-04–A-08 pass không chứng minh từng quy tắc đã được cài đặt. Tôi coi kết quả pass của nhóm này là chưa kết luận được cho tới khi A-01 pass. A-09 khác A-08 ở chỗ có dấu cách: đây là case phân biệt được việc hệ thống coi dấu cách là ký tự đặc biệt, và nó làm lộ ra BUG-FR01-02.
+
+Báo cáo chạy hiện tại ghi 18 pass và 27 fail trên ba trình duyệt. A-12/A-13 bị lỗi kiểm tra mật khẩu chặn trước khi tới phần email, nên tôi không xem chúng là bằng chứng độc lập cho lỗi email. A-14/A-15 dùng mật khẩu mà giao diện hiện tại chấp nhận nhưng đặc tả không cho phép; dù vậy tài khoản vẫn được lưu (đã đối chiếu database), nên chúng vẫn cho thấy hệ thống không kiểm tra định dạng và tính duy nhất của email. Khi lỗi mật khẩu được sửa, tôi sẽ chạy lại A-14/A-15 bằng mật khẩu hợp lệ theo đặc tả. Tôi sẽ cập nhật kết quả sau khi chỉnh test; hiện chưa coi phần review và kiểm thử là hoàn tất.
 
 ## 7. Kết quả chạy
 
