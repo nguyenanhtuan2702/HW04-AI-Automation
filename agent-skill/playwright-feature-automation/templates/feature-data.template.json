@@ -1,0 +1,41 @@
+{
+  "featureId": "FR-xx",
+  "featureName": "<Tên chức năng>",
+  "source": "<Tài liệu đặc tả, ví dụ eshop-sut/README.md>",
+  "baseUrl": "WEB_BASE_URL",
+  "notes": "baseUrl là TÊN biến môi trường (WEB_BASE_URL hoặc ADMIN_BASE_URL). {uid} được thay lúc chạy bằng tên trình duyệt + thời gian + chuỗi ngẫu nhiên.",
+  "cases": [
+    {
+      "id": "X-01",
+      "title": "<Hành động> cho ra <kết quả quan sát được>",
+      "type": "positive",
+      "technique": "Equivalence partitioning (valid class)",
+      "specRef": "FR-xx rule 1",
+      "input": { "query": "<giá trị>", "email": "fr-xx.{uid}@example.com" },
+      "expected": { "outcome": "<tên outcome mà spec xử lý>", "count": 1 }
+    },
+    {
+      "id": "X-02",
+      "title": "<Dữ liệu không hợp lệ> bị từ chối với thông báo lỗi",
+      "type": "negative",
+      "technique": "Equivalence partitioning (invalid class)",
+      "specRef": "FR-xx rule 2",
+      "input": { "query": "" },
+      "expected": {
+        "outcome": "rejected",
+        "message": "<regex của thông báo>",
+        "inconclusiveUnless": { "control": "X-01", "reason": "Một lần từ chối chỉ có ý nghĩa nếu case hợp lệ X-01 được chấp nhận." }
+      }
+    },
+    {
+      "id": "X-03",
+      "title": "<Giá trị biên>",
+      "type": "edge",
+      "technique": "Boundary value analysis",
+      "specRef": "FR-xx rule 3",
+      "exploratory": "Bỏ trường này nếu đặc tả có yêu cầu rõ; nếu không có thì ghi lý do vì sao đây chỉ là case thăm dò.",
+      "input": { "query": "<giá trị biên>" },
+      "expected": { "outcome": "<outcome>" }
+    }
+  ]
+}

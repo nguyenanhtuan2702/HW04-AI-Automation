@@ -44,7 +44,7 @@
 
    Mỗi lệnh chạy chức năng đó trên cả 3 trình duyệt và tạo một báo cáo HTML riêng trong `automation/reports/`. Tiêu đề báo cáo có dạng `Run by: <MSSV> | <thời gian ISO>`.
 
-8. Xem lại và dùng `agent-skill/SKILL.md` cho một chức năng trọn vẹn; cập nhật skill theo quy trình thực tế.
+8. Dùng Agent Skill `agent-skill/playwright-feature-automation/` cho một chức năng mới (cách cài: `agent-skill/README.md`). Chạy chức năng mới bằng `npm run test:feature -- <slug>`.
 9. Làm theo `docs/COMMIT_PLAN.md` để có ít nhất 8 commit có sửa file test `.spec.js`.
 
 ## Lưu ý quan trọng
