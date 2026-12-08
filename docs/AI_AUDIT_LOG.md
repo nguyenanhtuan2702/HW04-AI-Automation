@@ -27,7 +27,7 @@ Tui chọn 3 FR là 1,9,17 hiện tại bạn xem thư mục PJ hiện tại đ�
 ```
 
 - **Kết quả AI:** Đọc PDF và mọi file trong workspace. Kết luận: cấu trúc khớp với các sản phẩm phải nộp; nội dung của cả 3 chức năng vẫn là TODO; chưa clone SUT; chưa cài thư viện, chưa có commit và remote; MSSV vẫn là placeholder. Cảnh báo dữ liệu bị đụng nhau khi chạy song song (cần email/mã coupon duy nhất) và cần reset dữ liệu.
-- **Review của sinh viên:** TODO
+- **Review của sinh viên:** Tôi đối chiếu nhận xét với workspace lúc bắt đầu và lựa chọn từ HW02: FR-01, FR-09, FR-17 đúng là ba chức năng đã chọn; phần automation khi đó còn TODO và thiếu một số cấu hình cần cho việc chạy test. Cảnh báo về dữ liệu dùng chung khi chạy song song phù hợp với cách các test tạo dữ liệu trên cùng SUT. Nhận xét này giúp xác định việc cần làm tiếp theo, nhưng chỉ mô tả trạng thái ban đầu của workspace.
 - **Kết quả cuối / bằng chứng:** Chỉ có câu trả lời trong chat.
 
 ## Tương tác 003
@@ -57,7 +57,7 @@ https://github.com/nguyenanhtuan2702/HW04-AI-Automation đây là repo mới t�
 ```
 
 - **Kết quả AI:** Clone SUT gốc (`85af3ba`), so sánh với fork của nhóm (chỉ khác `node_modules` và 1 dòng mobile), đọc code backend/frontend, ghi phân tích nghi vấn lỗi vào `FEATURE_SELECTION.md`, cài Playwright 1.65.2 cùng 3 trình duyệt. Sau prompt tiếp theo "Commit và push", tạo và push commit `e432d7e`.
-- **Review của sinh viên:** TODO
+- **Review của sinh viên:** Tôi đã xem `FEATURE_SELECTION.md` và phần phân tích mã nguồn SUT. Các quan sát cụ thể giúp định hướng test, và Claude đã ghi chúng là nghi vấn cần kiểm chứng thay vì khẳng định ngay là bug — cách diễn giải này phù hợp. Việc clone đúng phiên bản SUT và chuẩn bị Playwright cũng tạo nền tảng cho kiểm thử. Tuy nhiên, đọc mã nguồn chỉ là bước tìm giả thuyết; kết luận lỗi vẫn cần dựa trên test có kết quả tái hiện được.
 - **Kết quả cuối / bằng chứng:** `docs/FEATURE_SELECTION.md`, commit `e432d7e`
 
 ## Tương tác 005
@@ -112,7 +112,7 @@ Bạn chuẩn hoán các tài liệu các file md của phần hw04 thành tiế
 ```
 
 - **Kết quả AI:** Dịch README, các README trong `automation/` và `agent-skill/`, `SKILL.md` và mọi file trong `docs/`. Giữ nguyên mã lệnh, đường dẫn, mã test, regex và prompt gốc. Tên test trong JSON và báo cáo HTML vẫn giữ tiếng Anh.
-- **Review của sinh viên:** TODO
+- **Review của sinh viên:** Các tài liệu Markdown tiếng Việt tôi đã đọc dễ theo dõi hơn; việc giữ nguyên lệnh, đường dẫn, mã test, regex và prompt giúp vẫn tra cứu được nội dung kỹ thuật. Khi cần diễn giải chính xác yêu cầu chấm điểm, tôi vẫn đối chiếu với đề gốc để tránh nhầm giữa bản dịch và câu chữ đặc tả.
 - **Kết quả cuối / bằng chứng:** Các file `.md` trong repo.
 
 ## Tương tác 008
@@ -235,7 +235,7 @@ Những việc sau đều là chỉnh sửa thật, mỗi việc đủ cho một
   - `5ee9eb6` thêm A-16–A-19 (tách lỗi mật khẩu) và chú thích "chưa kết luận" cho A-04–A-08.
   - Mỗi thay đổi được chạy trên 3 trình duyệt trước khi commit. Sau đó khởi động lại backend và chạy chính thức cả 3 pool: FR-01 57 lượt (30/27), FR-09 60 lượt (48/12), FR-17 57 lượt (33/24), 0 timeout, 0 flaky.
   - Thêm BUG-FR17-06 và mở rộng BUG-FR17-05 sang thao tác xoá.
-- **Review của sinh viên:** TODO — sinh viên xem lại các case mới và hai bug mới/mở rộng; giới hạn ≤ 100% của BUG-FR17-06 là quy tắc suy ra, đặc tả không ghi.
+- **Review của sinh viên:** Các bổ sung B-19/B-20 giúp kiểm tra biên ngày hết hạn; C-19 mở rộng kiểm tra quyền sang thao tác xoá; và việc ghi chú các kết quả phụ thuộc vào case đối chứng giúp báo cáo thận trọng hơn. Tuy nhiên, A-16–A-19 chưa chứng minh riêng từng quy tắc của đặc tả như phần kết quả AI nêu: cả bốn mật khẩu đều dùng dấu cách thay cho một ký tự đặc biệt được cho phép, nên ngoài quy tắc đang kiểm tra chúng còn vi phạm quy tắc ký tự đặc biệt. Kết quả pass chỉ cho thấy các giá trị đó bị từ chối, chưa cô lập được lý do từ chối theo đặc tả. C-18/BUG-FR17-06 cũng nên được trình bày là kiểm tra theo giới hạn suy ra, vì đặc tả chỉ yêu cầu giá trị giảm dương và không ghi mức trần 100%. Tôi cũng lưu ý commit `0cc087f` chỉ đổi JSON nên không được tính vào yêu cầu tối thiểu 8 commit có sửa script test; cần kiểm tra số commit thực sự đủ điều kiện trong lịch sử cuối.
 - **Kết quả cuối / bằng chứng:** 5 commit nêu trên; báo cáo `automation/reports/pool-a-2026-12-08T15-26-50.654Z`, `pool-b-2026-12-08T15-29-35.337Z`, `pool-c-2026-12-08T15-32-54.655Z`; `docs/evidence/fr17/admin-list-C-18-percent-101.jpg`, `docs/evidence/fr17/C-19_delete-with-user-token.txt`.
 
 ## Tương tác 013
@@ -312,6 +312,28 @@ Tui cần bạn tạo git issue và push lên repo https://github.com/nguyenanht
   - Đã kiểm tra repo eshop-sut không có commit mới (commit cuối vẫn là 2026-11-09) và ảnh trong issue hiển thị được.
 - **Review của sinh viên:** Sinh viên giao cho AI quyết định về BUG-FR17-06 và yêu cầu chỉ tạo issue, không đẩy gì khác lên eshop-sut.
 - **Kết quả cuối / bằng chứng:** https://github.com/nguyenanhtuan2702/eshop-sut/issues/216 đến /229; `docs/BUG_REPORTS.md`, `docs/MAIN_REPORT.md` §8, `docs/evidence/issues/`.
+
+## Tương tác 016
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 tối, +07:00
+- **Nhiệm vụ:** Viết Agent Skill hoàn chỉnh và chuẩn bị prompt cùng kịch bản cho video demo skill
+- **Prompt nguyên văn:**
+
+```text
+Viết file skill agent và promt để mai quay luôn1 thể
+```
+
+- **Kết quả AI:**
+  - Viết lại bản nháp `agent-skill/SKILL.md` thành skill `agent-skill/playwright-feature-automation/`, gồm:
+    - `SKILL.md`: 7 bước, 4 điểm dừng để người duyệt;
+    - `references/pitfalls.md`: 19 lỗi thật rút ra từ FR-01, FR-09, FR-17;
+    - `references/evidence.md`: phân loại test fail, mẫu bug report, quy tắc tạo issue;
+    - `templates/`: khung file spec và khung file dữ liệu JSON.
+  - Mở rộng `automation/scripts/run-pool.mjs` để chạy được mọi `tests/<slug>.spec.js`, lấy base URL từ trường `baseUrl` của file dữ liệu. Thêm script `npm run test:feature`. Đã kiểm tra các nhánh báo lỗi và việc chọn base URL cho pool-a/b/c; chưa chạy lại cả bộ test qua runner mới vì server đang tắt.
+  - Viết prompt và kịch bản quay video demo skill trên FR-05 (chỉ giữ ở máy, không đưa lên repo). Không viết trước test FR-05, để demo là thật.
+- **Review của sinh viên:** TODO — sinh viên tự viết sau khi dùng skill trong video.
+- **Kết quả cuối / bằng chứng:** `agent-skill/`, `automation/scripts/run-pool.mjs`, `automation/package.json`.
 
 ## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
 

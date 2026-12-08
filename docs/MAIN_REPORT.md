@@ -98,7 +98,7 @@ Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết h
 
 | # | Vấn đề trong bản nháp đầu của AI / rủi ro phát hiện được | Cách phát hiện | Cách sửa |
 |---|---|---|---|
-| R1 | Đăng nhập admin bằng giao diện sẽ ghi mật khẩu vào trace và video của báo cáo HTML (trace bật cho mọi test) | Review cấu hình báo cáo | Đăng nhập bằng `fetch` của Node ngoài trình duyệt, chỉ đưa token vào `localStorage` qua `addInitScript` |
+| R1 | Đăng nhập admin bằng giao diện sẽ ghi mật khẩu vào trace và video của báo cáo HTML (cấu hình giữ trace/video cho mọi test fail, và FR-17 có nhiều case fail do bug) | Review cấu hình báo cáo | Đăng nhập bằng `fetch` của Node ngoài trình duyệt, chỉ đưa token vào `localStorage` qua `addInitScript` |
 | R2 | Form admin không có nhãn, menu bên trái là thẻ `<li>` không có role nút/link | Đọc `frontend-admin/src/App.jsx` | Tìm ô theo placeholder và mục menu theo `listitem` có đúng chữ "Mã Giảm Giá" (`pages/AdminCouponPage.js`) |
 | R3 | Case "bị từ chối" nếu chỉ kiểm tra "không có hàng mới" sẽ pass ngay, trước khi danh sách kịp tải lại | Suy luận về thời điểm `fetchData()` chạy lại | Chờ response `POST /api/admin/coupons` và kiểm tra mã HTTP trước, rồi tới thông báo lỗi, cuối cùng mới đếm hàng |
 | R4 | Case "form chặn" (C-11–C-13) chỉ kiểm tra không có hàng mới thì không phân biệt được form chặn hay API từ chối | Review assertion | Đếm số request tạo mã (phải bằng 0) và đọc `validity` của đúng ô bị chặn |
