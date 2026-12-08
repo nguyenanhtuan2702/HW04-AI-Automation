@@ -7,6 +7,7 @@
 //   4. Navigation                  expect(page).toHaveURL(...)
 //   5. API / persisted state       expect(order.total_amount).toBe(n), expect([401, 403]).toContain(status)
 //   6. Captured browser dialog     expect(dialogMessage).toMatch(regex)
+//   7. Form value                  expect(totalInput).toHaveValue(cart subtotal)
 
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
@@ -89,6 +90,15 @@ test.describe('FR-09 Discount coupons (Pool B)', () => {
         { type: 'technique', description: tc.technique }
       );
       const { expected } = tc;
+      if (tc.exploratory) {
+        testInfo.annotations.push({ type: 'exploratory (not required by the spec)', description: tc.exploratory });
+      }
+      if (typeof tc.total === 'number' && tc.session === 'user') {
+        testInfo.annotations.push({
+          type: 'edited total',
+          description: `The total ${tc.total} is typed into the editable checkout field, so this case checks coupon handling for that amount, not how the cart total is computed (see B-21).`
+        });
+      }
 
       // ---- Cases that do not need a signed-in checkout page ----
       if (expected.outcome === 'api-requires-auth') {
@@ -121,6 +131,29 @@ test.describe('FR-09 Discount coupons (Pool B)', () => {
       const code = tc.setupCoupon ? await createSetupCoupon(tc.setupCoupon, testInfo.project.name) : tc.code;
       const user = await createUser(testInfo.project.name);
       await signIn(page, user);
+
+      if (expected.outcome === 'applied-on-cart') {
+        // Real cart path: nothing is typed into the total field.
+        const home = new HomePage(page);
+        await home.addProductsToCart(tc.cartProducts);
+        await home.openCart();
+        const cart = new CartPage(page);
+        const lines = (await cart.lineTotals()).map(parseVnd);
+        expect(lines, 'one cart row per product added').toHaveLength(tc.cartProducts);
+        const subtotal = parseVnd(await cart.subtotal.innerText());
+        expect(subtotal, 'cart subtotal = sum of the row totals').toBe(lines.reduce((a, b) => a + b, 0));
+        await cart.proceedToCheckout();
+        const checkout = new CheckoutPage(page);
+        await checkout.waitForLoaded();
+        await expect(checkout.totalInput, 'checkout starts from the cart subtotal').toHaveValue(String(subtotal));
+        await checkout.applyCode(code);
+        await expect(checkout.couponSection).toContainText(/Áp dụng thành công/);
+        expect(parseVnd(await checkout.savingLine.innerText()), 'discount amount').toBe(expected.discount);
+        expect(parseVnd(await checkout.finalLine.innerText()), 'final amount').toBe(subtotal - expected.discount);
+        expect(parseVnd(await checkout.grandTotal.innerText()), 'order total shown').toBe(subtotal - expected.discount);
+        return;
+      }
+
       const checkout = await goToCheckout(page);
       await useCodeInCompletedOrders(page, checkout, tc, code, tc.priorUses);
 

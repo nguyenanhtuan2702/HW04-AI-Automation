@@ -14,6 +14,11 @@ export class HomePage {
     await this.addToCartButtons.first().click();
   }
 
+  /** Add the first `count` different products, one of each. */
+  async addProductsToCart(count) {
+    for (let i = 0; i < count; i += 1) await this.addToCartButtons.nth(i).click();
+  }
+
   async openCart() {
     await this.cartLink.click();
     await this.page.getByRole('heading', { name: 'Giỏ Hàng', exact: true }).waitFor();
@@ -24,6 +29,13 @@ export class CartPage {
   constructor(page) {
     this.page = page;
     this.checkoutButton = page.getByRole('button', { name: 'Tiến hành thanh toán' });
+    this.subtotal = page.getByText(/^Tổng tạm tính:/);
+    // "Thành tiền" is the 4th column of each product row.
+    this.lineTotalCells = page.getByRole('main').locator('tbody tr td:nth-child(4)');
+  }
+
+  async lineTotals() {
+    return this.lineTotalCells.allInnerTexts();
   }
 
   async proceedToCheckout() {

@@ -90,6 +90,8 @@ Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết h
 
 **Cập nhật sau review của sinh viên (commit `e9513a8`):** thêm B-19 (mã hết hạn ngày mai vẫn dùng được) và B-20 (mã hết hạn hôm nay bị từ chối, theo C2 "ngày hiện tại phải trước `expired_at`"). Mỗi case tự tạo mã qua API admin của FR-17. Cả hai pass trên 3 trình duyệt. Hạn chế: SUT so với nửa đêm UTC, nên chạy từ 00:00 đến 07:00 giờ Việt Nam thì B-20 sẽ fail.
 
+**Cập nhật tiếp (commit thêm B-21):** để bù hạn chế "test biên sửa thẳng tổng tiền", B-21 thêm 2 sản phẩm vào giỏ, kiểm tra tổng tạm tính bằng tổng các dòng, ô tổng ở Checkout bằng tổng tạm tính, rồi áp BIGBUY trên chính số đó; pass trên 3 trình duyệt. Báo cáo HTML gắn chú thích "edited total" cho các case gõ tổng tiền và "exploratory" cho B-11/B-12, nên người đọc báo cáo thấy giới hạn ngay ở từng test.
+
 ### FR-17 Quản lý mã giảm giá
 
 **AI tự review (AI thực hiện trước và sau lần chạy thử; sinh viên phải bổ sung phần review của chính mình bên dưới):**
@@ -126,11 +128,11 @@ Tôi cũng ghi nhận phần Update chưa kiểm tra được vì SUT không có
 | Chức năng | Số test case thiết kế | Đã tự động hoá | Chromium | Firefox | WebKit | Đường dẫn báo cáo HTML |
 |---|---:|---:|---|---|---|---|
 | Pool A — FR-01 | 19 | 19 | 10 pass / 9 fail | 10 pass / 9 fail | 10 pass / 9 fail | `automation/reports/pool-a-2026-12-08T15-26-50.654Z` |
-| Pool B — FR-09 | 20 | 20 | 16 pass / 4 fail | 16 pass / 4 fail | 16 pass / 4 fail | `automation/reports/pool-b-2026-12-08T15-29-35.337Z` |
+| Pool B — FR-09 | 21 | 21 | 17 pass / 4 fail | 17 pass / 4 fail | 17 pass / 4 fail | `automation/reports/pool-b-2026-12-08T15-57-57.710Z` |
 | Pool C — FR-17 | 19 | 19 | 11 pass / 8 fail | 11 pass / 8 fail | 11 pass / 8 fail | `automation/reports/pool-c-2026-12-08T15-32-54.655Z` |
-| **Tổng** | **58** | **58** | 37 pass / 21 fail | 37 pass / 21 fail | 37 pass / 21 fail |  |
+| **Tổng** | **59** | **59** | 38 pass / 21 fail | 38 pass / 21 fail | 38 pass / 21 fail |  |
 
-174 lượt chạy (58 case × 3 trình duyệt): 111 pass, 63 fail, 0 skip, 0 flaky. Các lần chạy trước (ít case hơn) vẫn được giữ trong `automation/reports/` và liệt kê trong `automation/reports/README.md`.
+177 lượt chạy (59 case × 3 trình duyệt): 114 pass, 63 fail, 0 skip, 0 flaky. Các lần chạy trước (ít case hơn) vẫn được giữ trong `automation/reports/` và liệt kê trong `automation/reports/README.md`.
 
 Ghi số lượng pass, fail, skip và flaky thực tế. Thêm ảnh chụp hoặc link tới các báo cáo HTML thật.
 

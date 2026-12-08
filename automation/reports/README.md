@@ -14,3 +14,6 @@ Danh sách các lần chạy:
 | `pool-a-2026-12-08T15-26-50.654Z` | FR-01 (thêm A-16–A-19) | Chromium, Firefox, WebKit | 57 lượt: 30 pass, 27 fail |
 | `pool-b-2026-12-08T15-29-35.337Z` | FR-09 (thêm B-19, B-20) | Chromium, Firefox, WebKit | 60 lượt: 48 pass, 12 fail |
 | `pool-c-2026-12-08T15-32-54.655Z` | FR-17 (thêm C-17–C-19) | Chromium, Firefox, WebKit | 57 lượt: 33 pass, 24 fail |
+| `pool-b-2026-12-08T15-57-57.710Z` | FR-09 (thêm B-21) | Chromium, Firefox, WebKit | 63 lượt: 51 pass, 12 fail |
+
+Một lần chạy FR-09 lúc 15:53Z bị 5 timeout ở Firefox do máy đang tải nặng; báo cáo đó đã bị xoá và chạy lại (xem AI_AUDIT_LOG Tương tác 014).

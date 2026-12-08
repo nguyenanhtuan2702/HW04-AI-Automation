@@ -263,6 +263,36 @@ oke ổn á
 - **Review của sinh viên:** Sinh viên đồng ý với bản đã chỉnh ("oke ổn á").
 - **Kết quả cuối / bằng chứng:** `docs/MAIN_REPORT.md` §6, mục "Review của sinh viên" của FR-17.
 
+## Tương tác 014
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~22:50–23:00 +07:00
+- **Nhiệm vụ:** Đánh giá bảng nhận xét sinh viên tham khảo cho FR-01/09/17, rồi làm commit spec thứ 8 từ điểm còn thiếu
+- **Prompt nguyên văn:**
+
+```text
+Feature	Đánh giá và điều nên xem lại
+FR‑01	Giữ cách diễn giải bạn đã chỉnh: A‑04–A‑08 mỗi case vi phạm một quy tắc đặc tả, nhưng A‑01 đối chứng đang fail nên các pass chưa chứng minh được từng quy tắc. A‑08/A‑09 là cặp phân biệt có dấu cách/không dấu cách; A‑12/A‑13 bị lỗi mật khẩu che, còn A‑14/A‑15 là probe chẩn đoán email. Không cần viết lại cả bộ. D:\HW04-AI-Starter\automation\tests\pool-a.spec.js
+FR‑09	Bộ case và các lỗi công thức, ngưỡng, quyền API có cơ sở. Ghi rõ B‑11/B‑12 là kiểm tra thăm dò vì đặc tả chưa yêu cầu chuẩn hóa chữ hoa/khoảng trắng; các test biên sửa tổng tiền trực tiếp nên không xác minh cách tính tổng giỏ hàng thật. Ghi chú về biên hết hạn trong report cũng nên xem lại, vì nay FR‑17 có thể tạo coupon với ngày hết hạn tùy ý. D:\HW04-AI-Starter\automation\tests\pool-b.spec.js D:\HW04-AI-Starter\docs\MAIN_REPORT.md
+FR‑17	API validation và quyền admin được kiểm tra tốt. Riêng C‑14: API đổi max_uses_per_user: 0 thành 1; vì giá trị lưu vẫn đạt điều kiện >= 1, hãy cân nhắc xem đây là bug hay vấn đề phản hồi/chuẩn hóa, trừ khi yêu cầu quy định rõ phải trả lỗi. Nếu muốn kiểm tra quyền đầy đủ hơn, có thể thêm test user thường gọi API xóa coupon; hiện mới có test tạo. D:\HW04-AI-Starter\automation\tests\pool-c.spec.js D:\HW04-AI-Starter\eshop-sut\backend\server.js D:\HW04-AI-Starter\docs\BUG_REPORTS.md
+
+ đây là phần tui có tham khảo từ code bạn thấy ổn không nên triển khia để làm phần commit còn lại
+```
+
+```text
+làm đi
+```
+
+- **Kết quả AI:**
+  - Đối chiếu từng điểm với trạng thái repo. Phần lớn đã được làm ở các commit trước: A-16–A-19, B-19/B-20, C-19, và cách hiểu C-14 trong review FR-17.
+  - Chỉ còn ý FR-09 "B-11/B-12 là thăm dò" và "test biên không kiểm tra tổng giỏ thật" là chưa có trong test.
+  - Thêm B-21: 2 sản phẩm, tổng tạm tính = tổng các dòng, ô tổng ở Checkout = tổng tạm tính, áp BIGBUY trên số đó.
+  - Thêm chú thích "edited total" và "exploratory" vào báo cáo HTML.
+  - Lần chạy thử đầu: B-21 và B-12 timeout ở Firefox. Trace cho thấy riêng việc mở trình duyệt và tạo trang đã mất 12–20 s; chạy riêng thì pass trong 13 s.
+  - Lần chạy chính thức 15:53Z có 5 timeout ở Firefox (B-02, B-03, B-06, B-11, B-17), không phải bug; báo cáo bị xoá. Chạy lại sau khi khởi động lại backend (15:58Z): 63 lượt, 51 pass, 12 fail (4 bug cũ ×3), 0 timeout.
+- **Review của sinh viên:** Sinh viên đồng ý triển khai ("làm đi").
+- **Kết quả cuối / bằng chứng:** `automation/tests/pool-b.spec.js`, `automation/pages/ShopPages.js`, `automation/test-data/pool-b.json`, báo cáo `automation/reports/pool-b-2026-12-08T15-57-57.710Z`.
+
 ## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
 
 ### Tương tác NNN

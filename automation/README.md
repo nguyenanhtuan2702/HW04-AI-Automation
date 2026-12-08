@@ -36,5 +36,5 @@ Mỗi lệnh chọn đúng file spec của chức năng và chạy trên cả 3 
 ## Trạng thái hiện tại
 
 - FR-01 (`pool-a`): 19 test case, đã chạy trên Chromium, Firefox, WebKit.
-- FR-09 (`pool-b`): 20 test case, đã chạy trên Chromium, Firefox, WebKit.
+- FR-09 (`pool-b`): 21 test case, đã chạy trên Chromium, Firefox, WebKit.
 - FR-17 (`pool-c`): 19 test case, đã chạy trên Chromium, Firefox, WebKit. Cần `ADMIN_EMAIL` / `ADMIN_PASSWORD` trong `.env`.

@@ -34,7 +34,7 @@ Ghi chú A-16–A-19: mật khẩu có dấu cách nên qua được điều ki�
 
 ## Pool B — chức năng: FR-09 Mã giảm giá
 
-Lần chạy mới nhất 2026-12-08T15:29Z trên Chromium, Firefox và WebKit (báo cáo `automation/reports/pool-b-2026-12-08T15-29-35.337Z`): 60 lượt chạy, 48 pass, 12 fail. Lần chạy trước (14:26Z, chưa có B-19/B-20): 54 lượt, 42 pass, 12 fail.
+Lần chạy mới nhất 2026-12-08T15:58Z trên Chromium, Firefox và WebKit (báo cáo `automation/reports/pool-b-2026-12-08T15-57-57.710Z`): 63 lượt chạy, 51 pass, 12 fail. Các lần chạy trước: 15:29Z (chưa có B-21) 60 lượt, 48 pass, 12 fail; 14:26Z (chưa có B-19–B-21) 54 lượt, 42 pass, 12 fail.
 
 Ô tổng tiền ở trang thanh toán cho sửa tay, nên test nhập thẳng giá trị biên; mọi sản phẩm mẫu đều ≥ 4.000.000 nên không thể chạm ngưỡng 300.000/500.000 bằng giỏ hàng thật.
 
@@ -60,6 +60,9 @@ Lần chạy mới nhất 2026-12-08T15:29Z trên Chromium, Firefox và WebKit (
 | B-18 | API áp mã từ chối request không có JWT | negative | Không có token | `pool-b.json#B-18` | HTTP 401 hoặc 403 | Có | Fail ×3 — BUG-FR09-03 |
 | B-19 | Mã hết hạn vào ngày mai vẫn dùng được hôm nay | edge | Mã cố định 50.000 ₫ có `expired_at` = ngày mai, tạo qua API admin; user mới đăng nhập, ở /checkout | `pool-b.json#B-19` | Áp dụng thành công, giảm 50.000, còn 550.000 | Có | Pass ×3 |
 | B-20 | Mã có ngày hết hạn là hôm nay bị từ chối | edge | Như B-19 nhưng `expired_at` = hôm nay | `pool-b.json#B-20` | Lỗi "hết hạn" (đặc tả C2: ngày hiện tại phải **trước** `expired_at`) | Có | Pass ×3 (chạy sau 07:00 giờ Việt Nam, xem ghi chú) |
+| B-21 | BIGBUY trên tổng giỏ hàng thật gồm 2 sản phẩm (không sửa ô tổng tiền) | positive | User mới đăng nhập, thêm 2 sản phẩm khác nhau vào giỏ | `pool-b.json#B-21` | Tổng tạm tính = tổng các dòng; ô tổng ở /checkout bằng tổng tạm tính; giảm 50.000, còn tổng − 50.000 | Có | Pass ×3 |
+
+Ghi chú về chú thích trong báo cáo HTML: mọi case có user đăng nhập, trừ B-21, được gắn "edited total" vì tổng tiền được gõ thẳng vào ô sửa được; B-11/B-12 được gắn "exploratory (not required by the spec)" vì đặc tả không yêu cầu chuẩn hoá chữ hoa và khoảng trắng.
 
 Ghi chú B-19/B-20: ngày được tính theo giờ máy chạy test, còn SUT so `new Date(expired_at)` (nửa đêm **UTC**) với thời điểm hiện tại. Vì vậy từ 00:00 đến 07:00 giờ Việt Nam, mã hết hạn "hôm nay" vẫn được chấp nhận và B-20 sẽ fail; đây là hành vi của SUT theo múi giờ, chưa ghi thành bug.
 

@@ -3,7 +3,7 @@
   "featureName": "Discount coupons",
   "source": "HW02",
   "baseUrl": "WEB_BASE_URL",
-  "notes": "Each test registers its own throwaway user through the API (unique email with {uid}) so coupon usage counts (C5) never leak between tests or browsers. 'total' is typed into the editable checkout total so threshold boundaries can be reached; seeded products all cost >= 4,000,000. 'priorUses' = number of completed checkouts with the same code before the checked attempt. 'setupCoupon' is created through the admin API before the test (admin credentials from .env); {today}/{tomorrow} are the test machine's local dates.",
+  "notes": "Each test registers its own throwaway user through the API (unique email with {uid}) so coupon usage counts (C5) never leak between tests or browsers. 'total' is typed into the editable checkout total so threshold boundaries can be reached (seeded products all cost >= 4,000,000); B-21 uses the real cart total instead. 'exploratory' marks checks of behaviour the spec does not require. 'priorUses' = number of completed checkouts with the same code before the checked attempt. 'setupCoupon' is created through the admin API before the test (admin credentials from .env); {today}/{tomorrow} are the test machine's local dates.",
   "user": { "name": "FR09 Tester", "email": "fr09.{uid}@example.com", "password": "Coupon@123" },
   "cases": [
     {
@@ -103,6 +103,7 @@
       "technique": "Error guessing (case handling)",
       "specRef": "FR-09 C1",
       "session": "user", "total": 1000000, "code": "vip100", "priorUses": 0,
+      "exploratory": "The spec does not say codes are case-insensitive; this records how the UI behaves (it upper-cases the input).",
       "expected": { "outcome": "applied", "discount": 100000, "final": 900000 }
     },
     {
@@ -112,6 +113,7 @@
       "technique": "Error guessing (whitespace handling)",
       "specRef": "FR-09 C1",
       "session": "user", "total": 600000, "code": "  BIGBUY  ", "priorUses": 0,
+      "exploratory": "The spec does not say surrounding spaces are trimmed; this records how the UI behaves.",
       "expected": { "outcome": "applied", "discount": 50000, "final": 550000 }
     },
     {
@@ -187,6 +189,15 @@
       "session": "user", "total": 600000, "code": "{setup}", "priorUses": 0,
       "setupCoupon": { "code": "fr09tdy{uid}", "type": "fixed", "discount_value": 50000, "min_order_amount": 100000, "expired_at": "{today}", "max_uses_per_user": 1 },
       "expected": { "outcome": "rejected", "errorPattern": "hết hạn" }
+    },
+    {
+      "id": "B-21",
+      "title": "BIGBUY on the real cart total of two products (no edited total)",
+      "type": "positive",
+      "technique": "End-to-end path: cart subtotal -> checkout total -> fixed discount",
+      "specRef": "FR-09 fixed formula, FR-07 cart total",
+      "session": "user", "total": "cart", "cartProducts": 2, "code": "BIGBUY", "priorUses": 0,
+      "expected": { "outcome": "applied-on-cart", "discount": 50000 }
     }
   ]
 }
