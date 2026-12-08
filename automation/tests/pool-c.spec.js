@@ -15,36 +15,13 @@ import { readFile } from 'node:fs/promises';
 import { loadTestData } from '../utils/load-test-data.js';
 import { uniqueSuffix, fillPlaceholders } from '../utils/unique.js';
 import { AdminCouponPage } from '../pages/AdminCouponPage.js';
+import { adminLogin, apiLogin, registerUser, createCoupon as createCouponViaApi, listCoupons } from '../utils/api.js';
 
 const cases = await loadTestData('pool-c.json');
 const { nonAdminUser } = JSON.parse(
   await readFile(new URL('../test-data/pool-c.json', import.meta.url), 'utf8')
 );
-const API = process.env.API_BASE_URL || 'http://localhost:3000';
 const CREATE_PATH = '/api/admin/coupons';
-
-async function apiLogin(email, password) {
-  const res = await fetch(`${API}/api/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password })
-  });
-  if (!res.ok) throw new Error(`Login failed for ${email}: HTTP ${res.status}`);
-  return (await res.json()).token;
-}
-
-async function listCoupons(token) {
-  const res = await fetch(`${API}/api/coupons`, { headers: { Authorization: `Bearer ${token}` } });
-  return res.json();
-}
-
-async function createCouponViaApi(token, coupon) {
-  return fetch(`${API}${CREATE_PATH}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify(coupon)
-  });
-}
 
 /** Resolve {uid}; the admin form upper-cases codes, so the API data does too. */
 function resolveInput(input, projectName) {
@@ -57,9 +34,7 @@ function resolveInput(input, projectName) {
 let adminToken;
 
 test.beforeAll(async () => {
-  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
-  if (!ADMIN_EMAIL || !ADMIN_PASSWORD) throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD in automation/.env');
-  adminToken = await apiLogin(ADMIN_EMAIL, ADMIN_PASSWORD);
+  adminToken = await adminLogin();
 });
 
 test.describe('FR-17 Coupon management CRUD (Pool C)', () => {
@@ -83,11 +58,7 @@ test.describe('FR-17 Coupon management CRUD (Pool C)', () => {
         if (tc.via === 'api-as-user') {
           const uid = uniqueSuffix(testInfo.project.name);
           const user = { ...nonAdminUser, email: fillPlaceholders(nonAdminUser.email, uid) };
-          await fetch(`${API}/api/register`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(user)
-          });
+          await registerUser(user);
           token = await apiLogin(user.email, user.password);
         }
         const res = await createCouponViaApi(token, input);

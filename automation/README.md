@@ -29,7 +29,7 @@ Mỗi lệnh chọn đúng file spec của chức năng và chạy trên cả 3 
 | `tests/pool-*.spec.js` | Script test của từng chức năng (FR-01, FR-09, FR-17) |
 | `test-data/pool-*.json` | Dữ liệu test tách riêng, không viết cứng trong script |
 | `pages/` | Page object (ví dụ `RegisterPage`, `LoginPage`, `AdminCouponPage`) |
-| `utils/` | Hàm đọc dữ liệu test, tạo email/mã duy nhất cho mỗi trình duyệt |
+| `utils/` | Hàm đọc dữ liệu test, tạo email/mã duy nhất cho mỗi trình duyệt, gọi API để chuẩn bị dữ liệu (`api.js`) |
 | `scripts/run-pool.mjs` | Chạy một chức năng trên 3 trình duyệt và đặt thư mục báo cáo |
 | `reports/` | Báo cáo HTML thực tế của các lần chạy |
 

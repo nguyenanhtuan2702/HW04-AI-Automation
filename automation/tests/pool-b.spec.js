@@ -13,6 +13,7 @@ import { readFile } from 'node:fs/promises';
 import { loadTestData } from '../utils/load-test-data.js';
 import { uniqueSuffix, fillPlaceholders } from '../utils/unique.js';
 import { parseVnd } from '../utils/money.js';
+import { API, registerUser } from '../utils/api.js';
 import { LoginPage } from '../pages/LoginPage.js';
 import { HomePage, CartPage, CheckoutPage } from '../pages/ShopPages.js';
 
@@ -20,18 +21,16 @@ const cases = await loadTestData('pool-b.json');
 const { user: userTemplate } = JSON.parse(
   await readFile(new URL('../test-data/pool-b.json', import.meta.url), 'utf8')
 );
-const API = process.env.API_BASE_URL || 'http://localhost:3000';
 
 /** Register a throwaway user through the API so coupon usage starts at zero. */
-async function createUser(request, projectName) {
+async function createUser(projectName) {
   const uid = uniqueSuffix(projectName);
   const user = {
     name: userTemplate.name,
     email: fillPlaceholders(userTemplate.email, uid),
     password: userTemplate.password
   };
-  const res = await request.post(`${API}/api/register`, { data: user });
-  expect(res.ok(), 'test-user setup through the API must succeed').toBeTruthy();
+  await registerUser(user);
   return user;
 }
 
@@ -105,7 +104,7 @@ test.describe('FR-09 Discount coupons (Pool B)', () => {
       }
 
       // ---- Signed-in checkout cases ----
-      const user = await createUser(request, testInfo.project.name);
+      const user = await createUser(testInfo.project.name);
       await signIn(page, user);
       const checkout = await goToCheckout(page);
       await useCodeInCompletedOrders(page, checkout, tc, tc.priorUses);
