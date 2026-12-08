@@ -15,7 +15,7 @@ import { readFile } from 'node:fs/promises';
 import { loadTestData } from '../utils/load-test-data.js';
 import { uniqueSuffix, fillPlaceholders } from '../utils/unique.js';
 import { AdminCouponPage } from '../pages/AdminCouponPage.js';
-import { adminLogin, apiLogin, registerUser, createCoupon as createCouponViaApi, listCoupons } from '../utils/api.js';
+import { adminLogin, apiLogin, registerUser, createCoupon as createCouponViaApi, deleteCoupon, listCoupons } from '../utils/api.js';
 
 const cases = await loadTestData('pool-c.json');
 const { nonAdminUser } = JSON.parse(
@@ -61,6 +61,19 @@ test.describe('FR-17 Coupon management CRUD (Pool C)', () => {
           await registerUser(user);
           token = await apiLogin(user.email, user.password);
         }
+
+        if (expected.outcome === 'api-delete-forbidden') {
+          // The admin creates the coupon; the non-admin token then tries to delete it.
+          const created = await createCouponViaApi(adminToken, input);
+          expect(created.ok, 'setup: admin creates the coupon').toBeTruthy();
+          const { id } = await created.json();
+          const res = await deleteCoupon(token, id);
+          const body = await res.text();
+          expect.soft(expected.statusOneOf, `DELETE answered HTTP ${res.status} ${body}`).toContain(res.status);
+          expect(await findStored(), 'coupon must still exist after the refused delete').toMatchObject({ id, code: input.code });
+          return;
+        }
+
         const res = await createCouponViaApi(token, input);
         const body = await res.text();
         const stored = await findStored();

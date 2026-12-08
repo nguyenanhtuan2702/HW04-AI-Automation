@@ -3,7 +3,7 @@
   "featureName": "Coupon management (CRUD, admin)",
   "source": "HW02",
   "baseUrl": "ADMIN_BASE_URL",
-  "notes": "{uid} in a code is replaced at run time with browser + timestamp + random suffix; the admin form upper-cases codes, so expected codes are compared in upper case. Admin credentials come from .env (ADMIN_EMAIL / ADMIN_PASSWORD), never from this file. 'via' = ui (admin form) or api (POST /api/admin/coupons, used where the form cannot send the value).",
+  "notes": "{uid} in a code is replaced at run time with browser + timestamp + random suffix; the admin form upper-cases codes, so expected codes are compared in upper case. Admin credentials come from .env (ADMIN_EMAIL / ADMIN_PASSWORD), never from this file. 'via' = ui (admin form), api (POST /api/admin/coupons, used where the form cannot send the value) or api-as-user (same API with a freshly registered non-admin user's token).",
   "nonAdminUser": { "name": "FR17 Normal User", "email": "fr17.user.{uid}@example.com", "password": "Normal@123" },
   "cases": [
     {
@@ -185,6 +185,16 @@
       "via": "ui",
       "input": { "code": "fr17p101{uid}", "type": "percent", "discount_value": "101", "min_order_amount": "0", "expired_at": "2099-12-31", "max_uses_per_user": "1" },
       "expected": { "outcome": "rejected", "rowCountForCode": 0 }
+    },
+    {
+      "id": "C-19",
+      "title": "Non-admin user cannot delete a coupon through the admin API",
+      "type": "negative",
+      "technique": "Equivalence partitioning (role = user) on the Delete operation",
+      "specRef": "FR-17 Delete (admin only), FR-12",
+      "via": "api-as-user",
+      "input": { "code": "fr17deluser{uid}", "type": "fixed", "discount_value": 5000, "min_order_amount": 0, "expired_at": "2099-12-31", "max_uses_per_user": 1 },
+      "expected": { "outcome": "api-delete-forbidden", "statusOneOf": [401, 403] }
     }
   ]
 }

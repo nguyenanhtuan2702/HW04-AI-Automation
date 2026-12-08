@@ -59,7 +59,7 @@ Ghi chú B-19/B-20: ngày được tính theo giờ máy chạy test, còn SUT s
 
 ## Pool C — chức năng: FR-17 Quản lý mã giảm giá (CRUD)
 
-Form admin chỉ gửi được những giá trị mà ô nhập cho phép, nên C-14 đến C-16 gọi thẳng API `POST /api/admin/coupons` mà form dùng.
+Form admin chỉ gửi được những giá trị mà ô nhập cho phép, nên C-14 đến C-16 gọi thẳng API `POST /api/admin/coupons` mà form dùng; C-19 gọi `DELETE /api/admin/coupons/:id` mà nút Xóa dùng.
 
 | Mã test | Kịch bản | Loại (positive / negative / edge) | Điều kiện trước | Khoá dữ liệu (JSON/CSV) | Kết quả mong đợi | Tự động hoá? | Kết quả trên trình duyệt / bằng chứng |
 |---|---|---|---|---|---|---|---|
@@ -81,3 +81,4 @@ Form admin chỉ gửi được những giá trị mà ô nhập cho phép, nên
 | C-16 | User thường không tạo được mã qua API admin | negative | Token của user thường (tạo qua API) | `pool-c.json#C-16` | HTTP 401 hoặc 403, không lưu mã | Có | Fail ×3 — BUG-FR17-05 |
 | C-17 | Giá trị phần trăm 100 được chấp nhận (biên trên) | edge | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-17` | Hàng mới: Phần trăm, 100%, 0 ₫ | Có | Pass ×3 |
 | C-18 | Giá trị phần trăm 101 bị từ chối (ngay trên biên) | negative | Admin đã đăng nhập, ở tab Mã Giảm Giá | `pool-c.json#C-18` | API trả lỗi, có thông báo lỗi, không thêm hàng (giảm quá 100% đơn hàng là vô lý; đặc tả không ghi rõ giới hạn này) | Có | Fail ×3 — BUG-FR17-06 |
+| C-19 | User thường không xoá được mã qua API admin | negative | Admin tạo mã qua API; token của user thường (tạo mới) | `pool-c.json#C-19` | `DELETE /api/admin/coupons/:id` trả 401 hoặc 403, mã vẫn còn | Có | Fail ×3 — BUG-FR17-05 |
