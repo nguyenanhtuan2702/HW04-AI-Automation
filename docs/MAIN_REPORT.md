@@ -140,6 +140,25 @@ Ghi số lượng pass, fail, skip và flaky thực tế. Thêm ảnh chụp ho�
 
 Với mỗi bug thật của sản phẩm, ghi: mã, tiêu đề, mức độ, môi trường, các bước tái hiện, kết quả mong đợi, kết quả thực tế, ảnh chụp và link GitHub Issue. Nếu không tìm được bug thật, nêu phạm vi đã kiểm thử và các hạn chế thay vì bịa ra bug. Chi tiết: `BUG_REPORTS.md`.
 
+14 bug đã được tạo thành issue trên repo nhóm [eshop-sut](https://github.com/nguyenanhtuan2702/eshop-sut/issues?q=is%3Aissue%20HW04%20in%3Atitle) ngày 2026-12-08; ảnh chụp trang Issues ở `docs/evidence/issues/`.
+
+| Bug | Tiêu đề | Mức độ | Issue |
+|---|---|---|---|
+| BUG-FR01-01 | Đăng ký từ chối mật khẩu mạnh hợp lệ có ký tự đặc biệt được phép | Cao | [eshop-sut#216](https://github.com/nguyenanhtuan2702/eshop-sut/issues/216) |
+| BUG-FR01-02 | Mật khẩu có dấu cách, không có ký tự đặc biệt lại được chấp nhận | Trung bình | [eshop-sut#217](https://github.com/nguyenanhtuan2702/eshop-sut/issues/217) |
+| BUG-FR01-03 | Form đăng ký không có ô xác nhận mật khẩu | Trung bình | [eshop-sut#218](https://github.com/nguyenanhtuan2702/eshop-sut/issues/218) |
+| BUG-FR01-04 | Email không có '@' vẫn đăng ký được | Cao | [eshop-sut#219](https://github.com/nguyenanhtuan2702/eshop-sut/issues/219) |
+| BUG-FR01-05 | Đăng ký lại được email đã tồn tại | Cao | [eshop-sut#220](https://github.com/nguyenanhtuan2702/eshop-sut/issues/220) |
+| BUG-FR09-01 | Mã phần trăm tính sai: SAVE10 làm tổng tiền tăng thay vì giảm | Nghiêm trọng (sai tiền thanh toán) | [eshop-sut#221](https://github.com/nguyenanhtuan2702/eshop-sut/issues/221) |
+| BUG-FR09-02 | Đơn có tổng đúng bằng mức tối thiểu bị từ chối | Trung bình | [eshop-sut#222](https://github.com/nguyenanhtuan2702/eshop-sut/issues/222) |
+| BUG-FR09-03 | API áp mã giảm giá không yêu cầu đăng nhập | Cao (bảo mật) | [eshop-sut#223](https://github.com/nguyenanhtuan2702/eshop-sut/issues/223) |
+| BUG-FR17-01 | Tạo được mã có giá trị giảm bằng 0 hoặc âm | Trung bình | [eshop-sut#224](https://github.com/nguyenanhtuan2702/eshop-sut/issues/224) |
+| BUG-FR17-02 | Tạo được mã có đơn tối thiểu âm | Thấp | [eshop-sut#225](https://github.com/nguyenanhtuan2702/eshop-sut/issues/225) |
+| BUG-FR17-03 | API nhận số lần dùng tối đa = 0 nhưng âm thầm lưu thành 1 | Thấp | [eshop-sut#226](https://github.com/nguyenanhtuan2702/eshop-sut/issues/226) |
+| BUG-FR17-04 | API nhận loại mã không hợp lệ, danh sách hiển thị sai thành "Cố định" | Thấp | [eshop-sut#227](https://github.com/nguyenanhtuan2702/eshop-sut/issues/227) |
+| BUG-FR17-05 | User thường tạo và xoá được mã giảm giá qua API admin | Nghiêm trọng (bảo mật) | [eshop-sut#228](https://github.com/nguyenanhtuan2702/eshop-sut/issues/228) |
+| BUG-FR17-06 | Tạo được mã phần trăm lớn hơn 100% | Thấp | [eshop-sut#229](https://github.com/nguyenanhtuan2702/eshop-sut/issues/229) |
+
 ## 9. Phân tích đa trình duyệt
 
 So sánh kết quả thực tế giữa các trình duyệt. Giải thích mọi khác biệt riêng theo trình duyệt và cho biết đó là lỗi sản phẩm, lỗi test hay vấn đề môi trường.

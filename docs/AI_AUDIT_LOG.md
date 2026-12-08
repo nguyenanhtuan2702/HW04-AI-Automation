@@ -293,6 +293,26 @@ làm đi
 - **Review của sinh viên:** Sinh viên đồng ý triển khai ("làm đi").
 - **Kết quả cuối / bằng chứng:** `automation/tests/pool-b.spec.js`, `automation/pages/ShopPages.js`, `automation/test-data/pool-b.json`, báo cáo `automation/reports/pool-b-2026-12-08T15-57-57.710Z`.
 
+## Tương tác 015
+
+- **Công cụ AI:** Claude Code, Claude Opus 5.5
+- **Ngày giờ:** 2026-12-08 ~23:10–23:25 +07:00
+- **Nhiệm vụ:** Tạo GitHub Issue cho các bug đã xác nhận trên repo nhóm eshop-sut
+- **Prompt nguyên văn:**
+
+```text
+Tui cần bạn tạo git issue và push lên repo https://github.com/nguyenanhtuan2702/eshop-sut lưu ý chỉ push phần issue không push cái gì bậy bạ khác BUG-FR17-06 thì bạn quyết định có tạo issue hay không. tạo lun đi và cho tui biết đã hết phâng human review rồi phải khog
+```
+
+- **Kết quả AI:**
+  - Sinh nội dung issue từ từng mục trong `docs/BUG_REPORTS.md`, theo mẫu các issue cũ của repo (`[HW06][BUG-…]`, nhãn `bug`).
+  - Ảnh được nhúng bằng link `raw.githubusercontent.com` tới repo HW04-AI-Automation, cố định ở commit `d79a8f5`. Đã kiểm tra cả 30 link đều trả HTTP 200 trước khi tạo.
+  - Tạo 14 issue #216–#229 bằng `gh issue create`. Mạng bị ngắt một lần ở BUG-FR17-01; AI kiểm tra danh sách issue để chắc chắn chưa có bản trùng rồi mới tạo lại.
+  - BUG-FR17-06: AI quyết định tạo, vì theo công thức FR-09 (`total × value / 100`) giá trị > 100 làm thành tiền âm; issue ghi rõ đây là quy tắc suy ra.
+  - Đã kiểm tra repo eshop-sut không có commit mới (commit cuối vẫn là 2026-11-09) và ảnh trong issue hiển thị được.
+- **Review của sinh viên:** Sinh viên giao cho AI quyết định về BUG-FR17-06 và yêu cầu chỉ tạo issue, không đẩy gì khác lên eshop-sut.
+- **Kết quả cuối / bằng chứng:** https://github.com/nguyenanhtuan2702/eshop-sut/issues/216 đến /229; `docs/BUG_REPORTS.md`, `docs/MAIN_REPORT.md` §8, `docs/evidence/issues/`.
+
 ## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
 
 ### Tương tác NNN

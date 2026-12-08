@@ -4,17 +4,19 @@ Chỉ ghi các lỗi thật của SUT đã tái hiện được khi kiểm thử
 
 **Nơi tạo issue:** repo nhóm https://github.com/nguyenanhtuan2702/eshop-sut/issues (không phải repo HW04-AI-Automation). Mỗi issue phải kèm ảnh chụp và được liên kết lại vào file này.
 
+**Đã tạo:** 14 issue [#216–#229](https://github.com/nguyenanhtuan2702/eshop-sut/issues?q=is%3Aissue%20HW04%20in%3Atitle) ngày 2026-12-08, tiêu đề dạng `[HW04][BUG-…]`, nhãn `bug`. Ảnh trong issue được nhúng từ repo HW04-AI-Automation (cố định ở commit `d79a8f5`); không có thay đổi nào được đẩy vào repo eshop-sut. Ảnh chụp trang Issues: `docs/evidence/issues/`.
+
 Các nghi vấn lỗi tìm được khi đọc mã nguồn nằm trong `FEATURE_SELECTION.md`; chỉ ghi vào đây sau khi lần chạy test đã tái hiện được.
 
 ## FR-01 Đăng ký tài khoản — tái hiện ngày 2026-12-08
 
-Cả 5 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue **chưa được tạo**: mỗi bug chỉ được đăng lên repo nhóm sau khi sinh viên xem lại.
+Cả 5 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue đã được tạo trên repo nhóm sau khi sinh viên xem lại (#216–#220).
 
 Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit đi kèm Playwright 1.65.2; EShop commit `85af3ba`; lần chạy 2026-12-08T13:11Z.
 
 ### BUG-FR01-01 — Đăng ký từ chối mật khẩu mạnh hợp lệ có ký tự đặc biệt được phép
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#216](https://github.com/nguyenanhtuan2702/eshop-sut/issues/216)
 - **Chức năng / yêu cầu:** FR-01 Đăng ký tài khoản — quy tắc mật khẩu mạnh
 - **Điều kiện trước:** SUT vừa khởi động (dữ liệu seed), chưa đăng nhập
 - **Các bước tái hiện:** Vào /register, nhập họ tên `Nguyen Van A`, một email chưa dùng, mật khẩu `Valid@123`, bấm **Đăng Ký**.
@@ -27,7 +29,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR01-02 — Mật khẩu có dấu cách, không có ký tự đặc biệt lại được chấp nhận
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#217](https://github.com/nguyenanhtuan2702/eshop-sut/issues/217)
 - **Chức năng / yêu cầu:** FR-01 — quy tắc mật khẩu mạnh
 - **Điều kiện trước:** SUT vừa khởi động, chưa đăng nhập
 - **Các bước tái hiện:** Vào /register, nhập email chưa dùng và mật khẩu `Valid 123`, bấm **Đăng Ký**.
@@ -40,7 +42,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR01-03 — Form đăng ký không có ô xác nhận mật khẩu
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#218](https://github.com/nguyenanhtuan2702/eshop-sut/issues/218)
 - **Chức năng / yêu cầu:** FR-01 — bắt buộc có trường Xác nhận mật khẩu
 - **Điều kiện trước:** SUT đang chạy
 - **Các bước tái hiện:** Mở /register.
@@ -53,7 +55,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR01-04 — Email không có '@' vẫn đăng ký được
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#219](https://github.com/nguyenanhtuan2702/eshop-sut/issues/219)
 - **Chức năng / yêu cầu:** FR-01 — email phải đúng định dạng
 - **Điều kiện trước:** SUT vừa khởi động, chưa đăng nhập
 - **Các bước tái hiện:** Vào /register, nhập email `fr01.invalid.example.com`, mật khẩu `Valid 123` (qua được kiểm tra hiện tại của giao diện), bấm **Đăng Ký**.
@@ -66,7 +68,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR01-05 — Đăng ký lại được email đã tồn tại
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#220](https://github.com/nguyenanhtuan2702/eshop-sut/issues/220)
 - **Chức năng / yêu cầu:** FR-01 — email phải duy nhất
 - **Điều kiện trước:** Có sẵn user seed `test@eshop.com`
 - **Các bước tái hiện:** Vào /register, nhập email đã có `test@eshop.com`, mật khẩu `Valid 123`, bấm **Đăng Ký**.
@@ -79,13 +81,13 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ## FR-09 Mã giảm giá — tái hiện ngày 2026-12-08
 
-Cả 3 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue **chưa được tạo**.
+Cả 3 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue đã được tạo (#221–#223).
 
 Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit đi kèm Playwright 1.65.2; EShop commit `85af3ba`; lần chạy 2026-12-08T14:26Z. Mỗi test dùng một user mới tạo qua API, nên số lượt dùng mã luôn bắt đầu từ 0.
 
 ### BUG-FR09-01 — Mã phần trăm tính sai: SAVE10 làm tổng tiền tăng thay vì giảm
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#221](https://github.com/nguyenanhtuan2702/eshop-sut/issues/221)
 - **Chức năng / yêu cầu:** FR-09 — công thức `discount_amount = total × discount_value / 100`
 - **Điều kiện trước:** User đã đăng nhập, giỏ có 1 sản phẩm, đang ở /checkout
 - **Các bước tái hiện:** Sửa ô "Tổng tiền thanh toán" thành `500000`, nhập mã `SAVE10`, bấm **Áp dụng**.
@@ -98,7 +100,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR09-02 — Đơn có tổng đúng bằng mức tối thiểu bị từ chối
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#222](https://github.com/nguyenanhtuan2702/eshop-sut/issues/222)
 - **Chức năng / yêu cầu:** FR-09 C3 — tổng đơn **>=** `min_order_amount`
 - **Điều kiện trước:** User đã đăng nhập, giỏ có 1 sản phẩm, đang ở /checkout
 - **Các bước tái hiện:** Sửa tổng thành `500000`, nhập `BIGBUY` (tối thiểu 500.000), bấm **Áp dụng**. Lặp lại với tổng `300000` và mã `VIP100` (tối thiểu 300.000).
@@ -111,7 +113,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR09-03 — API áp mã giảm giá không yêu cầu đăng nhập
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#223](https://github.com/nguyenanhtuan2702/eshop-sut/issues/223)
 - **Chức năng / yêu cầu:** FR-09 C4 — người dùng phải có JWT hợp lệ
 - **Điều kiện trước:** Backend đang chạy, không đăng nhập
 - **Các bước tái hiện:** Gửi `POST /api/apply-coupon` với body `{"code":"VIP100","total_amount":1000000}` và không có header `Authorization`.
@@ -129,13 +131,13 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ## FR-17 Quản lý mã giảm giá — tái hiện ngày 2026-12-08
 
-Cả 6 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue **chưa được tạo**.
+Cả 6 bug cho kết quả giống nhau trên Chromium, Firefox và WebKit. Issue đã được tạo (#224–#229).
 
 Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit đi kèm Playwright 1.65.2; EShop commit `85af3ba`; lần chạy 2026-12-08T15:07Z, chạy lại 15:32Z sau khi thêm C-17–C-19. Nguyên nhân chung của BUG-FR17-01 đến 04 và 06: route `POST /api/admin/coupons` (`backend/server.js`) chèn thẳng `req.body` vào bảng `coupons` mà không kiểm tra giá trị nào; form admin cũng chỉ đặt `required` và `min="1"` cho một số ô.
 
 ### BUG-FR17-01 — Tạo được mã có giá trị giảm bằng 0 hoặc âm
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#224](https://github.com/nguyenanhtuan2702/eshop-sut/issues/224)
 - **Chức năng / yêu cầu:** FR-17 — giá trị giảm phải lớn hơn 0
 - **Điều kiện trước:** Admin đã đăng nhập, mở tab **Mã Giảm Giá**
 - **Các bước tái hiện:**
@@ -150,7 +152,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR17-02 — Tạo được mã có đơn tối thiểu âm
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#225](https://github.com/nguyenanhtuan2702/eshop-sut/issues/225)
 - **Chức năng / yêu cầu:** FR-17 — đơn tối thiểu phải ≥ 0
 - **Điều kiện trước:** Admin đã đăng nhập, mở tab **Mã Giảm Giá**
 - **Các bước tái hiện:** Nhập mã `TESTMINNEG`, loại **Số tiền cố định**, số tiền `5000`, đơn tối thiểu `-1`, ngày hết hạn 31/12/2099, số lần `1`, bấm **Tạo mã**.
@@ -163,7 +165,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR17-03 — API nhận số lần dùng tối đa = 0 nhưng âm thầm lưu thành 1
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#226](https://github.com/nguyenanhtuan2702/eshop-sut/issues/226)
 - **Chức năng / yêu cầu:** FR-17 — số lần dùng tối đa mỗi người phải ≥ 1
 - **Điều kiện trước:** Có token admin
 - **Các bước tái hiện:** Gửi `POST /api/admin/coupons` (header `Authorization: Bearer <token admin>`) với body `{"code":"TESTMAX0","type":"fixed","discount_value":5000,"min_order_amount":0,"expired_at":"2099-12-31","max_uses_per_user":0}`.
@@ -176,7 +178,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR17-04 — API nhận loại mã không hợp lệ, danh sách hiển thị sai thành "Cố định"
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#227](https://github.com/nguyenanhtuan2702/eshop-sut/issues/227)
 - **Chức năng / yêu cầu:** FR-17 — loại mã chỉ là `percent` hoặc `fixed`
 - **Điều kiện trước:** Có token admin
 - **Các bước tái hiện:** Gửi `POST /api/admin/coupons` với token admin và body có `"type":"bogus"` (các trường khác hợp lệ), rồi mở tab **Mã Giảm Giá**.
@@ -189,7 +191,7 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR17-05 — User thường tạo và xoá được mã giảm giá qua API admin
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
+- **Mã issue / link GitHub:** [eshop-sut#228](https://github.com/nguyenanhtuan2702/eshop-sut/issues/228)
 - **Chức năng / yêu cầu:** FR-17 (chỉ admin được quản lý mã), FR-12 phân quyền
 - **Điều kiện trước:** Một tài khoản role `user` (đăng ký qua `/api/register`) đã đăng nhập và có token
 - **Các bước tái hiện:**
@@ -204,8 +206,8 @@ Môi trường chung: Windows 11 Home 10.0.26300; Chromium, Firefox và WebKit �
 
 ### BUG-FR17-06 — Tạo được mã phần trăm lớn hơn 100%
 
-- **Mã issue / link GitHub:** Chưa tạo (đích: https://github.com/nguyenanhtuan2702/eshop-sut/issues)
-- **Chức năng / yêu cầu:** FR-17 — giá trị giảm. Đặc tả chỉ ghi "dương"; giới hạn ≤ 100% là quy tắc suy ra (giảm quá 100% đơn hàng là vô lý). Sinh viên cần quyết định có tạo issue cho điểm này hay không.
+- **Mã issue / link GitHub:** [eshop-sut#229](https://github.com/nguyenanhtuan2702/eshop-sut/issues/229)
+- **Chức năng / yêu cầu:** FR-17 — giá trị giảm. Đặc tả chỉ ghi giá trị phải dương; giới hạn ≤ 100% được suy ra từ công thức của FR-09 (`total × discount_value / 100`): giá trị lớn hơn 100 làm số tiền giảm vượt tổng đơn và thành tiền bị âm. Vì có căn cứ từ chính đặc tả nên vẫn tạo issue, và issue ghi rõ đây là quy tắc suy ra.
 - **Điều kiện trước:** Admin đã đăng nhập, mở tab **Mã Giảm Giá**
 - **Các bước tái hiện:** Nhập mã `TESTP101`, loại **Phần trăm**, giá trị `101`, đơn tối thiểu `0`, ngày hết hạn 31/12/2099, số lần `1`, bấm **Tạo mã**.
 - **Kết quả mong đợi:** Báo lỗi, không tạo mã (giá trị 100 vẫn được chấp nhận, C-17 pass).
