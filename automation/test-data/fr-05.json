@@ -1,0 +1,213 @@
+{
+  "featureId": "FR-05",
+  "featureName": "Xem danh sách & Tìm kiếm sản phẩm",
+  "source": "eshop-sut/README.md, mục FR-05",
+  "baseUrl": "WEB_BASE_URL",
+  "notes": "Chỉ đọc dữ liệu: dùng 5 sản phẩm seed, không tạo/sửa sản phẩm. {uid} được thay lúc chạy bằng tên trình duyệt + thời gian + chuỗi ngẫu nhiên. Các case có trường 'exploratory' dựa trên giả định chưa có trong đặc tả (xem docs/skill-demo/FR-05.md).",
+  "emptyStateMessage": "không (tìm thấy|có) (sản phẩm|kết quả)",
+  "loadingText": "đang tải|loading",
+  "cases": [
+    {
+      "id": "F05-01",
+      "title": "Home page lists every product in a grid",
+      "type": "positive",
+      "technique": "Equivalence partitioning (valid class)",
+      "specRef": "FR-05 R1",
+      "input": {},
+      "expected": { "outcome": "listAll" }
+    },
+    {
+      "id": "F05-02",
+      "title": "Each card shows the product name and a ₫ price with thousands separators",
+      "type": "positive",
+      "technique": "Equivalence partitioning (valid class)",
+      "specRef": "FR-05 R3, R4",
+      "input": {},
+      "expected": { "outcome": "cardsFormatted", "pricePattern": "^\\d{1,3}([.,]\\d{3})+\\s?₫$" }
+    },
+    {
+      "id": "F05-03",
+      "title": "Each product image has descriptive alt text containing the product name",
+      "type": "positive",
+      "technique": "Equivalence partitioning (valid class)",
+      "specRef": "FR-05 R2",
+      "input": {},
+      "expected": { "outcome": "imageAlt" }
+    },
+    {
+      "id": "F05-04",
+      "title": "Product images keep their natural aspect ratio",
+      "type": "edge",
+      "technique": "Error guessing",
+      "specRef": "FR-05 R2",
+      "exploratory": "Đặc tả chỉ nói 'tỷ lệ chuẩn'. Giả định: tỷ lệ hiển thị bằng tỷ lệ ảnh gốc (sai số 2%).",
+      "input": {},
+      "expected": { "outcome": "imageRatio", "tolerance": 0.02 }
+    },
+    {
+      "id": "F05-05",
+      "title": "Searching a full product name returns exactly that product",
+      "type": "positive",
+      "technique": "Equivalence partitioning (valid class)",
+      "specRef": "FR-05 R5",
+      "input": { "query": "MacBook Pro M3" },
+      "expected": { "outcome": "searchResults", "names": ["MacBook Pro M3"] }
+    },
+    {
+      "id": "F05-06",
+      "title": "Searching part of a name returns every product that contains it",
+      "type": "positive",
+      "technique": "Equivalence partitioning (valid class)",
+      "specRef": "FR-05 R5",
+      "input": { "query": "Pro" },
+      "expected": { "outcome": "searchResults", "names": ["iPhone 15 Pro Max", "MacBook Pro M3", "Tai nghe AirPods Pro 2"] }
+    },
+    {
+      "id": "F05-07",
+      "title": "Searching a Vietnamese keyword with diacritics finds the product",
+      "type": "positive",
+      "technique": "Equivalence partitioning (valid class)",
+      "specRef": "FR-05 R5",
+      "input": { "query": "Bàn phím" },
+      "expected": { "outcome": "searchResults", "names": ["Bàn phím cơ Keychron Q1"] }
+    },
+    {
+      "id": "F05-08a",
+      "title": "Search ignores letter case (ASCII keyword)",
+      "type": "edge",
+      "technique": "Equivalence partitioning",
+      "specRef": "FR-05 R5",
+      "exploratory": "Đặc tả không nói tìm có phân biệt hoa/thường không. Giả định: không phân biệt.",
+      "input": { "query": "iphone" },
+      "expected": { "outcome": "searchResults", "names": ["iPhone 15 Pro Max"] }
+    },
+    {
+      "id": "F05-08b",
+      "title": "Search ignores letter case (Vietnamese keyword with diacritics)",
+      "type": "edge",
+      "technique": "Equivalence partitioning",
+      "specRef": "FR-05 R5",
+      "exploratory": "Như F05-08a, với chữ có dấu.",
+      "input": { "query": "BÀN PHÍM" },
+      "expected": { "outcome": "searchResults", "names": ["Bàn phím cơ Keychron Q1"] }
+    },
+    {
+      "id": "F05-09",
+      "title": "A keyword with no match shows an empty-state message",
+      "type": "negative",
+      "technique": "Equivalence partitioning (invalid class)",
+      "specRef": "FR-05 R8",
+      "input": { "query": "zzzz" },
+      "expected": { "outcome": "emptyState" }
+    },
+    {
+      "id": "F05-10",
+      "title": "An HTML keyword is shown as plain text, not rendered",
+      "type": "negative",
+      "technique": "Error guessing",
+      "specRef": "FR-05 R6",
+      "input": { "query": "<b data-probe=\"{uid}\">Mac</b>" },
+      "expected": { "outcome": "literalKeyword", "probeSelector": "[data-probe]" }
+    },
+    {
+      "id": "F05-11",
+      "title": "A script payload in the keyword is not executed",
+      "type": "negative",
+      "technique": "Error guessing",
+      "specRef": "FR-05 R6",
+      "input": { "query": "<img src=x onerror=window.__fr05_xss=1>" },
+      "expected": { "outcome": "noScript", "probeSelector": "main img[onerror]" }
+    },
+    {
+      "id": "F05-12",
+      "title": "A keyword with an apostrophe shows the empty state, not a database error",
+      "type": "edge",
+      "technique": "Error guessing, fault isolation",
+      "specRef": "FR-05 R5, R8, R9",
+      "input": { "query": "'" },
+      "expected": { "outcome": "emptyState", "forbiddenText": "Database Error|SQLITE", "h1Count": 1 }
+    },
+    {
+      "id": "F05-13",
+      "title": "The % character is searched literally, not as a wildcard",
+      "type": "edge",
+      "technique": "Error guessing",
+      "specRef": "FR-05 R5, R8",
+      "input": { "query": "%" },
+      "expected": { "outcome": "emptyState" }
+    },
+    {
+      "id": "F05-14",
+      "title": "A keyword containing & is sent whole and finds nothing",
+      "type": "edge",
+      "technique": "Fault isolation",
+      "specRef": "FR-05 R5, R8",
+      "input": { "query": "Pro & Max" },
+      "expected": { "outcome": "emptyState", "checkSentQuery": true }
+    },
+    {
+      "id": "F05-15",
+      "title": "An empty search after a search restores the full list",
+      "type": "positive",
+      "technique": "State transition",
+      "specRef": "FR-05 R1, R5",
+      "input": { "query": "MacBook" },
+      "expected": { "outcome": "resetSearch", "firstNames": ["MacBook Pro M3"] }
+    },
+    {
+      "id": "F05-16",
+      "title": "Leading and trailing spaces in the keyword are ignored",
+      "type": "edge",
+      "technique": "Boundary value analysis",
+      "specRef": "FR-05 R5",
+      "exploratory": "Đặc tả không nói có cắt khoảng trắng không. Giả định: có cắt.",
+      "input": { "query": "  iPhone  " },
+      "expected": { "outcome": "searchResults", "names": ["iPhone 15 Pro Max"] }
+    },
+    {
+      "id": "F05-17",
+      "title": "A loading indicator is shown while the product list loads",
+      "type": "positive",
+      "technique": "State transition",
+      "specRef": "FR-05 R7",
+      "input": {},
+      "expected": { "outcome": "loading", "phase": "initial" }
+    },
+    {
+      "id": "F05-18",
+      "title": "A loading indicator is shown while search results load",
+      "type": "positive",
+      "technique": "State transition",
+      "specRef": "FR-05 R7",
+      "input": { "query": "MacBook" },
+      "expected": { "outcome": "loading", "phase": "search", "names": ["MacBook Pro M3"] }
+    },
+    {
+      "id": "F05-19",
+      "title": "The home page has exactly one h1 once products are shown",
+      "type": "positive",
+      "technique": "Equivalence partitioning (valid class)",
+      "specRef": "FR-05 R9",
+      "input": {},
+      "expected": { "outcome": "singleH1", "pages": [{ "path": "/", "ready": "products" }] }
+    },
+    {
+      "id": "F05-20",
+      "title": "Other pages also have exactly one h1",
+      "type": "edge",
+      "technique": "Equivalence partitioning",
+      "specRef": "FR-05 R9",
+      "exploratory": "R9 nói 'mỗi trang' nhưng nằm trong FR-05; phạm vi các trang ngoài trang chủ chưa được chốt.",
+      "input": {},
+      "expected": {
+        "outcome": "singleH1",
+        "pages": [
+          { "path": "/product/1", "ready": "iPhone 15 Pro Max" },
+          { "path": "/cart", "ready": "Giỏ hàng của bạn đang trống" },
+          { "path": "/login", "ready": "Đăng Ký" },
+          { "path": "/register", "ready": "Đăng Ký Tài Khoản" }
+        ]
+      }
+    }
+  ]
+}
