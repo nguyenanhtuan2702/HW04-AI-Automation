@@ -62,6 +62,8 @@ Lý do và bằng chứng cho từng dòng: `docs/SELF_ASSESSMENT.md`.
 | Ma trận test case, lựa chọn chức năng | `docs/TEST_CASE_MATRIX.md`, `docs/FEATURE_SELECTION.md` |
 | Agent Skill và demo | `agent-skill/`, `docs/skill-demo/FR-05.md` |
 
+**Lưu ý về file zip nộp Moodle (giới hạn 20 MB):** zip không chứa thư mục `.git`. Mỗi báo cáo HTML trong `automation/reports/` giữ nguyên `index.html` (kết quả, tiêu đề `Run by: 23120184 | <thời gian ISO>`), ảnh chụp lỗi và error context; chỉ bỏ video `.webm`, file trace `.zip` và trình xem trace. Báo cáo đầy đủ (kèm video và trace) nằm trên repo GitHub ở cùng đường dẫn.
+
 ## Cấu trúc thư mục
 
 - `assignment/` — file PDF đề bài gốc.
