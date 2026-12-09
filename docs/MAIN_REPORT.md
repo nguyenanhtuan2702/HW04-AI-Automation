@@ -165,9 +165,16 @@ Ba báo cáo mới nhất cho kết quả giống nhau trên Chromium, Firefox v
 
 ## 10. Video demo
 
-- **Link YouTube (unlisted):** [Hw04_demofr17](https://www.youtube.com/watch?v=ke5mLUHFQkE)
+**Video Task 2 — demo FR-17**
+
+- **Link YouTube (unlisted):** https://www.youtube.com/watch?v=ke5mLUHFQkE
 - **Thời lượng:** 10:49
 - **Nội dung bằng chứng đã quay:** Demo FR-17, gồm chạy test trên Chromium, Firefox và WebKit, xem báo cáo HTML, trình bày các lỗi cùng giới hạn kiểm thử.
+
+**Video demo Agent Skill — áp dụng skill cho FR-05**
+
+- **Link YouTube (unlisted):** https://www.youtube.com/watch?v=VEC0m5KPpBc
+- **Nội dung:** Dùng skill `playwright-feature-automation` cho FR-05 từ khảo sát tới chạy 3 trình duyệt; chi tiết ở `docs/skill-demo/FR-05.md`.
 
 ## 11. Kết luận
 
