@@ -9,23 +9,25 @@
 
 ## 1. Giới thiệu và phạm vi
 
-Mô tả SUT, mục tiêu bài tập và 3 chức năng đã chọn. Nêu rõ các lựa chọn này có giống HW02 hay không.
+EShop là ứng dụng thương mại điện tử gồm giao diện người mua, giao diện quản trị và backend API. Mục tiêu của bài là thiết kế, tự động hoá và review test cho ba chức năng đã chọn ở HW02, sau đó chạy chúng trên Chromium, Firefox và WebKit. Phạm vi gồm đăng ký tài khoản (FR-01), áp dụng mã giảm giá (FR-09) và quản lý mã giảm giá (FR-17). Đây là kiểm thử hộp đen trên SUT ở commit `85af3ba`; workspace này kiểm tra và ghi nhận lỗi, không sửa mã nguồn SUT.
 
 ## 2. Lựa chọn chức năng
 
-Tham khảo `FEATURE_SELECTION.md`. Giải thích vì sao mỗi chức năng nằm trong phạm vi kiểm thử.
+Ba lựa chọn giống HW02, mỗi Pool có một chức năng. FR-01 bao phủ form đăng ký và kiểm tra dữ liệu tài khoản; FR-09 bao phủ luồng checkout và điều kiện áp coupon; FR-17 bao phủ thao tác quản trị coupon qua giao diện và API. Các chức năng này cho phép kiểm tra cả hành vi giao diện lẫn quy tắc phía server. Chi tiết lựa chọn và các giả thuyết ban đầu được ghi trong `FEATURE_SELECTION.md`.
 
 ## 3. Thiết kế test
 
-Tóm tắt các kỹ thuật thiết kế test, độ phủ positive/negative/edge, chiến lược dữ liệu test và ít nhất 3 kiểu assertion. Liên kết tới `TEST_CASE_MATRIX.md`.
+Thiết kế hiện có 59 case: FR-01 gồm 3 positive, 12 negative và 4 edge; FR-09 gồm 5 positive, 9 negative và 7 edge; FR-17 gồm 5 positive, 12 negative và 2 edge. Mỗi chức năng có ít nhất 12 case, dùng phân hoạch tương đương, phân tích giá trị biên, chuyển trạng thái và kiểm tra lỗi/quyền truy cập. Danh sách, điều kiện trước, dữ liệu, kết quả mong đợi và trạng thái tự động hoá nằm trong `TEST_CASE_MATRIX.md`.
+
+Dữ liệu được tách khỏi script trong `automation/test-data/pool-*.json`; placeholder `{uid}` giúp email và coupon không trùng giữa các lần chạy song song. Bộ test dùng nhiều kiểu assertion: kiểm tra URL và nội dung/hiển thị phần tử, đếm phần tử và request, kiểm tra thuộc tính `validity`, chờ mã HTTP của API và đối chiếu dữ liệu được lưu. Các case không thể biểu diễn qua form gọi API mà giao diện sử dụng để kiểm tra riêng validation hoặc phân quyền.
 
 ## 4. Kiến trúc automation
 
-Mô tả cấu hình Playwright, các project trình duyệt, fixture/hàm hỗ trợ, file dữ liệu tách riêng, cách chọn locator, cách chờ và cấu hình báo cáo.
+Automation viết bằng JavaScript với Playwright. `automation/playwright.config.js` khai báo ba browser project, base URL, timeout, reporter HTML và metadata gồm MSSV cùng thời điểm ISO; ảnh chụp, trace và video chỉ được giữ khi test fail. Ba file `automation/tests/pool-*.spec.js` đọc dữ liệu JSON tương ứng theo kiểu data-driven. Page Object trong `automation/pages/` gom thao tác giao diện; các helper trong `automation/utils/` xử lý dữ liệu duy nhất, tiền, ngày và lời gọi API. Test dùng locator theo role/placeholder hoặc theo vùng form khi SUT không gắn label với input. Những thao tác bất đồng bộ chờ trạng thái giao diện hoặc response thực tế trước assertion để hạn chế pass giả.
 
 ## 5. Quy trình sinh script có AI hỗ trợ
 
-Mô tả các prompt đã dùng theo từng bước để sinh test. Liên kết tới toàn bộ `AI_AUDIT_LOG.md`.
+Quy trình được ghi theo từng tương tác trong `AI_AUDIT_LOG.md`: đối chiếu yêu cầu và lựa chọn chức năng, khảo sát SUT, tạo dữ liệu và test, chạy thử, đọc kết quả rồi review và chỉnh script. Tôi dùng AI để tạo bản nháp và hỗ trợ phân tích; quyết định về expected result, sửa đổi và kết luận bug được đối chiếu với đặc tả, mã nguồn, giao diện, API, database hoặc báo cáo chạy. Các ví dụ cụ thể về locator, assertion và test bị che được trình bày ở phần 6. Lịch sử hiện có ít nhất 8 commit sửa file test, xem `GIT_COMMIT_LOG.txt`.
 
 ## 6. Review và phân tích thiếu sót
 
@@ -58,9 +60,9 @@ Tôi đã đối chiếu các test FR-01 với dữ liệu JSON, giao diện đ�
 
 Với A-04 đến A-08, mỗi mật khẩu chỉ vi phạm đúng một quy tắc của đặc tả, nhưng đồng thời cũng thiếu dấu cách hoặc chứa ký tự mà regex hiện tại không nhận. Vì case đối chứng A-01 (mật khẩu hợp lệ) đang bị từ chối và giao diện chỉ trả một thông báo lỗi chung, việc A-04–A-08 pass không chứng minh từng quy tắc đã được cài đặt. Tôi coi kết quả pass của nhóm này là chưa kết luận được cho tới khi A-01 pass. A-09 khác A-08 ở chỗ có dấu cách: đây là case phân biệt được việc hệ thống coi dấu cách là ký tự đặc biệt, và nó làm lộ ra BUG-FR01-02.
 
-Báo cáo chạy hiện tại ghi 18 pass và 27 fail trên ba trình duyệt. A-12/A-13 bị lỗi kiểm tra mật khẩu chặn trước khi tới phần email, nên tôi không xem chúng là bằng chứng độc lập cho lỗi email. A-14/A-15 dùng mật khẩu mà giao diện hiện tại chấp nhận nhưng đặc tả không cho phép; dù vậy tài khoản vẫn được lưu (đã đối chiếu database), nên chúng vẫn cho thấy hệ thống không kiểm tra định dạng và tính duy nhất của email. Khi lỗi mật khẩu được sửa, tôi sẽ chạy lại A-14/A-15 bằng mật khẩu hợp lệ theo đặc tả. Tôi sẽ cập nhật kết quả sau khi chỉnh test; hiện chưa coi phần review và kiểm thử là hoàn tất.
+Lần chạy đối chiếu ban đầu ghi 18 pass và 27 fail trên 45 lượt. Sau khi thêm A-16–A-19, báo cáo mới nhất ghi 30 pass và 27 fail trên 57 lượt, với cùng kết quả ở ba trình duyệt. A-12/A-13 bị lỗi kiểm tra mật khẩu chặn trước khi tới phần email, nên tôi không xem chúng là bằng chứng độc lập cho lỗi email. A-14/A-15 dùng mật khẩu mà giao diện hiện tại chấp nhận nhưng đặc tả không cho phép; dù vậy tài khoản vẫn được lưu (đã đối chiếu database), nên chúng vẫn cho thấy hệ thống không kiểm tra định dạng và tính duy nhất của email. Khi lỗi mật khẩu được sửa, cần chạy lại A-14/A-15 bằng mật khẩu hợp lệ theo đặc tả.
 
-**Cập nhật sau review của sinh viên (commit `5ee9eb6`):** theo nhận xét về A-04–A-08 ở trên, thêm A-16–A-19: mỗi mật khẩu có dấu cách (qua được điều kiện thêm của regex hiện tại) và chỉ vi phạm đúng một quy tắc của đặc tả (độ dài 7, thiếu chữ hoa, thiếu chữ thường, thiếu chữ số). Cả 4 case pass trên 3 trình duyệt, nên 4 quy tắc này thực sự được kiểm tra. A-04–A-08 giữ nguyên và được gắn chú thích "conclusive only if A-01 passes" trong báo cáo HTML. Quy tắc ký tự đặc biệt vẫn chưa tách riêng được vì regex hiện tại coi dấu cách là bắt buộc (A-09).
+**Cập nhật sau review của sinh viên (commit `5ee9eb6`):** thêm A-16–A-19 dùng dấu cách để qua điều kiện phụ của regex UI hiện tại, đồng thời lần lượt thiếu độ dài, chữ hoa, chữ thường hoặc chữ số. Cả bốn case pass trên ba trình duyệt, nhưng chúng cũng đều thiếu ký tự đặc biệt được đặc tả cho phép: dấu cách không thuộc tập `@$!%*?&`. Vì vậy, kết quả xác nhận các đầu vào này bị từ chối, nhưng chưa cô lập riêng từng quy tắc đặc tả như tên case và ghi chú ban đầu nói. A-04–A-08 vẫn được đánh dấu chưa kết luận khi A-01 fail; kiểm tra riêng quy tắc ký tự đặc biệt cũng còn giới hạn do regex UI hiện tại bắt buộc dấu cách.
 
 ### FR-09 Mã giảm giá
 
@@ -84,7 +86,7 @@ Báo cáo chạy hiện tại ghi 18 pass và 27 fail trên ba trình duyệt. A
 
 Tôi đã đối chiếu bộ test FR-09 với dữ liệu JSON, luồng checkout, API áp coupon và báo cáo ba trình duyệt. Tôi đồng ý với các chỉnh sửa của Claude: so sánh số tiền dưới dạng số để tránh lệ thuộc định dạng theo locale; dùng locator chính xác hơn cho tiêu đề giỏ hàng và ô tổng tiền; tạo user riêng cho từng test để lượt dùng coupon không chồng lấn; dùng coupon cố định để kiểm tra biên mức tối thiểu; và kiểm tra riêng cổng đăng nhập trên giao diện lẫn API.
 
-Báo cáo hiện tại ghi 42 pass và 12 fail trên 54 lượt chạy, với kết quả giống nhau ở Chromium, Firefox và WebKit. Các lỗi B-01, B-04/B-05 và B-18 khớp với hành vi SUT được ghi nhận: công thức coupon phần trăm sai, coupon bị từ chối tại đúng ngưỡng tối thiểu, và API vẫn áp coupon khi không có JWT. Khác với FR-01, các case đối chứng hợp lệ B-02 và B-03 đều pass, nên các case bị từ chối (B-06 đến B-09, B-13, B-15) cho kết luận rõ ràng.
+Báo cáo hiện tại ghi 51 pass và 12 fail trên 63 lượt chạy (21 case × 3 trình duyệt), với cùng kết quả ở Chromium, Firefox và WebKit. Các lỗi B-01, B-04/B-05 và B-18 khớp với hành vi SUT được ghi nhận: công thức coupon phần trăm sai, coupon bị từ chối tại đúng ngưỡng tối thiểu, và API vẫn áp coupon khi không có JWT. Các case đối chứng hợp lệ B-02/B-03 pass. B-21 bổ sung kiểm tra trên tổng giỏ hàng thật; B-11/B-12 vẫn là test thăm dò vì đặc tả không quy định chuẩn hoá chữ hoa hay khoảng trắng.
 
 Tôi cũng lưu ý B-11/B-12 là kiểm tra thăm dò cách giao diện viết hoa và loại khoảng trắng; đặc tả chưa quy định rõ hai hành vi này. Các test biên nhập tổng tiền trực tiếp vào ô có thể sửa, nên chúng kiểm tra xử lý coupon với số tiền được gửi từ giao diện chứ chưa chứng minh tổng giỏ hàng thực được tính đúng. Biên hết hạn đúng ngày chưa được tự động hóa vì cần tạo coupon qua chức năng quản lý coupon (FR-17); coupon bị vô hiệu hóa thì không tạo được bằng giao diện hay API nào, vì FR-17 chỉ hỗ trợ thêm, xem và xóa. Tôi xem bộ test là nền tảng phù hợp, đồng thời sẽ giữ rõ các giả định và giới hạn này khi diễn giải kết quả.
 
@@ -134,11 +136,9 @@ Tôi cũng ghi nhận phần Update chưa kiểm tra được vì SUT không có
 
 177 lượt chạy (59 case × 3 trình duyệt): 114 pass, 63 fail, 0 skip, 0 flaky. Các lần chạy trước (ít case hơn) vẫn được giữ trong `automation/reports/` và liệt kê trong `automation/reports/README.md`.
 
-Ghi số lượng pass, fail, skip và flaky thực tế. Thêm ảnh chụp hoặc link tới các báo cáo HTML thật.
-
 ## 8. Bug tìm được
 
-Với mỗi bug thật của sản phẩm, ghi: mã, tiêu đề, mức độ, môi trường, các bước tái hiện, kết quả mong đợi, kết quả thực tế, ảnh chụp và link GitHub Issue. Nếu không tìm được bug thật, nêu phạm vi đã kiểm thử và các hạn chế thay vì bịa ra bug. Chi tiết: `BUG_REPORTS.md`.
+Mỗi bug có mã, mức độ, môi trường, bước tái hiện, kết quả mong đợi, kết quả thực tế, ảnh chụp và link GitHub Issue trong `BUG_REPORTS.md`.
 
 14 bug đã được tạo thành issue trên repo nhóm [eshop-sut](https://github.com/nguyenanhtuan2702/eshop-sut/issues?q=is%3Aissue%20HW04%20in%3Atitle) ngày 2026-12-08; ảnh chụp trang Issues ở `docs/evidence/issues/`.
 
@@ -161,17 +161,19 @@ Với mỗi bug thật của sản phẩm, ghi: mã, tiêu đề, mức độ, m
 
 ## 9. Phân tích đa trình duyệt
 
-So sánh kết quả thực tế giữa các trình duyệt. Giải thích mọi khác biệt riêng theo trình duyệt và cho biết đó là lỗi sản phẩm, lỗi test hay vấn đề môi trường.
+Ba báo cáo mới nhất cho kết quả giống nhau trên Chromium, Firefox và WebKit: FR-01 có 10 pass/9 fail mỗi trình duyệt; FR-09 có 17 pass/4 fail; FR-17 có 11 pass/8 fail. Tổng cộng là 177 lượt (59 case × 3), gồm 114 pass, 63 fail, 0 skip và 0 flaky. Không thấy lỗi chỉ xuất hiện trên một trình duyệt; các fail lặp lại nhất quán và được phân tích theo hành vi SUT trong phần bug. Một số lần chạy trước bị timeout khi máy quá tải đã được chạy lại; chúng không nằm trong các báo cáo cuối dùng cho bảng tổng kết. Kết quả giống nhau giữa các trình duyệt cho thấy không có khác biệt quan sát được trong lần chạy này, nhưng tự nó không chứng minh mọi expected result đều đúng. Cần giữ các giới hạn đã nêu: A-16–A-19 chưa cô lập đầy đủ quy tắc mật khẩu, B-20 phụ thuộc mốc ngày UTC của SUT, và giới hạn 100% ở C-18 được suy ra chứ không ghi rõ trong đặc tả.
 
 ## 10. Video demo
 
-Link YouTube (unlisted): TODO  
-Thời lượng: TODO  
-Nội dung bằng chứng đã quay: TODO
+- **Link YouTube (unlisted):** [Hw04_demofr17](https://www.youtube.com/watch?v=ke5mLUHFQkE)
+- **Thời lượng:** 10:49
+- **Nội dung bằng chứng đã quay:** Demo FR-17, gồm chạy test trên Chromium, Firefox và WebKit, xem báo cáo HTML, trình bày các lỗi cùng giới hạn kiểm thử.
 
 ## 11. Kết luận
 
-Tóm tắt độ phủ, rủi ro còn lại và bài học rút ra khi review automation do AI sinh.
+Ba chức năng chính có 59 test case, đều được tự động hoá và chạy trên ba trình duyệt; lần tổng hợp mới nhất có 177 lượt, 114 pass và 63 fail. Các fail được dùng để ghi nhận 14 issue có bước tái hiện và bằng chứng. Kết quả cho thấy automation tìm được lỗi ở cả giao diện và API, đồng thời giúp phát hiện nơi test ban đầu có thể kết luận quá mức.
+
+Các giới hạn cần giữ khi diễn giải: case mật khẩu FR-01 chưa tách riêng hết từng quy tắc; một số test FR-09 là thăm dò và B-20 phụ thuộc múi giờ; FR-17 chưa kiểm tra được Update vì SUT không có chức năng sửa, còn C-18 là quy tắc suy ra. Bài học chính là cần đối chiếu test với đặc tả và hành vi thật, kiểm tra case đối chứng, đồng bộ đúng thời điểm và phân biệt bug xác nhận với giả định. Video Task 2 về FR-17 được liên kết ở §10; video Agent Skill FR-05 là sản phẩm riêng, có link trong `agent-skill/README.md`.
 
 ## Phụ lục
 

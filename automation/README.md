@@ -12,7 +12,7 @@ Mở `.env` và điền URL cục bộ cùng thông tin tài khoản test đã k
 
 ## Chạy test
 
-Khởi động EShop trước (xem `../docs/SUT_SETUP.md`), sau đó:
+Khởi động EShop trước (xem `../eshop-sut/README.md` sau khi chạy `../scripts/clone-sut.ps1`), sau đó:
 
 ```powershell
 npm run test:pool-a

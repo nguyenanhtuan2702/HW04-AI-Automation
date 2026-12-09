@@ -1,40 +1,88 @@
 # HW04-AI — Kiểm thử tự động (Automation Testing)
 
 **MSSV:** 23120184  
+**Họ tên:** Nguyễn Anh Tuấn  
 **Môn học:** Kiểm thử phần mềm  
 **Bài tập:** HW04-AI — Automation Testing  
-**Chức năng chọn:** FR-01 Đăng ký tài khoản (Pool A), FR-09 Mã giảm giá (Pool B), FR-17 Quản lý mã giảm giá CRUD (Pool C)  
-**Báo cáo bug:** GitHub Issues trên repo nhóm https://github.com/nguyenanhtuan2702/eshop-sut/issues  
-**Trạng thái:** FR-01, FR-09 và FR-17 đã tự động hoá và chạy trên 3 trình duyệt (59 test case, 14 bug nháp, chưa tạo issue); chưa có video demo.
+**SUT:** EShop — https://github.com/ttbhanh/eshop-sut (commit `85af3ba`)  
+**Repo bài làm (public):** https://github.com/nguyenanhtuan2702/HW04-AI-Automation  
+**Chức năng chọn (giống HW02):** FR-01 Đăng ký tài khoản (Pool A), FR-09 Mã giảm giá (Pool B), FR-17 Quản lý mã giảm giá CRUD (Pool C)
+
+## Tóm tắt kết quả test
+
+| Chỉ số | Giá trị |
+|---|---|
+| Số chức năng | 3 (FR-01, FR-09, FR-17) |
+| Số test case thiết kế / đã tự động hoá | 59 / 59 (FR-01: 19, FR-09: 21, FR-17: 19) |
+| Số test case đã chạy | 59 trên mỗi trình duyệt (Chromium, Firefox, WebKit) |
+| Số lượt chạy (case × trình duyệt) | 177 |
+| Pass / Fail / Skip / Flaky | 114 / 63 / 0 / 0 |
+| Số lần chạy theo trình duyệt (chức năng × trình duyệt) | 9 (3 chức năng × 3 trình duyệt), mỗi chức năng có một báo cáo HTML riêng |
+| Số bug | 14 (FR-01: 5, FR-09: 3, FR-17: 6), đều đã tạo GitHub Issue |
+| Video demo Task 2 (FR-17, 10:49) | https://www.youtube.com/watch?v=ke5mLUHFQkE |
+| Video demo Agent Skill (FR-05) | https://www.youtube.com/watch?v=VEC0m5KPpBc |
+
+Kết quả theo chức năng (báo cáo mới nhất, cùng kết quả trên cả 3 trình duyệt):
+
+| Chức năng | Case | Lượt chạy | Pass | Fail | Báo cáo HTML |
+|---|---:|---:|---:|---:|---|
+| FR-01 Đăng ký tài khoản | 19 | 57 | 30 | 27 | `automation/reports/pool-a-2026-12-08T15-26-50.654Z` |
+| FR-09 Mã giảm giá | 21 | 63 | 51 | 12 | `automation/reports/pool-b-2026-12-08T15-57-57.710Z` |
+| FR-17 Quản lý mã giảm giá | 19 | 57 | 33 | 24 | `automation/reports/pool-c-2026-12-08T15-32-54.655Z` |
+| **Tổng** | **59** | **177** | **114** | **63** | |
+
+Mọi báo cáo HTML có tiêu đề `Run by: 23120184 | <thời gian ISO>`. Các test fail là do bug của SUT (xem `docs/BUG_REPORTS.md`); phân tích chi tiết trong `docs/MAIN_REPORT.md` §7–§9.
+
+**Bug report:** `docs/BUG_REPORTS.md`; issue trên repo nhóm: https://github.com/nguyenanhtuan2702/eshop-sut/issues/216 đến /229; ảnh chụp trang Issues ở `docs/evidence/issues/`.
+
+## Bảng tự đánh giá
+
+| STT | Tiêu chí | Điểm tối đa | Điểm tự chấm |
+|---:|---|---:|---:|
+| 1 | Task 1 — Chức năng A (FR-01) | 25 | 24 |
+| 1 | Task 1 — Chức năng B (FR-09) | 25 | 24 |
+| 1 | Task 1 — Chức năng C (FR-17) | 25 | 24 |
+| 2 | Task 2 — Video demo | 15 | 14 |
+| 3 | Agent Skills | 10 | 9 |
+|  | **Tổng** | **100** | **95** |
+
+Lý do và bằng chứng cho từng dòng: `docs/SELF_ASSESSMENT.md`.
+
+## Tài liệu nộp
+
+| Yêu cầu của đề | File |
+|---|---|
+| Báo cáo chính (Markdown + PDF), gồm review / phân tích thiếu sót | `docs/MAIN_REPORT.md`, `docs/pdf/MAIN_REPORT.pdf` |
+| AI Audit Report (Markdown + PDF) | `docs/AI_AUDIT_LOG.md`, `docs/pdf/AI_AUDIT_LOG.pdf` |
+| AI Critique (Markdown + PDF) | `docs/AI_CRITIQUE.md`, `docs/pdf/AI_CRITIQUE.pdf` |
+| Báo cáo HTML đa trình duyệt | `automation/reports/` (danh sách: `automation/reports/README.md`) |
+| Script test và dữ liệu test | `automation/tests/`, `automation/test-data/` |
+| Bug report và ảnh chụp | `docs/BUG_REPORTS.md`, `docs/evidence/` |
+| Git commit log | `docs/GIT_COMMIT_LOG.txt` |
+| Ma trận test case, lựa chọn chức năng | `docs/TEST_CASE_MATRIX.md`, `docs/FEATURE_SELECTION.md` |
+| Agent Skill và demo | `agent-skill/`, `docs/skill-demo/FR-05.md` |
 
 ## Cấu trúc thư mục
 
 - `assignment/` — file PDF đề bài gốc.
-- `docs/` — kế hoạch, lựa chọn chức năng, ma trận test case, báo cáo chính, bug report, AI audit log và các mẫu tài liệu.
+- `docs/` — báo cáo chính, lựa chọn chức năng, ma trận test case, bug report, AI audit log, AI critique, bằng chứng và bản PDF.
 - `automation/` — project Playwright (JavaScript) chạy trên Chromium, Firefox và WebKit.
 - `agent-skill/` — Agent Skill dùng lại cho quy trình tự động hoá có AI hỗ trợ.
-- `eshop-sut/` — mã nguồn SUT do script clone tải về. Thư mục này **không** được đưa lên repo (đã có trong `.gitignore`).
+- `scripts/` — script clone SUT.
+- `eshop-sut/` — mã nguồn SUT do script clone tải về; **không** đưa lên repo (có trong `.gitignore`).
 
-## Bắt đầu (Windows PowerShell)
+## Cách chạy lại (Windows PowerShell)
 
-1. Đọc `docs/WORK_PLAN.md` và `docs/FEATURE_SELECTION.md` (chức năng đã chọn và phân tích mã nguồn).
-2. Mở PowerShell tại thư mục này và chạy:
-
-   ```powershell
-   .\scripts\clone-sut.ps1
-   ```
-
-3. Làm theo `docs/SUT_SETUP.md` để cài và chạy backend, web người dùng và web admin của EShop.
-4. Mở terminal thứ hai tại `automation/`, sao chép `.env.example` thành `.env`, rồi điền thông tin tài khoản test. **Không** commit `.env`.
-5. Cài Playwright và trình duyệt:
+1. Clone SUT: `.\scripts\clone-sut.ps1`, rồi làm theo `eshop-sut/README.md` để chạy backend, web người dùng và web admin.
+2. Trong `automation/`: sao chép `.env.example` thành `.env` và điền MSSV cùng tài khoản test (tài khoản mẫu ở `eshop-sut/backend/database.js`). **Không** commit `.env`.
+3. Cài đặt:
 
    ```powershell
    npm install
    npx playwright install chromium firefox webkit
    ```
 
-6. Viết test case đã thiết kế vào `automation/tests/pool-a.spec.js`, `pool-b.spec.js`, `pool-c.spec.js`. Dữ liệu test đặt trong file JSON tương ứng ở `automation/test-data/`.
-7. Chạy từng chức năng:
+4. Chạy từng chức năng trên cả 3 trình duyệt; mỗi lệnh tạo một báo cáo HTML trong `automation/reports/`:
 
    ```powershell
    npm run test:pool-a
@@ -42,17 +90,4 @@
    npm run test:pool-c
    ```
 
-   Mỗi lệnh chạy chức năng đó trên cả 3 trình duyệt và tạo một báo cáo HTML riêng trong `automation/reports/`. Tiêu đề báo cáo có dạng `Run by: <MSSV> | <thời gian ISO>`.
-
-8. Dùng Agent Skill `agent-skill/playwright-feature-automation/` cho một chức năng mới (cách cài: `agent-skill/README.md`). Chạy chức năng mới bằng `npm run test:feature -- <slug>`.
-9. Làm theo `docs/COMMIT_PLAN.md` để có ít nhất 8 commit có sửa file test `.spec.js`.
-
-## Lưu ý quan trọng
-
-- Mọi số liệu (pass/fail, bug, báo cáo, video) chỉ được ghi khi đã thực sự chạy hoặc thực hiện.
-- Tài khoản mẫu và cách reset dữ liệu được ghi trong `docs/SUT_SETUP.md`.
-
-## Nguồn chính thức
-
-- Repo SUT: https://github.com/ttbhanh/eshop-sut
-- File PDF đề bài nằm trong `assignment/`.
+5. Chức năng mới làm bằng Agent Skill: `npm run test:feature -- <slug>` (cách cài skill: `agent-skill/README.md`).

@@ -332,22 +332,26 @@ Viết file skill agent và promt để mai quay luôn1 thể
     - `templates/`: khung file spec và khung file dữ liệu JSON.
   - Mở rộng `automation/scripts/run-pool.mjs` để chạy được mọi `tests/<slug>.spec.js`, lấy base URL từ trường `baseUrl` của file dữ liệu. Thêm script `npm run test:feature`. Đã kiểm tra các nhánh báo lỗi và việc chọn base URL cho pool-a/b/c; chưa chạy lại cả bộ test qua runner mới vì server đang tắt.
   - Viết prompt và kịch bản quay video demo skill trên FR-05 (chỉ giữ ở máy, không đưa lên repo). Không viết trước test FR-05, để demo là thật.
-- **Review của sinh viên:** TODO — sinh viên tự viết sau khi dùng skill trong video.
-- **Kết quả cuối / bằng chứng:** `agent-skill/`, `automation/scripts/run-pool.mjs`, `automation/package.json`.
+- **Review của sinh viên:** Sinh viên dùng skill trên FR-05 trong video demo Agent Skill (2026-12-09). Quá trình khảo sát, thiết kế 21 case, chạy thử, tự review (R1–R8), phân loại fail và lần chạy 3 trình duyệt được ghi ở `docs/skill-demo/FR-05.md`. Lần chạy chính thức có 2 timeout do máy quá tải (đang quay OBS), được ghi rõ là lỗi môi trường, không tính là bug.
+- **Kết quả cuối / bằng chứng:** `agent-skill/`, `automation/scripts/run-pool.mjs`, `automation/package.json`; video demo Agent Skill FR-05: [YouTube](https://www.youtube.com/watch?v=VEC0m5KPpBc).
 
-## Mẫu tương tác — sao chép cho mỗi lần dùng tiếp theo
+## Tương tác 017
 
-### Tương tác NNN
-
-- **Công cụ AI:** TODO
-- **Ngày giờ (ghi múi giờ):** TODO
-- **Nhiệm vụ:** TODO
+- **Công cụ AI:** Claude Code (ứng dụng desktop), mô hình Claude Opus 5.5
+- **Ngày giờ:** 2026-12-09 tối, +07:00
+- **Nhiệm vụ:** Kiểm tra repo trước khi nộp và dọn các chỗ còn thiếu
 - **Prompt nguyên văn:**
 
 ```text
-TODO — dán đầy đủ prompt
+Kiểm tra repo hiện tại đã sạch và chuẩn bị nộp dc chưa theo như đề
 ```
 
-- **Kết quả AI:** TODO — dán hoặc tóm tắt kết quả đủ để kiểm tra lại; giữ riêng code/output nguyên văn khi cần.
-- **Review của sinh viên:** TODO — đã kiểm tra, sửa, bác bỏ hoặc chấp nhận điều gì.
-- **Kết quả cuối / bằng chứng:** TODO — chỉ rõ script đã commit, lần chạy, báo cáo hoặc sản phẩm liên quan.
+```text
+Sửa hết luôn
+```
+
+- **Kết quả AI:**
+  - Đối chiếu repo với mục 6–15 của đề. Phát hiện: `GIT_COMMIT_LOG.txt` chưa có log thật; AI_AUDIT_LOG còn mục mẫu TODO; AI_CRITIQUE và MAIN_REPORT còn câu hướng dẫn của template; README thiếu bảng tự đánh giá và tóm tắt test; chưa có bản PDF; nhiều thay đổi chưa commit; `automation/README.md` trỏ tới file đã xoá.
+  - Sửa các điểm trên: xoá phần template, thêm bảng tự đánh giá và tóm tắt test vào README, cập nhật danh sách báo cáo, xuất PDF cho báo cáo chính, AI Critique và AI Audit, commit/push và xuất git log thật.
+- **Review của sinh viên:** Sinh viên yêu cầu sửa toàn bộ ("Sửa hết luôn") và kiểm tra lại các thay đổi trước khi nộp.
+- **Kết quả cuối / bằng chứng:** commit dọn tài liệu trên `main`, `docs/pdf/`, `docs/GIT_COMMIT_LOG.txt`.

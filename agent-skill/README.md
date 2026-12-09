@@ -45,4 +45,4 @@ Sau đó mở phiên Claude Code mới và gọi `/playwright-feature-automation
 | Xây dựng skill | FR-01, FR-09, FR-17 (bài chính) | Rút ra quy trình và bảng `pitfalls.md` |
 | Video demo | FR-05 Xem danh sách & Tìm kiếm sản phẩm | `docs/skill-demo/FR-05.md` (tạo trong lúc quay) |
 
-**Video demo skill:** _(điền link YouTube sau khi quay)_
+**Video demo skill (FR-05):** [Xem trên YouTube](https://www.youtube.com/watch?v=VEC0m5KPpBc)
