@@ -1,3 +1,26 @@
+commit cb743be5dfa30264e88544d2944652ab79c9a552
+Author: Nguyen Anh Tuan <166203062+nguyenanhtuan2702@users.noreply.github.com>
+Date:   2026-12-09 17:08:37 +0700
+
+    docs(report): show both demo video URLs in section 10
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ docs/MAIN_REPORT.md      |   9 ++++++++-
+ docs/pdf/MAIN_REPORT.pdf | Bin 224580 -> 228223 bytes
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+commit baeb5794e62f4c4d995572aa375a45507a70d350
+Author: Nguyen Anh Tuan <166203062+nguyenanhtuan2702@users.noreply.github.com>
+Date:   2026-12-09 17:05:26 +0700
+
+    docs: refresh git commit log
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+ docs/GIT_COMMIT_LOG.txt | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
 commit a0e8507d7b27b21184ed6e06c2fe0dd6b099954f
 Author: Nguyen Anh Tuan <166203062+nguyenanhtuan2702@users.noreply.github.com>
 Date:   2026-12-09 17:05:24 +0700
